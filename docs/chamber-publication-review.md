@@ -128,6 +128,32 @@ Decompression illness (DCI) may include arterial gas embolism. Record DCI as def
 3. **Screening.** Two human reviewers independently assess eligibility from the source at each applicable stage. Give each reviewer the citations and source locators with blank decision fields. Each reviewer records their own stage, decision, date and reviewer ID before comparing decisions. Retain disagreements and their resolution. At full text, record a source locator and one primary exclusion reason. Track unavailable reports and translation needs as retrieval statuses. For included reports, record correction, withdrawal and retraction checks, source, date and unresolved coverage. A zero citation count leaves editorial status unresolved. [Cochrane study selection](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04)
 4. **Cohort reconciliation.** Give distinct IDs to search records, reports and underlying studies. Compare site, personnel, dates, protocol, cases and denominators across reports. Record overlap as confirmed, possible or unresolved. Prefer the original table with the clearest matching numerator and denominator. Preserve alternative reported values and the reason for each choice. Count each cohort once per analysis and retain complementary reports. Reconcile PRISMA flow counts from actual retrieval and reviewer events. [PRISMA 2020](https://www.prisma-statement.org/prisma-2020)
 
+## Advisory title and abstract triage on 29 November 2026
+
+The approved formal database and citation searches yielded 3,878 occurrences. The register's documented occurrence-selection query resolved them to 2,842 provisional report identities. Codex annotated one occurrence per identity. An additional, purposive set of 30 supplementary sources covers historical operational surveillance, preliminary conference reports, dissertations and companion reports with curation locators. Other supplementary retrievals have yet to undergo this triage. The candidate counts below refer to report identities. Multiple reports may cover one cohort or case.
+
+| Inventory | Retrieve full text | Clarify before disposition | Lower priority | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Formal search | 51 | 272 | 2,519 | 2,842 |
+| Selected supplementary reports | 20 | 10 | 0 | 30 |
+
+For the formal inventory, exact-identifier lookups provided usable indexed text for 2,442 identities through PubMed (1,341), OpenAlex (1,036) or NASA NTRS (65). These include brief summaries and publisher descriptions. The remaining 400 assessments used a title or identifier only. Secondary identifiers were checked against the returned title before assigning text. Each assessment preserves its source link, evidence basis and, where text was available, the SHA-256 of the normalized UTF-8 text. Supplementary assessments used the existing public source record and its cited locator.
+
+The assessment used rules for the population, setting, study design and endpoint to group records, followed by individual assessment of promising and ambiguous candidates and checks against the six seed reports. All six were recommended for retrieval. The recommendation prioritizes reports with original observations of symptomatic DCS during or after operational chamber training, including single-role cohorts, explicit zero events and plausible within-study risk factors. The clarification group includes poorly identified publications, mixed settings, uncertain diagnoses, missing source text and likely reprints. A low priority keeps the record available to both human reviewers. The sensitivity of these recommendations against independent human votes is unknown.
+
+Conkin's 2018 report advances because it contains original NASA training surveillance within a meta-analysis. The Israeli DCS series advances for its distinct training subgroup despite also reporting combat flights and diving. The Shaw report advances for its inside-observer exposure analysis. Selected cases and outbreaks can establish diagnosis, delayed presentation or links between reports. A case-selected flight alone cannot supply a program incidence denominator. Clinical DCS, inseparable DCI, hypoxia symptoms, arterial gas embolism and Doppler VGE require separate assessment. [Conkin et al.](https://pubmed.ncbi.nlm.nih.gov/30352646/) · [Israeli series](https://pubmed.ncbi.nlm.nih.gov/42345225/) · [Shaw outbreak](https://pubmed.ncbi.nlm.nih.gov/19522370/)
+
+To see the recommended full texts with reasons and sources in the review database, run the query below. Formal screening and PRISMA disposition counts continue to come from the documented votes of two independent humans. [Independent review workbook and instructions](chamber-linked-databases.md#record-independent-title-and-abstract-decisions)
+
+```sql
+SELECT a.inventory, p.display_title, a.review_focus, a.rationale, a.source_url, a.source_locator
+FROM review_abstract_triage a
+JOIN review_record r USING (record_key)
+JOIN review_report p ON p.report_id = r.report_id
+WHERE a.assessed_on = '2026-11-29' AND a.recommendation = 'advance'
+ORDER BY a.inventory, p.display_title;
+```
+
 ## Analysis and appraisal
 
 Estimate the association under each program's actual procedures. Report cases, exposures, risk per 1,000 and the staff-to-trainee risk ratio, with intervals and assumptions. Extract altitude, oxygen prebreathe, activity, repeated attendance, and follow-up by role. Consider a separate contrast restricted to matched protocols when data permit. Workload and prebreathe can be components of the occupational exposure itself.

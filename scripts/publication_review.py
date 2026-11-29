@@ -150,6 +150,17 @@ def load_register(db, root):
             "record_key reviewer stage revision decided_on decision reason locator",
             csv.DictReader(stream),
         )
+    with (directory / "abstract-triage.csv").open(encoding="utf-8", newline="") as stream:
+        _insert(
+            db, "review_abstract_triage",
+            "record_key report_id_at_review inventory assessor assessed_on evidence_basis "
+            "source_url source_locator text_sha256 recommendation review_focus rationale",
+            (dict(row, text_sha256=row["text_sha256"] or None) for row in csv.DictReader(stream)),
+        )
+    _insert(
+        db, "review_open_abstract", "record_key abstract_text attribution article_url license_url",
+        json.loads((directory / "screening-open-abstracts.json").read_bytes()),
+    )
     if db.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Invalid reference in publication register")
     if db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
