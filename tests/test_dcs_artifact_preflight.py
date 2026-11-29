@@ -63,6 +63,24 @@ class TestArtifactPreflight(unittest.TestCase):
         drive["artifacts"] += DRIVE["artifacts"]
         self.assertEqual(result(drive), "pdf_and_parse_reusable")
 
+    def test_zotero_only_pdf_cannot_establish_drive_custody(self):
+        zotero = {"access": "available", "artifacts": DRIVE["artifacts"] + ZOTERO["artifacts"]}
+        alternate = {**DRIVE["artifacts"][0], "sha256": OTHER}
+        for drive in (
+            None,
+            {"access": "unavailable"},
+            {"access": "restricted"},
+            {"access": "available", "artifacts": []},
+            {"access": "available", "artifacts": [alternate]},
+        ):
+            with self.subTest(drive=drive):
+                row = audit(CURATION, [TARGET], PARSER, drive, zotero)["rows"][0]
+                self.assertEqual(row["status"], "not_verified")
+                self.assertEqual(row["reason"], "expected_pdf_observed_only_in_zotero")
+        self.assertEqual(result(DRIVE, zotero), "pdf_and_parse_reusable")
+        zotero["artifacts"].append({"report_ref": REPORT2, "kind": "pdf", "sha256": PDF})
+        self.assertEqual(result(DRIVE, zotero), "conflict")
+
     def test_parse_version_config_and_input_must_all_match(self):
         for key, value in (("version", "2.0"), ("config_sha256", OTHER), ("name", "ocr")):
             with self.subTest(key=key):
@@ -146,6 +164,50 @@ class TestArtifactPreflight(unittest.TestCase):
         row = audit(curation, [{"report_ref": report}], PARSER)["rows"][0]
         self.assertTrue(row["report_id"].startswith("redacted:"))
         self.assertNotIn("/private/", json.dumps(row))
+
+    def test_relative_paths_are_redacted_and_persistent_identifiers_are_readable(self):
+        paths = ("exports/private/list.pdf", "report:exports/private/file", "exports/private/b")
+        ids = (REPORT, REPORT2, "doi:10.9876/a/b", "hdl:fub188/28100", "utmb:2152.3/7868")
+        curation = {"report_titles": dict.fromkeys((*paths, *ids), "Synthetic")}
+        targets = [{"report_ref": ref} for ref in (*paths, *ids, paths[0])]
+        rows = audit(curation, targets, PARSER)["rows"]
+        emitted = {r["target_row"]: r["report_id"] for r in rows}
+        for i, path in enumerate(paths, start=1):
+            self.assertRegex(emitted[i], r"^redacted:[0-9a-f]{64}$")
+            self.assertNotIn(path, json.dumps(rows))
+        self.assertEqual(emitted[1], emitted[len(targets)])
+        self.assertEqual(len({emitted[i] for i in range(1, len(paths) + 1)}), len(paths))
+        for i, ref in enumerate(ids, start=len(paths) + 1):
+            self.assertEqual(emitted[i], ref)
+
+    def test_cli_rejects_supplied_null_inventory(self):
+        script = Path(__file__).resolve().parents[1] / "scripts/dcs_artifact_preflight.py"
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "curation").write_text(json.dumps(CURATION), encoding="utf-8")
+            (work / "targets").write_text(
+                json.dumps({"targets": [TARGET], "parser": PARSER}), encoding="utf-8"
+            )
+            inventory = work / "private-inventory.json"
+            inventory.write_text("null", encoding="utf-8")
+            args = [sys.executable, str(script), "--curation", "curation", "--targets", "targets"]
+            for source in ("drive", "zotero"):
+                with self.subTest(source=source):
+                    proc = subprocess.run(
+                        [*args, f"--{source}", str(inventory)],
+                        cwd=work,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertIn("expected an object", proc.stderr)
+                    self.assertNotIn(inventory.name, proc.stderr)
+                    self.assertEqual(proc.stdout, "")
+            proc = subprocess.run(args, cwd=work, capture_output=True, text=True, check=True)
+            self.assertEqual(
+                json.loads(proc.stdout)["inventory_access"],
+                {"drive": "not_supplied", "zotero": "not_supplied"},
+            )
 
     def test_cli_stdout_json_csv_are_deterministic_and_do_not_write(self):
         root = Path(__file__).resolve().parents[1]

@@ -17,6 +17,7 @@ STATUSES = (
     "not_verified",
 )
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+:/#()%;&@=-]{0,299}")
+SLASH_ID_PREFIX = re.compile(r"(?:doi:10\.[0-9]{4,9}|(?:hdl|utmb):[A-Za-z0-9.]+)/")
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+@/-]{0,119}")
 SHA256 = re.compile(r"[A-Fa-f0-9]{64}")
 
@@ -45,6 +46,7 @@ def _public_id(report):
         ID.fullmatch(report)
         and not report.startswith("record:")
         and not any(token in report for token in (":/", "#"))
+        and ("/" not in report or SLASH_ID_PREFIX.match(report))
     ):
         return report
     return "redacted:" + hashlib.sha256(report.encode("utf-8")).hexdigest()
@@ -142,13 +144,15 @@ def _inventory(raw, source, index):
     return access, result
 
 
-def _status(report, expected, parser, pdfs, owners, parses):
+def _status(report, expected, parser, drive_pdfs, owners, parses):
     if report is None or expected is None:
         return "not_verified", "unmapped_report_or_unknown_expected_pdf"
     if owners[expected] - {report}:
         return "conflict", "expected_pdf_claimed_by_another_curated_report"
-    if expected not in pdfs[report]:
-        if pdfs[report]:
+    if expected not in drive_pdfs[report]:
+        if report in owners[expected]:
+            return "not_verified", "expected_pdf_observed_only_in_zotero"
+        if drive_pdfs[report]:
             return "not_verified", "only_different_pdf_renditions_observed"
         return "not_verified", "no_matching_verified_pdf_in_supplied_inventory"
 
@@ -182,7 +186,7 @@ def audit(curation, targets, parser, drive=None, zotero=None):
     index = _curation_index(curation)
     parser = _parser(parser, "target parser", required=True)
     sources = {}
-    pdfs, owners, parses = defaultdict(set), defaultdict(set), defaultdict(list)
+    drive_pdfs, owners, parses = defaultdict(set), defaultdict(set), defaultdict(list)
     for source, raw in (("drive", drive), ("zotero", zotero)):
         access, items = _inventory(raw, source, index)
         sources[source] = access
@@ -190,7 +194,8 @@ def audit(curation, targets, parser, drive=None, zotero=None):
             if report is None:
                 continue
             if kind == "pdf" and sha is not None:
-                pdfs[report].add(sha)
+                if source == "drive":
+                    drive_pdfs[report].add(sha)
                 owners[sha].add(report)
             elif kind == "parse":
                 parses[report].append((sha, source_pdf, observed_parser, receipt_output))
@@ -202,7 +207,7 @@ def audit(curation, targets, parser, drive=None, zotero=None):
         ref = _reference(row.get("report_ref"), label)
         report = index.get(ref)
         expected = _digest(row.get("pdf_sha256"), label)
-        status, reason = _status(report, expected, parser, pdfs, owners, parses)
+        status, reason = _status(report, expected, parser, drive_pdfs, owners, parses)
         rows.append(
             {"target_row": n, "report_id": _public_id(report), "status": status, "reason": reason}
         )
@@ -232,9 +237,10 @@ def _load(path, label):
     if path is None:
         return None
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
+        value = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
     except (OSError, UnicodeError, ValueError, RecursionError):
         raise InputError(f"cannot read {label} as unambiguous UTF-8 JSON") from None
+    return _object(value, label)
 
 
 def main(argv=None):
@@ -246,7 +252,7 @@ def main(argv=None):
     cli.add_argument("--format", choices=("json", "csv"), default="json")
     args = cli.parse_args(argv)
     try:
-        targets = _object(_load(args.targets, "targets"), "target input")
+        targets = _load(args.targets, "targets")
         result = audit(
             _load(args.curation, "curation"),
             targets.get("targets"),
