@@ -16,6 +16,44 @@ The two SQLite files can be queried independently. Each contains the same eviden
 
 ## Build and use a release
 
+For pull requests that change chamber inputs or database transformations, open
+the **Chamber database pair** check and download its `chamber-database-pair`
+artifact from the workflow run. The ZIP contains both SQLite files,
+`release.json` with the per-file checksums, and `build.json` with the source
+commit and build runtime. Extract all four files into one directory. GitHub
+requires a sign-in for artifact downloads and applies the repository's
+artifact retention period.
+
+### Record independent title and abstract decisions
+
+Create two private reviewer copies from the local source-linked TSV. Use a new
+output directory for each round.
+
+```sh
+python -m scripts.chamber_human_screening prepare clinical_selection_table.tsv reviewer-packets
+```
+
+The coordinator records which human is assigned to each packet and gives each
+reviewer their copy. In a SQLite editor, open the `screening` table and edit
+the `decision` column. Use **1** to advance to full text or **0** to recommend
+exclusion. Leave the cell blank (`NULL`) while the report is pending. Saving a
+decision records the UTC timestamp automatically.
+
+The coordinator compares the returned copies after independent review.
+
+```sh
+python -m scripts.chamber_human_screening compare reviewer_1.sqlite reviewer_2.sqlite
+```
+
+Two yes votes advance a report. Two no votes flag an exclusion candidate.
+Different votes require human adjudication. A blank cell keeps the report
+pending. Before recording a formal exclusion, capture its primary reason and
+map the report to its permanent occurrence key. Full-text review follows the
+[chamber protocol](chamber-publication-review.md#identification-and-review-decisions).
+Keep the reviewer copies in the local screening workspace.
+
+### Build a local copy
+
 From the repository root in the project Python environment, choose a new output directory for a changed release. Rebuilding identical contents in the same directory is supported.
 
 ```sh

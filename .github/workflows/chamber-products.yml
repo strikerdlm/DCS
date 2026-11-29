@@ -1,0 +1,58 @@
+name: Chamber database pair
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/chamber-products.yml'
+      - 'data/chamber/**'
+      - 'scripts/build_chamber_database.py'
+      - 'scripts/chamber_products.py'
+      - 'scripts/publication_review.py'
+      - 'scripts/review_identity.py'
+      - 'scripts/review_legacy.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-pair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build and verify paired databases
+        run: |
+          python -m scripts.chamber_products --output-dir artifacts/chamber-products/review-pair
+          python - <<'PY'
+          import json
+          import platform
+          import sqlite3
+          import subprocess
+          from pathlib import Path
+
+          from scripts.chamber_products import connect_pair
+
+          folder = Path("artifacts/chamber-products/review-pair")
+          with connect_pair(folder) as database:
+              evidence_release, = database.execute("SELECT release_id FROM main.dataset_release").fetchone()
+          provenance = {
+              "evidence_release": evidence_release,
+              "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "python": platform.python_version(),
+              "sqlite": sqlite3.sqlite_version,
+              "platform": platform.system(),
+          }
+          (folder / "build.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Upload the databases and manifests together
+        uses: actions/upload-artifact@v4
+        with:
+          name: chamber-database-pair
+          path: artifacts/chamber-products/review-pair/
+          if-no-files-found: error
