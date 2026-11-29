@@ -16,6 +16,14 @@ The two SQLite files can be queried independently. Each contains the same eviden
 
 ## Build and use a release
 
+For pull requests that change chamber inputs or database transformations, open
+the **Chamber database pair** check and download its `chamber-database-pair`
+artifact from the workflow run. The ZIP contains both SQLite files,
+`release.json` with the per-file checksums, and `build.json` with the source
+commit and build runtime. Extract all four files into one directory. GitHub
+requires a sign-in for artifact downloads and applies the repository's
+artifact retention period.
+
 From the repository root in the project Python environment, choose a new output directory for a changed release. Rebuilding identical contents in the same directory is supported.
 
 ```sh
