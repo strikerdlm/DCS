@@ -38,8 +38,8 @@ All files are UTF-8 JSON. The targets object contains:
   exact curated `record_key` alias. Do not substitute a filename, an unverified
   DOI, a study ID or a cohort-overlap annotation.
 
-Each supplied inventory contains `access` (`available`, `restricted`, or
-`unavailable`) and optional `artifacts`. Only an available inventory may
+Each supplied inventory must be a JSON object with `access` (`available`,
+`restricted`, or `unavailable`) and optional `artifacts`. Only an available inventory may
 include rows; availability does **not** assert completeness. Each row has:
 
 | Kind | Fields |
@@ -56,17 +56,18 @@ The command compares the supplied observations and receipts; it cannot attest
 their provenance or recompute hashes independently. Artifact filenames and
 any extra export fields are not used or returned. Opaque curated report IDs
 that contain location-like text are emitted as deterministic redacted tokens;
-unmapped target references are not echoed.
+unmapped target references are not echoed. Relative paths are redacted too.
+Curated DOI and Handle identifiers can retain their bibliographic slashes.
 
 ## Interpret the states
 
 | State | Meaning |
 | --- | --- |
-| `pdf_and_parse_reusable` | Exact PDF hash attached to the curated report, plus a parse whose source PDF, parser configuration and observed/receipt output hashes agree. |
-| `pdf_reusable_parse_unverified` | Exact linked PDF, but no verified compatible parse. Missing metadata does not prove absence. |
-| `parse_stale` | Exact linked PDF; fully specified parse receipts are for a different PDF/hash or parser configuration and no compatible candidate is available in these exports. |
+| `pdf_and_parse_reusable` | Drive links the exact PDF hash to the curated report. A parse from either export matches the source PDF, parser configuration and observed/receipt output hashes. |
+| `pdf_reusable_parse_unverified` | Drive verifies the exact linked PDF. The supplied exports lack a verified compatible parse. |
+| `parse_stale` | Drive verifies the exact linked PDF. Fully specified parse receipts refer to a different PDF or parser configuration, and the exports contain no compatible candidate. |
 | `conflict` | Exact expected PDF hash appears on another curated report, a compatible receipt disagrees with its observed output hash, or distinct output hashes are claimed for the same current parse pairing. Resolve before reuse. |
-| `not_verified` | Unmapped identity, unknown expected bytes, or no observed exact PDF. Alternate renditions alone do not prove the target absent. |
+| `not_verified` | Unmapped identity, unknown expected bytes, or missing Drive confirmation of the exact PDF. A Zotero-only match is identified in the reason field. |
 
 One report may have multiple legitimate scans or editions. If one exact
 rendition is independently verified, other renditions alone do not invalidate
