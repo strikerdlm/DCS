@@ -9,7 +9,6 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-
 STATUSES = (
     "pdf_and_parse_reusable",
     "pdf_reusable_parse_unverified",
@@ -42,8 +41,10 @@ def _public_id(report):
     """Do not emit opaque record IDs containing raw URLs or source paths."""
     if report is None:
         return None
-    if ID.fullmatch(report) and not report.startswith("record:") and not any(
-        token in report for token in (":/", "#")
+    if (
+        ID.fullmatch(report)
+        and not report.startswith("record:")
+        and not any(token in report for token in (":/", "#"))
     ):
         return report
     return "redacted:" + hashlib.sha256(report.encode("utf-8")).hexdigest()
@@ -202,9 +203,9 @@ def audit(curation, targets, parser, drive=None, zotero=None):
         report = index.get(ref)
         expected = _digest(row.get("pdf_sha256"), label)
         status, reason = _status(report, expected, parser, pdfs, owners, parses)
-        rows.append({
-            "target_row": n, "report_id": _public_id(report), "status": status, "reason": reason
-        })
+        rows.append(
+            {"target_row": n, "report_id": _public_id(report), "status": status, "reason": reason}
+        )
     rows.sort(
         key=lambda item: (item["report_id"] is None, item["report_id"] or "", item["target_row"])
     )
@@ -259,7 +260,8 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=True, indent=2))
     else:
         writer = csv.DictWriter(
-            sys.stdout, fieldnames=("target_row", "report_id", "status", "reason"),
+            sys.stdout,
+            fieldnames=("target_row", "report_id", "status", "reason"),
             lineterminator="\n",
         )
         writer.writeheader()

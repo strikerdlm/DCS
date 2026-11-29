@@ -4,13 +4,13 @@ import copy
 import csv
 import io
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
-from scripts.dcs_artifact_preflight import audit, InputError
+from scripts.dcs_artifact_preflight import InputError, audit
 
 PDF = "a" * 64
 OTHER = "b" * 64
@@ -32,8 +32,15 @@ DRIVE = {
 ZOTERO = {
     "access": "available",
     "artifacts": [
-        {"report_ref": REPORT, "kind": "parse", "sha256": OUT, "receipt_output_sha256": OUT, "source_pdf_sha256": PDF,
-         "parser": PARSER, "path": "/private/renamed.md"}
+        {
+            "report_ref": REPORT,
+            "kind": "parse",
+            "sha256": OUT,
+            "receipt_output_sha256": OUT,
+            "source_pdf_sha256": PDF,
+            "parser": PARSER,
+            "path": "/private/renamed.md",
+        }
     ],
 }
 
@@ -78,9 +85,10 @@ class TestArtifactPreflight(unittest.TestCase):
             self.assertEqual(result({"access": access}, None), "not_verified")
         self.assertEqual(result(None, None), "not_verified")
         self.assertEqual(result(zotero=None), "pdf_reusable_parse_unverified")
-        drive = {"access": "available", "artifacts": [
-            {"report_ref": ALIAS, "kind": "pdf", "name": "same-looking.pdf"}
-        ]}
+        drive = {
+            "access": "available",
+            "artifacts": [{"report_ref": ALIAS, "kind": "pdf", "name": "same-looking.pdf"}],
+        }
         self.assertEqual(result(drive), "not_verified")
         zotero = copy.deepcopy(ZOTERO)
         del zotero["artifacts"][0]["sha256"]
@@ -93,10 +101,13 @@ class TestArtifactPreflight(unittest.TestCase):
         drive["artifacts"] += [{"report_ref": REPORT2, "kind": "pdf", "sha256": PDF}]
         self.assertEqual(result(drive), "conflict")
         zotero = copy.deepcopy(ZOTERO)
-        zotero["artifacts"] += [{**zotero["artifacts"][0], "sha256": OTHER, "receipt_output_sha256": OTHER}]
+        zotero["artifacts"] += [
+            {**zotero["artifacts"][0], "sha256": OTHER, "receipt_output_sha256": OTHER}
+        ]
         self.assertEqual(result(zotero=zotero), "conflict")
-        self.assertEqual(result(target={"report_ref": "unmapped#1", "pdf_sha256": PDF}),
-                         "not_verified")
+        self.assertEqual(
+            result(target={"report_ref": "unmapped#1", "pdf_sha256": PDF}), "not_verified"
+        )
 
     def test_parse_requires_receipt_and_independent_output_hash_to_agree(self):
         zotero = copy.deepcopy(ZOTERO)
@@ -106,18 +117,23 @@ class TestArtifactPreflight(unittest.TestCase):
         self.assertEqual(result(zotero=zotero), "conflict")
 
     def test_unresolved_receipt_not_promoted_by_filename_or_hash(self):
-        drive = {"access": "available", "artifacts": [
-            {**DRIVE["artifacts"][0], "report_ref": "unmapped#1"},
-        ]}
+        drive = {
+            "access": "available",
+            "artifacts": [
+                {**DRIVE["artifacts"][0], "report_ref": "unmapped#1"},
+            ],
+        }
         self.assertEqual(result(drive), "not_verified")
 
     def test_malformed_input_fails_without_leaking_path(self):
         with self.assertRaisesRegex(InputError, "invalid SHA-256"):
             result(target={**TARGET, "pdf_sha256": "/private/dcs.pdf"})
         with self.assertRaisesRegex(InputError, "conflicting curated alias"):
-            audit({"aliases": CURATION["aliases"] + [
-                {"record_key": ALIAS, "report_id": REPORT2}
-            ]}, [TARGET], PARSER)
+            audit(
+                {"aliases": CURATION["aliases"] + [{"record_key": ALIAS, "report_id": REPORT2}]},
+                [TARGET],
+                PARSER,
+            )
         with self.assertRaisesRegex(InputError, "unavailable inventory must not"):
             result({"access": "restricted", "artifacts": DRIVE["artifacts"]})
 
@@ -135,9 +151,18 @@ class TestArtifactPreflight(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
-            files = [("curation", CURATION), ("targets", {"targets": [
-                {"report_ref": REPORT2}, {**TARGET, "report_ref": ALIAS}
-            ], "parser": PARSER}), ("drive", DRIVE), ("zotero", ZOTERO)]
+            files = [
+                ("curation", CURATION),
+                (
+                    "targets",
+                    {
+                        "targets": [{"report_ref": REPORT2}, {**TARGET, "report_ref": ALIAS}],
+                        "parser": PARSER,
+                    },
+                ),
+                ("drive", DRIVE),
+                ("zotero", ZOTERO),
+            ]
             args = [sys.executable, str(root / "scripts/dcs_artifact_preflight.py")]
             for name, data in files:
                 path = work / f"{name}.json"
@@ -146,8 +171,9 @@ class TestArtifactPreflight(unittest.TestCase):
             before = {p.name: p.read_bytes() for p in work.iterdir()}
 
             def run(*extra):
-                return subprocess.run(args + list(extra), cwd=work, check=True,
-                                      capture_output=True, text=True).stdout
+                return subprocess.run(
+                    args + list(extra), cwd=work, check=True, capture_output=True, text=True
+                ).stdout
 
             raw = run()
             self.assertEqual(raw, run())
@@ -156,8 +182,9 @@ class TestArtifactPreflight(unittest.TestCase):
             self.assertEqual(output["total"], 2)
             self.assertEqual(output["counts"]["pdf_and_parse_reusable"], 1)
             rows = list(csv.DictReader(io.StringIO(run("--format", "csv"))))
-            self.assertEqual([row["status"] for row in rows],
-                             ["pdf_and_parse_reusable", "not_verified"])
+            self.assertEqual(
+                [row["status"] for row in rows], ["pdf_and_parse_reusable", "not_verified"]
+            )
             self.assertEqual({p.name: p.read_bytes() for p in work.iterdir()}, before)
 
 
