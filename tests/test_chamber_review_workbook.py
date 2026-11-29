@@ -8,10 +8,54 @@ from datetime import date
 import pytest
 
 openpyxl = pytest.importorskip("openpyxl")
-from scripts.chamber_human_screening import compare
-from scripts.chamber_review_workbook import export, import_votes
+from scripts.chamber_human_screening import compare  # noqa: E402
+from scripts.chamber_review_workbook import export, import_votes  # noqa: E402
 
 PRIVATE_TEXT = "Private indexed text for synthetic report."
+
+
+def test_model_comparison_is_separate_from_human_votes(workbooks, tmp_path):
+    from scripts.evaluate_chamber_screening import model_votes, score
+
+    database, _, _ = workbooks
+    baseline = tmp_path / "issued-model.xlsx"
+    current = {"k1": {"url": "https://example.org/1", "title": "Report 1", "text": "Fresh abstract."}}
+    export(database, baseline, current_text=current, model_comparison=True)
+    returned = tmp_path / "returned-model.xlsx"
+    wb = openpyxl.load_workbook(baseline)
+    assert wb.active.title == "Review" and wb["Review"]["D3"].value == "Fresh abstract."
+    models = wb["AI comparison"]
+    assert str(models.data_validations.dataValidation[0].sqref) == "B4:D7"
+    assert models["E4"].protection.locked and not models["B4"].protection.locked
+    assert "COUNT(B4:D4)=3" in models["E4"].value
+    for i, scores in enumerate(((1, 0, 1), (0, 1, 0), (None, 1, 1), (0, 0, 0)), 4):
+        for col, vote in enumerate(scores, 2):
+            models.cell(i, col).value = vote
+    wb["Review"]["A2"] = 0
+    wb.save(returned)
+    wb.close()
+    packet = tmp_path / "v.sqlite"
+    import_votes(database, returned, packet, "reviewer_1", date(2026, 11, 29), issued_workbook=baseline)
+    with sqlite3.connect(packet) as db:
+        assert db.execute("SELECT decision FROM screening ORDER BY report_order").fetchall() == [
+            (0,), (None,), (None,), (None,),
+        ]
+    keys = {f"k{i}" for i in range(4)}
+    predictions = model_votes(returned, keys)
+    assert predictions["majority"] == {"k0": 1, "k1": 0, "k2": None, "k3": 0}
+    assert score(keys, dict.fromkeys(keys, 1), predictions["majority"])["recall"] is None
+    evidence = {"k0": 1, "k1": 0, "k2": 1, "k3": 0}
+    assert score(keys, evidence, predictions["model_2"])["recall"] == 0.5
+    assert score(keys, dict.fromkeys(keys, 0), predictions["model_2"])["recall"] is None
+
+
+@pytest.mark.parametrize("field,value", [("url", "https://other.example"), ("title", "Other paper"), ("text", "")])
+def test_private_current_abstract_requires_source_and_title(workbooks, tmp_path, field, value):
+    database, _, _ = workbooks
+    entry = {"url": "https://example.org/1", "title": "Report 1", "text": "Fresh abstract."}
+    entry[field] = value
+    with pytest.raises(ValueError):
+        export(database, tmp_path / "wrong.xlsx", current_text={"k1": entry})
 
 
 @pytest.fixture

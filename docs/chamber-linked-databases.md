@@ -26,6 +26,18 @@ artifact retention period.
 
 ### Record independent title and abstract decisions
 
+The updated screening workbook opens on **Review**. Column D holds the available abstract or indexed description and column E links to the source. Use separate copies for each human and for the parallel model runs. Save the human votes independently before inspecting any model classifications.
+
+On **AI comparison**, enter the exact model names/versions and prompt or run identifiers at the top. The three input columns accept 1 (advance), 0 (recommend exclusion), or blank (pending). Match model outputs by occurrence key. The result is the majority of three completed binary votes. The human packet importer reads column A of **Review**. A public copy includes the licensed text. Rebuild a private copy from the same release when additional indexed text is available:
+
+```sh
+python -m scripts.chamber_review_workbook export systematic-review.sqlite issued-blank.xlsx --model-comparison --local-indexed-text matched.json --current-indexed-text current.json
+```
+
+Both text options are optional. `matched.json` maps occurrence keys to the text matching the frozen SHA-256. `current.json` maps other occurrence keys to objects with `url`, `title` and `text`. The exporter verifies the source or bibliographic identifier and compares the report title. Retain the retrieval files and exact issued workbook privately. The Review sheet identifies refreshed text in the attribution column. Use the source link for a citation-only record and the expanded Excel formula bar for unusually long abstracts.
+
+For the coordinator comparison, use the [prespecified evaluation](chamber-screening-evaluation.md).
+
 Download the [blank Excel workbook](../data/chamber/publication-review/reviewer-packets/abstract-screening.xlsx) for the 29 November 2026 round. Keep the exact blank workbook in the coordinator's private workspace and give each human reviewer a separate copy of the same evidence view. Keep a locally enriched blank workbook private as well. In the **Review** sheet, enter **1** to advance to full text or **0** to recommend exclusion in the yellow decision column. A blank cell means pending. Each row includes a source link and a permanent occurrence key. The public template includes PMC abstracts with verified redistribution terms and attribution. The working copy can also display the indexed text recovered locally.
 
 The workbook lists the full formal search inventory and labels the selected supplementary reports. It opens in title order and contains no machine recommendations. Save returned copies in the local screening workspace. To compare two completed copies, the coordinator can import each into a new SQLite packet. Record each human's identity separately and supply their confirmed UTC completion date for the round. This is a round-level date. Excel records no individual cell edit times. Use the project environment with the `fac` extra for the Excel commands.

@@ -5,9 +5,12 @@ import hashlib
 import json
 import math
 import os
+import re
 import sqlite3
+import unicodedata
 from contextlib import closing, contextmanager
 from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -17,6 +20,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from scripts.chamber_human_screening import SCHEMA, SOURCE_FIELDS
+from scripts.chamber_model_comparison import GUIDE_LABEL, GUIDE_TEXT, SHEET, add_model_sheet
 
 HEADERS = (
     "Decision (1/0)", "Report title", "Year", "Abstract or indexed text", "Read source",
@@ -60,11 +64,43 @@ def new_file(path):
     with TemporaryDirectory(dir=path.parent) as temp:
         finished = Path(temp) / path.name
         yield finished
-        os.link(finished, path)
+        if os.name == "nt":
+            # Same-volume Windows rename publishes atomically and refuses an existing destination.
+            finished.rename(path)
+        else:
+            os.link(finished, path)
 
 
-def export(database, output, local_text=None):
+def current_evidence(record, entry):
+    """Bind a fresh indexed copy to both its source and the report title."""
+    urls = {record["source_url"]}
+    if record["pmid"]:
+        urls.add(f"https://pubmed.ncbi.nlm.nih.gov/{record['pmid']}/")
+    if record["doi"]:
+        urls.add(f"https://doi.org/{record['doi'].lower()}")
+
+    def words(value):
+        return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", value).casefold()))
+
+    if (not isinstance(entry, dict) or entry.get("url") not in urls
+            or not isinstance(entry.get("title"), str) or not isinstance(entry.get("text"), str)):
+        raise ValueError("Fresh indexed evidence needs a matching source URL, title and text.")
+    title = words(entry["title"])
+    if not title or SequenceMatcher(None, title, words(record["display_title"]), autojunk=False).ratio() < 0.94:
+        raise ValueError("Fresh indexed evidence does not match the report title.")
+    text = entry["text"]
+    if not text.strip() or len(text) > 32767:
+        raise ValueError("Indexed text must fit in a single nonempty Excel cell.")
+    return text
+
+
+def export(database, output, local_text=None, *, current_text=None, model_comparison=False):
     release, records = inventory(database)
+    keys = {record["record_key"] for record in records}
+    if (set(current_text or {}) | set(local_text or {})) - keys:
+        raise ValueError("Indexed text contains an occurrence outside the inventory.")
+    if set(current_text or {}) & set(local_text or {}):
+        raise ValueError("An occurrence has two private evidence entries.")
     wb = Workbook()
     guide = wb.active
     guide.title = "Instructions"
@@ -81,6 +117,10 @@ def export(database, output, local_text=None):
         ("Inventory", "Formal search results and selected supplementary reports are labeled on each row. Repeated search hits share a provisional report identity. Check overlapping reports at full text."),
     ):
         guide.append([label, value])
+    if model_comparison:
+        guide.append((GUIDE_LABEL, GUIDE_TEXT))
+        guide.append(("Reading the abstract", "Column D contains the available source text. "
+                      "Expand the Excel formula bar to read long cells. For a blank cell, follow Read source."))
     guide.column_dimensions["A"].width = 24
     guide.column_dimensions["B"].width = 93
     for n, row in enumerate(guide, 1):
@@ -106,13 +146,16 @@ def export(database, output, local_text=None):
         private = (local_text or {}).get(r["record_key"])
         if private and hashlib.sha256(private.encode()).hexdigest() != r["text_sha256"]:
             raise ValueError(f"Indexed text has changed for {r['record_key']}.")
-        abstract = private or r["abstract_text"]
+        fresh = (current_text or {}).get(r["record_key"])
+        abstract = current_evidence(r, fresh) if fresh else (private or r["abstract_text"])
         label = "Open source" if r["evidence_basis"] in ("Title only", "Existing source locator") else "Open abstract"
         ws.append((None, r["display_title"], r["year"], abstract, label, r["source_locator"],
                    r["inventory"], r["pmid"], r["doi"], r["report_id"], r["record_key"],
-                   None if private else r["attribution"], None if private else r["license_url"]))
-        ws.cell(n, 5).hyperlink = r["source_url"] if private else (r["article_url"] or r["source_url"])
-        if not private and r["license_url"]:
+                   "Current indexed text" if fresh else (None if private else r["attribution"]),
+                   None if private or fresh else r["license_url"]))
+        ws.cell(n, 5).hyperlink = fresh["url"] if fresh else (
+            r["source_url"] if private else (r["article_url"] or r["source_url"]))
+        if not private and not fresh and r["license_url"]:
             ws.cell(n, 13).hyperlink = r["license_url"]
         for cell in next(ws.iter_rows(min_row=n, max_row=n, max_col=len(HEADERS))):
             if isinstance(cell.value, str):
@@ -133,6 +176,9 @@ def export(database, output, local_text=None):
     dv.add(f"A2:A{ws.max_row}")
     ws.protection.sheet = True
     ws.protection.autoFilter = False
+    if model_comparison:
+        add_model_sheet(wb, records)
+        wb.active = ws
     with new_file(output) as path:
         wb.save(path)
 
@@ -160,8 +206,16 @@ def read_review_copy(path, digest, *, baseline):
         # Parser exceptions can expose original cell contents or link destinations.
         raise ReviewWorkbookError(f"{role} could not be read as an XLSX file.") from None
     with closing(workbook) as wb:
-        if wb.sheetnames != ["Instructions", "Review"]:
+        expected_sheets = ["Instructions", "Review"]
+        if "Instructions" in wb and wb["Instructions"]["A11"].value == GUIDE_LABEL:
+            expected_sheets.append(SHEET)
+        if wb.sheetnames != expected_sheets:
             raise ReviewWorkbookError(f"{role} must contain the original Instructions and Review sheets.")
+        if baseline and SHEET in wb and any(
+            cell.value is not None
+            for cells in wb[SHEET].iter_rows(min_row=4, min_col=2, max_col=4) for cell in cells
+        ):
+            raise ReviewWorkbookError("Issue the blank model inputs for independent human screening.")
         guide = wb["Instructions"]
         if guide["B9"].value != digest:
             raise ReviewWorkbookError(f"{role} and database screening inventories differ.")
@@ -250,6 +304,9 @@ def main():
     make.add_argument("xlsx", type=Path)
     make.add_argument("--local-indexed-text", type=Path,
                       help="Private JSON mapping occurrence keys to the original indexed text")
+    make.add_argument("--current-indexed-text", type=Path,
+                      help="Private occurrence-keyed JSON with source URL, title and current indexed text")
+    make.add_argument("--model-comparison", action="store_true", help="Add the three-model comparison tab")
     receive = subs.add_parser("import", help="Read one completed workbook into a new private packet")
     receive.add_argument("database", type=Path)
     receive.add_argument("xlsx", type=Path)
@@ -262,7 +319,8 @@ def main():
     args = parser.parse_args()
     if args.command == "export":
         private = json.loads(args.local_indexed_text.read_bytes()) if args.local_indexed_text else None
-        export(args.database, args.xlsx, private)
+        current = json.loads(args.current_indexed_text.read_bytes()) if args.current_indexed_text else None
+        export(args.database, args.xlsx, private, current_text=current, model_comparison=args.model_comparison)
     else:
         try:
             import_votes(args.database, args.xlsx, args.packet, args.slot, args.reviewed_on,
