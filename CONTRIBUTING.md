@@ -78,6 +78,9 @@ outcomes, research exposures and model results distinct.
 
 ### Full-text archive
 
+- Use the [artifact custody preflight](docs/dcs-artifact-preflight.md) before
+  retrieving or parsing an existing rendition again. Keep authoritative
+  custody records in Drive and private export files out of Git.
 - Validate recovered PDFs and preserve their source bytes. Organize originals
   by report type. Put PDFs with verified public redistribution rights in the
   [full-text archive](data/chamber/publication-review/full-text/README.md).
