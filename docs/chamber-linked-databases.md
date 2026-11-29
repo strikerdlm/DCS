@@ -26,17 +26,17 @@ artifact retention period.
 
 ### Record independent title and abstract decisions
 
-Download the [blank Excel workbook](../data/chamber/publication-review/reviewer-packets/abstract-screening.xlsx) for the 29 November 2026 round. Give each human reviewer a separate private copy. In the **Review** sheet, enter **1** to advance to full text or **0** to recommend exclusion in the yellow decision column. A blank cell means pending. Each row includes a source link and a permanent occurrence key. The public template includes PMC abstracts with verified redistribution terms and attribution. The working copy can also display the indexed text recovered locally.
+Download the [blank Excel workbook](../data/chamber/publication-review/reviewer-packets/abstract-screening.xlsx) for the 29 November 2026 round. Keep the exact blank workbook in the coordinator's private workspace and give each human reviewer a separate copy of the same evidence view. Keep a locally enriched blank workbook private as well. In the **Review** sheet, enter **1** to advance to full text or **0** to recommend exclusion in the yellow decision column. A blank cell means pending. Each row includes a source link and a permanent occurrence key. The public template includes PMC abstracts with verified redistribution terms and attribution. The working copy can also display the indexed text recovered locally.
 
 The workbook lists the full formal search inventory and labels the selected supplementary reports. It opens in title order and contains no machine recommendations. Save returned copies in the local screening workspace. To compare two completed copies, the coordinator can import each into a new SQLite packet. Record each human's identity separately and supply their confirmed UTC completion date for the round. This is a round-level date. Excel records no individual cell edit times. Use the project environment with the `fac` extra for the Excel commands.
 
 ```sh
-python -m scripts.chamber_review_workbook import systematic-review.sqlite reviewer-1.xlsx reviewer_1.sqlite --slot reviewer_1 --reviewed-on YYYY-MM-DD
-python -m scripts.chamber_review_workbook import systematic-review.sqlite reviewer-2.xlsx reviewer_2.sqlite --slot reviewer_2 --reviewed-on YYYY-MM-DD
+python -m scripts.chamber_review_workbook import systematic-review.sqlite reviewer-1.xlsx reviewer_1.sqlite --issued-workbook issued-blank.xlsx --slot reviewer_1 --reviewed-on YYYY-MM-DD
+python -m scripts.chamber_review_workbook import systematic-review.sqlite reviewer-2.xlsx reviewer_2.sqlite --issued-workbook issued-blank.xlsx --slot reviewer_2 --reviewed-on YYYY-MM-DD
 python -m scripts.chamber_human_screening compare reviewer_1.sqlite reviewer_2.sqlite
 ```
 
-The import verifies the screening inventory, report identities and binary votes. It creates private packets for human reconciliation. To generate another blank template, use `python -m scripts.chamber_review_workbook export systematic-review.sqlite new-template.xlsx`. The coordinator can read the [advisory triage methods and results](chamber-publication-review.md#advisory-title-and-abstract-triage-on-29-november-2026) separately.
+Use `--issued-workbook` to point to the coordinator-held original for the exact evidence view distributed to the reviewers, never to a returned copy. Public and locally enriched workbooks can have the same inventory digest but different text, links or attribution. The import matches protected cell contents and link destinations by occurrence key against the blank original before creating a private packet for human reconciliation. A normal save or a reorder of complete, unchanged rows is acceptable. Only binary decisions or blanks may differ; if the original is missing, recover it from the coordinator's records before importing. To generate another blank template, use `python -m scripts.chamber_review_workbook export systematic-review.sqlite new-template.xlsx`. The coordinator can read the [advisory triage methods and results](chamber-publication-review.md#advisory-title-and-abstract-triage-on-29-november-2026) separately.
 
 Create two private reviewer copies from the local source-linked TSV. Use a new
 output directory for each round.
