@@ -36,6 +36,29 @@ CREATE TABLE review_record (
 ) STRICT;
 CREATE INDEX review_record_report_idx ON review_record(report_id);
 CREATE INDEX review_record_doi_idx ON review_record(doi);
+
+-- Advisory assessments of the frozen report groups. Only human votes enter review_screening.
+CREATE TABLE review_abstract_triage (
+    record_key TEXT NOT NULL REFERENCES review_record,
+    report_id_at_review TEXT NOT NULL,
+    inventory TEXT NOT NULL CHECK(inventory IN ('formal', 'supplementary')),
+    assessor TEXT NOT NULL,
+    assessed_on TEXT NOT NULL,
+    evidence_basis TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    source_locator TEXT NOT NULL,
+    text_sha256 TEXT CHECK(text_sha256 IS NULL OR length(text_sha256)=64),
+    recommendation TEXT NOT NULL CHECK(recommendation IN ('advance','clarify','low_priority')),
+    review_focus TEXT NOT NULL,
+    rationale TEXT NOT NULL CHECK(length(trim(rationale))>0),
+    PRIMARY KEY(record_key, assessor, assessed_on)
+) STRICT;
+
+CREATE TABLE review_open_abstract (
+    record_key TEXT PRIMARY KEY REFERENCES review_record,
+    abstract_text TEXT NOT NULL, attribution TEXT NOT NULL,
+    article_url TEXT NOT NULL, license_url TEXT NOT NULL
+) STRICT;
 CREATE VIEW review_publication_catalog AS
     SELECT p.report_id,p.display_title,
            group_concat(DISTINCT r.year) AS reported_years,

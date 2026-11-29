@@ -13,6 +13,25 @@ def test_publication_register_build(tmp_path):
     with sqlite3.connect(path) as db:
         assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+        # Cover each formal report once, even when independent provider hits repeat.
+        assert db.execute("""
+            WITH formal AS (
+                SELECT DISTINCT r.report_id FROM review_record r JOIN review_retrieval q USING(run_id)
+                WHERE q.snapshot LIKE '%/retrievals-2026-11-20-formal-operational-chamber.json'
+                  AND json_extract(q.parameters_json,'$.counts_toward_formal_identification')=1
+            )
+            SELECT count(*), count(DISTINCT a.report_id_at_review), count(f.report_id)
+            FROM review_abstract_triage a LEFT JOIN formal f ON f.report_id=a.report_id_at_review
+            WHERE a.inventory='formal' AND a.assessed_on='2026-11-29'
+        """).fetchone() == (2842, 2842, 2842)
+        assert db.execute("""
+            SELECT count(DISTINCT s.report_id) FROM review_seed_role_cell s
+            JOIN review_abstract_triage a ON a.report_id_at_review=s.report_id
+            WHERE a.recommendation='advance' AND a.assessed_on='2026-11-29'
+        """).fetchone() == (6,)
+        assert db.execute("""
+            SELECT count(*) FROM review_current_screening WHERE reviewer LIKE 'Codex%'
+        """).fetchone() == (0,)
         assert db.execute(
             "SELECT sum(registered_dcs_events) FROM fac_official_chamber_year"
         ).fetchone() == (54,)
