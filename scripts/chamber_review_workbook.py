@@ -137,44 +137,109 @@ def export(database, output, local_text=None):
         wb.save(path)
 
 
-def import_votes(database, workbook, output, slot, reviewed_on):
-    """Create a coordinator-dated private SQLite packet compatible with compare."""
-    _, records = inventory(database)
-    wb = load_workbook(workbook, read_only=True)
+class ReviewWorkbookError(ValueError):
+    """A privacy-safe validation error for the coordinator."""
+
+
+def evidence_cell(cell):
+    """Represent workbook content, not formatting or ZIP serialization."""
+    link = cell.hyperlink
+    return (
+        cell.value,
+        cell.data_type if cell.value is not None else None,
+        (link.target, link.location, link.display, link.tooltip) if link else None,
+    )
+
+
+def read_review_copy(path, digest, *, baseline):
+    role = "Issued workbook" if baseline else "Returned workbook"
+    # The streaming reader does not expose resolved hyperlink targets.
     try:
-        if wb["Instructions"]["B9"].value != inventory_hash(records):
-            raise ValueError("Workbook and database screening inventories differ.")
-        rows = wb["Review"].values
-        if tuple(next(rows)) != HEADERS:
-            raise ValueError("Review column headers have changed.")
-        votes = {}
+        workbook = load_workbook(path, data_only=False, keep_links=False)
+    except Exception:  # noqa: BLE001 - untrusted parser errors must not disclose cell content
+        # Parser exceptions can expose original cell contents or link destinations.
+        raise ReviewWorkbookError(f"{role} could not be read as an XLSX file.") from None
+    with closing(workbook) as wb:
+        if wb.sheetnames != ["Instructions", "Review"]:
+            raise ReviewWorkbookError(f"{role} must contain the original Instructions and Review sheets.")
+        guide = wb["Instructions"]
+        if guide["B9"].value != digest:
+            raise ReviewWorkbookError(f"{role} and database screening inventories differ.")
+        instructions = {cell.coordinate: evidence_cell(cell) for row in guide.iter_rows()
+                        for cell in row if cell.value is not None or cell.hyperlink}
+        rows = wb["Review"].iter_rows(min_col=1, max_col=max(len(HEADERS), wb["Review"].max_column))
+        header = next(rows)
+        if (tuple(cell.value for cell in header[:len(HEADERS)]) != HEADERS
+                or any(cell.value is not None or cell.hyperlink for cell in header[len(HEADERS):])):
+            raise ReviewWorkbookError(f"{role} review column headers have changed.")
+        headers = tuple(evidence_cell(cell) for cell in header[:len(HEADERS)])
+        evidence, votes = {}, {}
         for row in rows:
-            vote, key = row[0], row[10]
-            if key in votes or not key:
-                raise ValueError("Duplicate or missing occurrence key in workbook.")
-            if vote is not None and (type(vote) not in (int, float) or vote not in (0, 1)):
-                raise ValueError(f"Invalid binary decision for {key}.")
-            votes[key] = (row[1], row[9], vote)
-        if votes.keys() != {r["record_key"] for r in records}:
-            raise ValueError("Workbook and release contain different report inventories.")
-        packet = []
-        for n, r in enumerate(records, 1):
-            title, report_id, vote = votes[r["record_key"]]
-            if (title, report_id) != (r["display_title"], r["report_id"]):
-                raise ValueError(f"Report identity changed for {r['record_key']}.")
-            packet.append((n, r["record_key"], title, r["inventory"], r["source_url"],
-                           r["source_locator"], r["pmid"] or "", r["doi"] or "", vote,
-                           reviewed_on.isoformat() if vote is not None else None))
-    finally:
-        wb.close()
-    with new_file(output) as path:
-        with closing(sqlite3.connect(path)) as db, db:
-            db.executescript(SCHEMA)
-            db.execute("INSERT INTO packet VALUES (?)", (slot,))
-            db.executemany(
-                f"INSERT INTO screening(report_order,{','.join(SOURCE_FIELDS)},decision,decided_at_utc)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?)", packet,
-            )
+            vote, key = row[0], row[10].value
+            if any(cell.value is not None or cell.hyperlink for cell in row[len(HEADERS):]):
+                raise ReviewWorkbookError(f"{role} contains evidence outside the review columns.")
+            if not any(cell.value is not None or cell.hyperlink for cell in row):
+                continue
+            if not isinstance(key, str) or not key or key in votes:
+                raise ReviewWorkbookError(f"Duplicate or missing occurrence key in {role.lower()}.")
+            if baseline and (vote.value is not None or vote.hyperlink):
+                raise ReviewWorkbookError("Issued workbook must be a blank reviewer template.")
+            if vote.hyperlink or (vote.value is not None
+                                  and (type(vote.value) not in (int, float) or vote.value not in (0, 1))):
+                raise ReviewWorkbookError(f"Invalid binary decision on row {vote.row}.")
+            votes[key] = vote.value
+            evidence[key] = tuple(evidence_cell(cell) for cell in row[1:len(HEADERS)])
+    return instructions, headers, evidence, votes
+
+
+def import_votes(database, workbook, output, slot, reviewed_on, *, issued_workbook):
+    """Verify the issued evidence view before creating a private SQLite packet."""
+    try:
+        same_file = workbook.samefile(issued_workbook)
+    except OSError:
+        raise ReviewWorkbookError("Both issued and returned XLSX files must be accessible.") from None
+    if same_file:
+        raise ReviewWorkbookError(
+            "Use the separate coordinator-held issued workbook, not the returned file."
+        )
+    _, records = inventory(database)
+    digest = inventory_hash(records)
+    original_guide, original_headers, original, _ = read_review_copy(
+        issued_workbook, digest, baseline=True,
+    )
+    returned_guide, returned_headers, returned, votes = read_review_copy(
+        workbook, digest, baseline=False,
+    )
+    keys = {r["record_key"] for r in records}
+    if original.keys() != keys or returned.keys() != keys:
+        raise ReviewWorkbookError("The issued workbook, return and database must contain the same report inventory.")
+    if (original_guide, original_headers) != (returned_guide, returned_headers):
+        raise ReviewWorkbookError("Returned workbook instructions or review column evidence have changed.")
+    packet = []
+    for n, r in enumerate(records, 1):
+        key = r["record_key"]
+        base_row = original[key]
+        # Fixed metadata can be checked independently of the public/private evidence choice.
+        if any(base_row[i][0] != r[field] for i, field in (
+            (0, "display_title"), (1, "year"), (4, "source_locator"), (5, "inventory"),
+            (6, "pmid"), (7, "doi"), (8, "report_id"),
+        )):
+            raise ReviewWorkbookError(f"Issued workbook identity differs from database at report {n}.")
+        for label, before, after in zip(HEADERS[1:], base_row, returned[key], strict=True):
+            if before != after:
+                # Do not include returned values, URLs or private text in errors.
+                raise ReviewWorkbookError(f"Returned workbook evidence changed at report {n}, column '{label}'.")
+        vote = votes[key]
+        packet.append((n, key, r["display_title"], r["inventory"], r["source_url"],
+                       r["source_locator"], r["pmid"] or "", r["doi"] or "", vote,
+                       reviewed_on.isoformat() if vote is not None else None))
+    with new_file(output) as path, closing(sqlite3.connect(path)) as db, db:
+        db.executescript(SCHEMA)
+        db.execute("INSERT INTO packet VALUES (?)", (slot,))
+        db.executemany(
+            f"INSERT INTO screening(report_order,{','.join(SOURCE_FIELDS)},decision,decided_at_utc)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?)", packet,
+        )
 
 
 def main():
@@ -189,6 +254,8 @@ def main():
     receive.add_argument("database", type=Path)
     receive.add_argument("xlsx", type=Path)
     receive.add_argument("packet", type=Path)
+    receive.add_argument("--issued-workbook", required=True, type=Path,
+                         help="Separate coordinator-held blank XLSX issued for this evidence view")
     receive.add_argument("--slot", required=True, choices=("reviewer_1", "reviewer_2"))
     receive.add_argument("--reviewed-on", required=True, type=date.fromisoformat,
                          help="Reviewer-confirmed UTC completion date, YYYY-MM-DD")
@@ -197,7 +264,11 @@ def main():
         private = json.loads(args.local_indexed_text.read_bytes()) if args.local_indexed_text else None
         export(args.database, args.xlsx, private)
     else:
-        import_votes(args.database, args.xlsx, args.packet, args.slot, args.reviewed_on)
+        try:
+            import_votes(args.database, args.xlsx, args.packet, args.slot, args.reviewed_on,
+                         issued_workbook=args.issued_workbook)
+        except ReviewWorkbookError as error:
+            parser.error(str(error))
 
 
 if __name__ == "__main__":
