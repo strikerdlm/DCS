@@ -5,6 +5,7 @@
 ## Source contracts and integration dependency
 
 - [SKILLS.md #86](https://github.com/strikerdlm/SKILLS.md/pull/86), merged commit `1e702ab1bc0584337650251d1a45880ff9e3f96c`; worker Git blob `81ae858f6f41b7ce32f1178742b63e7993d06184`.
+- [SKILLS.md #91](https://github.com/strikerdlm/SKILLS.md/pull/91) installs `ollama-inkling`. Its worker Git blob is `ac692b3b1f172e08c46608fbd4ba07bb12b0a01b`. The worker source change is the CLI error prefix.
 - [DCS #283](https://github.com/strikerdlm/DCS/pull/283), merge commit `a7a0b1c0adea09f1a65abd44f30ad988320ad236`; [evaluation protocol](https://github.com/strikerdlm/DCS/blob/1aa641d623fe172e6b278ce8d9f0509f226ec337/docs/chamber-screening-evaluation.md). It is merged into `fix/rf005-review-workbook-evidence`, not into `main` at the inspected snapshot (`4f0dea33847087dcf20cf62f97ef1e9bf536152a`). Target the branch carrying #283 first; do not silently promote the stacked change to main.
 - [DCS #282](https://github.com/strikerdlm/DCS/pull/282) verifies human returns against the exact issued blank evidence view.
 - Expected evidence release `2a97ac1fb7fd8541128953779ae46f2cf4981aaafb591fafdbc78a49512053a3`. Inventory: 2,842 formal and 30 selected supplementary occurrences; public/private issued views differ in available text. Three model slots are advisory only. The existing 51/2,842 and 323/2,842 rule-based thresholds and clinical/review databases remain frozen.
@@ -20,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $repo = 'E:\Github\DCS'
 $package = 'G:\DCS-private\adapter-package'  # extracted ZIP root; code only
 $private = 'G:\DCS-private\screening-20261129'
-$runner = 'E:\Github\SKILLS.md\starflight-inkling\scripts\inkling.py'
+$runner = Join-Path $env:USERPROFILE '.codex\skills\ollama-inkling\scripts\inkling.py'
 Set-Location -LiteralPath $repo
 if (git status --porcelain) { throw 'Use a clean worktree.' }
 git fetch origin fix/rf005-review-workbook-evidence
