@@ -204,3 +204,26 @@ Primary analysis: 2,842 formal occurrences, model 1/2/3 and majority evaluated s
 ## 6. Verification scope and limitations
 
 The standalone synthetic suite exercises deterministic pilot selection across eight strata, duplicate occurrence rejection, blank-vote guards, strict model schema including booleans/floats, prompt and manifest drift, full key coverage, model identity, checkpoint verification against a synthetic SQLite job, three-model import using independently reordered model rows, preserved formulas and human cells, no overwrite, partial prediction policy, hash drift, blinding attestations, and timing estimation. Tests use artificial data only; release and worker checks are mocked for fixture preparation, with a separate unaudited-worker rejection check. No live job was launched, actual private workbook read, or current Ollama throughput measured in the sandbox. On Starflight, run the upstream tests, smoke check, and pilot before any full inference. The #283 stack remains a dependency, and provider-specific Model 2/3 runners remain to be selected. Review the code and confirm the protocol independently before scientific use.
+
+## 7. DeepSeek Model 1 on the public evidence
+
+DeepSeek V4.1 Flash on Ollama Cloud is a new Model 1 run on the exact public workbook from PR #283. It covers 2,872 occurrence keys, with 275 licensed abstracts and 2,597 title-only records. The command checks the workbook's byte hash before reading it. Requests contain numbered records with title, year and available indexed text, plus the screening instructions. Occurrence keys and output stay in the coordinator's local checkpoint. Human and prior model votes are absent from the input.
+
+The eligibility rubric is shared with the Inkling run. DeepSeek uses batches of up to 12 records and requests independent answers by number. The client uses the configured provider model alias, with thinking disabled and temperature zero. The provider alias is not an immutable model revision. Invalid responses are split for recovery. A single record without a valid result remains pending and can be retried. Valid results are committed as they arrive and skipped on resume. An HTTP or connection error pauses the run and preserves committed results.
+
+Use the same public evidence view for any apples-to-apples model comparison. Record the evidence-coverage difference if comparing with human reviews conducted using the original enriched view. Preserve the private Inkling pilot separately as a different run.
+
+```powershell
+$book = Join-Path (Get-Location) 'data\chamber\publication-review\reviewer-packets\abstract-screening.xlsx'
+$job = 'G:\DCS-private\deepseek-public-v1'
+python -m scripts.chamber_deepseek_screening $book $job run
+python -m scripts.chamber_deepseek_screening $book $job status
+```
+
+Run from the DCS repository in a terminal that can reach Ollama Cloud. The command uses the installed `ollama-deepseek4-1` client at `~/.agents/skills/ollama-deepseek4-1` unless given `run --skill <installed-directory>`. The skill manages credentials. Run the same command again to resume.
+
+After all 2,872 responses validate and the independent human votes are locked, the coordinator can create a private output. The importer assigns only Model 1 and confirms preservation of the human cells and guarded majority formulas.
+
+```powershell
+python -m scripts.chamber_deepseek_screening $book $job import (Join-Path $job 'DeepSeek-model1.xlsx') --human-locked
+```

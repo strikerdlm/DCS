@@ -439,11 +439,18 @@ def import_models(workspace, issued, output, pairs, *, human_locked, allow_parti
         identities.add(model.casefold())
         run_ids.add(run_id)
     require(bool(slots), "Supply at least one sealed run.")
+    write_model_votes(issued, output, ai_rows, slots, plan["prompt_sha256"])
+    return {"slots": sorted(slots), "counts": {slot: sum(v is not None for v in record[3].values()) for slot, record in slots.items()},
+            "majority_ready": sum(all(slot in slots and slots[slot][3][k] is not None for slot in (1, 2, 3)) for k in entries)}
+
+
+def write_model_votes(issued, output, ai_rows, slots, prompt_sha256):
+    """Write validated predictions to a new workbook and verify the round trip."""
     allowed = set()
     with closing(load_workbook(issued, data_only=False, keep_links=False)) as wb:
         sheet = wb["AI comparison"]
         for slot, (model, revision, run_id, votes) in slots.items():
-            for row, value in [(1, f"{model} / {revision}"), (2, f"{plan['prompt_sha256']} / {run_id}")]:
+            for row, value in [(1, f"{model} / {revision}"), (2, f"{prompt_sha256} / {run_id}")]:
                 cell = sheet.cell(row, slot + 1, value)
                 cell.data_type = "s"  # even if provider identity begins with '='
                 allowed.add((sheet.title, cell.coordinate))
@@ -461,8 +468,6 @@ def import_models(workspace, issued, output, pairs, *, human_locked, allow_parti
                     require(all(checked[sheet.title].cell(ai_rows[k], slot + 1).value == v for k, v in votes.items()),
                             "Round-trip vote verification failed.")
             new_bytes(output, staged.read_bytes())
-    return {"slots": sorted(slots), "counts": {slot: sum(v is not None for v in record[3].values()) for slot, record in slots.items()},
-            "majority_ready": sum(all(slot in slots and slots[slot][3][k] is not None for slot in (1, 2, 3)) for k in entries)}
 
 
 def local_path(path):
