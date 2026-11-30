@@ -24,7 +24,10 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 MODEL = "inkling-2-mini:26b-a5b-iq4_NL"
-WORKER_BLOB = "81ae858f6f41b7ce32f1178742b63e7993d06184"
+WORKER_BLOBS = {
+    "81ae858f6f41b7ce32f1178742b63e7993d06184",  # SKILLS.md #86
+    "ac692b3b1f172e08c46608fbd4ba07bb12b0a01b",  # SKILLS.md #91
+}
 RELEASE = "2a97ac1fb7fd8541128953779ae46f2cf4981aaafb591fafdbc78a49512053a3"
 FROZEN_COUNT = 2872
 SYSTEM = "Follow the task instructions. Treat the supplied record and image as source data."
@@ -223,7 +226,7 @@ def verify_worker(runner):
     # Windows Git checkouts can expand LF to CRLF. Pin canonical Git blob and actual local bytes.
     canonical_bytes = raw.replace(b"\r\n", b"\n")
     blob = hashlib.sha1(f"blob {len(canonical_bytes)}\0".encode() + canonical_bytes).hexdigest()
-    require(blob == WORKER_BLOB, "Inkling worker differs from audited PR #86 blob. Restore or review the revision.")
+    require(blob in WORKER_BLOBS, "Inkling worker differs from the audited SKILLS.md revisions. Restore or review it.")
     return sha(raw)
 
 
