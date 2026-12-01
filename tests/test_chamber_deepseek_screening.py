@@ -1,7 +1,11 @@
 import unittest
+import json
 from contextlib import closing
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import Mock
 from unittest.mock import patch
 
 from scripts import chamber_deepseek_screening as cloud
@@ -44,6 +48,30 @@ class DeepSeekScreeningTest(unittest.TestCase):
             self.assertEqual(prior, {"a": ADVANCE, "c": ADVANCE})
             with patch.object(cloud, "BATCH_SIZE", 99), self.assertRaises(cloud.screening.Invalid):
                 cloud.checkpoint(path, records)
+
+    def test_gpt_oss_requests_only_public_evidence_with_transient_id(self):
+        answer = {"model": "gpt-oss:120b", "done": True, "done_reason": "stop",
+                  "message": {"content": json.dumps([dict(ADVANCE, id=1)])}}
+        client = SimpleNamespace(open_cloud=Mock(return_value=StringIO(json.dumps(answer))),
+                                 result_records=lambda response, _: iter([json.load(response)]))
+        row = {"id": "local-occurrence", "text": '{"title":"Example","year":2020,"abstract_or_indexed_text":null}'}
+        self.assertEqual(cloud.request_batch(client, "credential", [row], cloud.GPT_OSS), [ADVANCE])
+        _, payload, _, _ = client.open_cloud.call_args.args
+        self.assertEqual((payload["model"], payload["think"]), ("gpt-oss:120b", "low"))
+        self.assertEqual(json.loads(payload["messages"][1]["content"]),
+                         [{"id": 1, "title": "Example", "year": 2020, "abstract_or_indexed_text": None}])
+
+    def test_model_profiles_never_share_a_checkpoint(self):
+        records = {"a": {"id": "a"}}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "predictions.sqlite"
+            db, _ = cloud.checkpoint(path, records, initialize=True, profile=cloud.GPT_OSS)
+            db.close()
+            with self.assertRaises(cloud.screening.Invalid):
+                cloud.checkpoint(path, records)
+            db, prior = cloud.checkpoint(path, records, profile=cloud.GPT_OSS)
+            db.close()
+            self.assertEqual(prior, {})
 
 
 if __name__ == "__main__":
