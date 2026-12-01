@@ -227,3 +227,23 @@ After all 2,872 responses validate and the independent human votes are locked, t
 ```powershell
 python -m scripts.chamber_deepseek_screening $book $job import (Join-Path $job 'DeepSeek-model1.xlsx') --human-locked
 ```
+
+## 8. GLM 5.3 Flash Model 3 on the public evidence
+
+The `glm-flash` profile runs GLM 5.3 Flash through Ollama Cloud on the exact public workbook used for the completed DeepSeek run. It uses the same evidence payload, rubric, batches of up to 12, temperature zero, and output budget. GLM uses Ollama's `low` thinking setting. Record this difference when comparing the two systems. The provider model alias can change.
+
+Run or resume it in a separate private directory:
+
+```powershell
+$model3 = 'G:\DCS-private\glm-flash-model3-public-v1'
+python -m scripts.chamber_deepseek_screening $book $model3 --profile glm-flash run
+python -m scripts.chamber_deepseek_screening $book $model3 --profile glm-flash status
+```
+
+After the human votes are locked, import the completed checkpoint into a new coordinator workbook. The import validates every occurrence and populates Model 3.
+
+```powershell
+python -m scripts.chamber_deepseek_screening $book $model3 --profile glm-flash import (Join-Path $model3 'GLM-5.3-Flash-model3.xlsx') --human-locked
+```
+
+This standalone screening run may inform exploratory comparison. The dated prospective matched-evidence protocol requires a separate approval and frozen run definitions.

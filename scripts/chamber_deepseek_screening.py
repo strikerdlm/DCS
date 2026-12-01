@@ -1,4 +1,4 @@
-"""Run a new, public-evidence Model 1 screening round with Ollama Cloud."""
+"""Run public-evidence chamber screening with Ollama Cloud."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import sys
 import time
 from collections import Counter
 from contextlib import closing
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
@@ -21,6 +22,21 @@ PUBLIC_BOOK = "955e936f119d88ad4d63e446a3a4d47327842f498ce24040e98c25fbf411f010"
 RUN = "deepseek-public-v1"
 BATCH_SIZE = 12
 MAX_TOKENS = 2304
+
+
+@dataclass(frozen=True)
+class RunProfile:
+    slot: int
+    model: str
+    cloud_tag: str
+    run: str
+    think: bool | str
+
+
+DEEPSEEK = RunProfile(1, MODEL, MODEL + ":cloud", RUN, False)
+GLM_FLASH = RunProfile(3, "glm-5.3-flash", "glm-5.3-flash:cloud", "glm-flash-model3-public-v1", "low")
+PROFILES = {"deepseek": DEEPSEEK, "glm-flash": GLM_FLASH}
+
 PROMPT = (
     screening.PROMPT.partition("Return exactly one JSON object")[0]
     + "Assess each numbered record independently using its own evidence. "
@@ -53,14 +69,15 @@ def load_client(skill):
     return client
 
 
-def request_batch(client, credential, records):
+def request_batch(client, credential, records, profile=DEEPSEEK):
     items = [dict(screening.parse(row["text"]), id=i) for i, row in enumerate(records, 1)]
-    payload = {"model": MODEL, "stream": False, "think": False, "options": {"temperature": 0, "num_predict": MAX_TOKENS},
+    payload = {"model": profile.model, "stream": False, "think": profile.think,
+               "options": {"temperature": 0, "num_predict": MAX_TOKENS},
                "messages": [{"role": "system", "content": PROMPT},
                             {"role": "user", "content": screening.canonical(items)}]}
     with client.open_cloud("chat", payload, credential, 120) as response:
         response_data, = client.result_records(response, False)
-    screening.require(response_data.get("model") in (MODEL, MODEL + ":cloud"),
+    screening.require(response_data.get("model") in (profile.model, profile.cloud_tag),
                       "Provider returned an unexpected model identity.")
     if not response_data.get("done") or response_data.get("done_reason") != "stop":
         return None
@@ -88,10 +105,10 @@ def match_choices(choices, count):
     return [results[i] for i in range(1, count + 1)]
 
 
-def checkpoint(path, records, *, initialize=False):
-    identity = screening.canonical({"run": RUN, "model": MODEL, "workbook_sha256": PUBLIC_BOOK,
+def checkpoint(path, records, *, initialize=False, profile=DEEPSEEK):
+    identity = screening.canonical({"run": profile.run, "model": profile.model, "workbook_sha256": PUBLIC_BOOK,
                                     "prompt_sha256": PROMPT_HASH, "batch_size": BATCH_SIZE,
-                                    "think": False, "max_tokens": MAX_TOKENS, "temperature": 0})
+                                    "think": profile.think, "max_tokens": MAX_TOKENS, "temperature": 0})
     if initialize and not path.exists():
         with closing(sqlite3.connect(path)) as db, db:
             db.execute("BEGIN")
@@ -130,7 +147,7 @@ def save_batch(db, batch, classify):
     return len(votes)
 
 
-def run(args, records):
+def run(args, records, profile):
     args.workspace.mkdir(parents=True, exist_ok=True)
     (args.workspace / "worker.lock").touch(exist_ok=True)
     client = load_client(args.skill)
@@ -139,7 +156,8 @@ def run(args, records):
     except (client.CloudError, OSError):
         raise screening.Invalid("Check the installed skill's Ollama Cloud credentials.") from None
     with screening.idle_job(args.workspace):
-        conn, previous = checkpoint(args.workspace / "predictions.sqlite", records, initialize=True)
+        conn, previous = checkpoint(args.workspace / "predictions.sqlite", records,
+                                    initialize=True, profile=profile)
         with closing(conn) as db:
             queue = [row for record_id, row in records.items() if record_id not in previous]
             queue = queue[:args.limit] if args.limit else queue
@@ -148,7 +166,7 @@ def run(args, records):
             for offset in range(0, len(queue), BATCH_SIZE):
                 try:
                     done += save_batch(db, queue[offset:offset + BATCH_SIZE],
-                                       lambda batch: request_batch(client, key, batch))
+                                       lambda batch: request_batch(client, key, batch, profile))
                 except HTTPError as exc:
                     raise screening.Invalid(f"Ollama Cloud returned HTTP {exc.code}. "
                                             "Validated results are checkpointed.") from None
@@ -165,6 +183,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("public_workbook", type=Path)
     parser.add_argument("workspace", type=Path)
+    parser.add_argument("--profile", choices=PROFILES, default="deepseek")
     sub = parser.add_subparsers(dest="command", required=True)
     start = sub.add_parser("run")
     start.add_argument("--skill", type=Path,
@@ -175,17 +194,18 @@ def main(argv=None):
     receive.add_argument("output", type=Path)
     receive.add_argument("--human-locked", action="store_true")
     args = parser.parse_args(argv)
+    profile = PROFILES[args.profile]
     try:
         args.workspace = screening.local_path(args.workspace)
         records, ai_rows = public_records(args.public_workbook)
         screening.require(getattr(args, "limit", None) is None or args.limit > 0, "Limit must be positive.")
         if args.command == "run":
-            count, expected = run(args, records)
+            count, expected = run(args, records, profile)
             return int(count != expected)
         path = args.workspace / "predictions.sqlite"
         results = {}
         if path.exists():
-            db, results = checkpoint(path, records)
+            db, results = checkpoint(path, records, profile=profile)
             db.close()
         if args.command == "status":
             print(json.dumps({"validated": len(results), "pending": len(records) - len(results),
@@ -196,15 +216,15 @@ def main(argv=None):
             screening.require(len(results) == len(records), "The cloud run is incomplete.")
             output = screening.local_path(args.output)
             screening.write_model_votes(args.public_workbook, output, ai_rows,
-                                        {1: (MODEL, "Ollama Cloud alias; public evidence", RUN,
-                                             {key: screening.decision(value) for key, value in results.items()})},
+                                        {profile.slot: (profile.model, "Ollama Cloud alias (public evidence)", profile.run,
+                                                        {key: screening.decision(value) for key, value in results.items()})},
                                         PROMPT_HASH)
-            print(f"Validated Model 1 workbook written with {len(results)} predictions.")
+            print(f"Validated Model {profile.slot} workbook written with {len(results)} predictions.")
         return 0
     except screening.Invalid as exc:
-        parser.exit(2, f"DCS DeepSeek: {exc}\n")
+        parser.exit(2, f"DCS Cloud: {exc}\n")
     except (OSError, ValueError, sqlite3.Error, KeyError, TypeError, ImportError):
-        parser.exit(2, "DCS DeepSeek: Cannot read the configured skill, workbook or checkpoint.\n")
+        parser.exit(2, "DCS Cloud: Cannot read the configured skill, workbook or checkpoint.\n")
 
 
 if __name__ == "__main__":
