@@ -49,15 +49,15 @@ class DeepSeekScreeningTest(unittest.TestCase):
             with patch.object(cloud, "BATCH_SIZE", 99), self.assertRaises(cloud.screening.Invalid):
                 cloud.checkpoint(path, records)
 
-    def test_gpt_oss_requests_only_public_evidence_with_transient_id(self):
-        answer = {"model": "gpt-oss:120b", "done": True, "done_reason": "stop",
+    def test_glm_flash_requests_only_public_evidence_with_transient_id(self):
+        answer = {"model": "glm-5.3-flash", "done": True, "done_reason": "stop",
                   "message": {"content": json.dumps([dict(ADVANCE, id=1)])}}
         client = SimpleNamespace(open_cloud=Mock(return_value=StringIO(json.dumps(answer))),
                                  result_records=lambda response, _: iter([json.load(response)]))
         row = {"id": "local-occurrence", "text": '{"title":"Example","year":2020,"abstract_or_indexed_text":null}'}
-        self.assertEqual(cloud.request_batch(client, "credential", [row], cloud.GPT_OSS), [ADVANCE])
+        self.assertEqual(cloud.request_batch(client, "credential", [row], cloud.GLM_FLASH), [ADVANCE])
         _, payload, _, _ = client.open_cloud.call_args.args
-        self.assertEqual((payload["model"], payload["think"]), ("gpt-oss:120b", "low"))
+        self.assertEqual((payload["model"], payload["think"]), ("glm-5.3-flash", "low"))
         self.assertEqual(json.loads(payload["messages"][1]["content"]),
                          [{"id": 1, "title": "Example", "year": 2020, "abstract_or_indexed_text": None}])
 
@@ -65,11 +65,11 @@ class DeepSeekScreeningTest(unittest.TestCase):
         records = {"a": {"id": "a"}}
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "predictions.sqlite"
-            db, _ = cloud.checkpoint(path, records, initialize=True, profile=cloud.GPT_OSS)
+            db, _ = cloud.checkpoint(path, records, initialize=True, profile=cloud.GLM_FLASH)
             db.close()
             with self.assertRaises(cloud.screening.Invalid):
                 cloud.checkpoint(path, records)
-            db, prior = cloud.checkpoint(path, records, profile=cloud.GPT_OSS)
+            db, prior = cloud.checkpoint(path, records, profile=cloud.GLM_FLASH)
             db.close()
             self.assertEqual(prior, {})
 

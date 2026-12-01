@@ -34,8 +34,8 @@ class RunProfile:
 
 
 DEEPSEEK = RunProfile(1, MODEL, MODEL + ":cloud", RUN, False)
-GPT_OSS = RunProfile(3, "gpt-oss:120b", "gpt-oss:120b-cloud", "gpt-oss-model3-public-v1", "low")
-PROFILES = {"deepseek": DEEPSEEK, "gpt-oss": GPT_OSS}
+GLM_FLASH = RunProfile(3, "glm-5.3-flash", "glm-5.3-flash:cloud", "glm-flash-model3-public-v1", "low")
+PROFILES = {"deepseek": DEEPSEEK, "glm-flash": GLM_FLASH}
 
 PROMPT = (
     screening.PROMPT.partition("Return exactly one JSON object")[0]
