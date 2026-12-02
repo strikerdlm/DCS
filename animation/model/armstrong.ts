@@ -52,3 +52,18 @@ export function bloodThermalForExposure(profile: Profile, state: Pick<ModelState
   const seconds = profile.id === 'extreme_63000' ? (state.elapsedMin - profile.arrivalMin) * 60 : 0
   return bloodThermalAt(state.pressureKpa, seconds)
 }
+
+/** Fixed terminal teaching comparison, separate from the playback state. */
+export function terminalBloodPressureSensitivity() {
+  const nominalKpa = extreme.segments.at(-1)!.endKpa
+  const nominal = bloodThermalAt(nominalKpa, 1)
+  return {
+    nominalKpa,
+    lowerKpa: nominal.cool.referenceKpa,
+    upperKpa: nominal.warm.referenceKpa,
+    rows: [-50, 0, 50].map(shiftPa => {
+      const {warm, cool} = bloodThermalAt(nominalKpa + shiftPa / 1000, 1)
+      return {shiftPa, warmPa: warm.marginKpa * 1000, coolPa: cool.marginKpa * 1000}
+    }),
+  }
+}

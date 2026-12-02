@@ -6,7 +6,7 @@ import { pulmonaryReadout, updatePulmonaryReadout } from "./pulmonary-readout";
 import type { PulmonaryRoute } from "../model/pulmonary";
 import { createStudyReplay } from "./study-replay";
 import { createDataExplorer, authorCredit } from "./data-explorer";
-import { bloodThermalForExposure, bloodWaterActivity, vesselGaugeKpa } from "../model/armstrong";
+import { bloodThermalForExposure, bloodWaterActivity, vesselGaugeKpa, terminalBloodPressureSensitivity } from "../model/armstrong";
 import { groupContextFor } from "../model/groups";
 import { seedBubbleAt } from "../model/bubble";
 import { icon, logo } from "./icons";
@@ -44,6 +44,23 @@ const conditionTitle = {warm:"Warm reference",cool:"Cooling sample"};
 const marginText = (kpa:number) => (kpa >= 0 ? "+" : "−") + Math.abs(kpa).toFixed(4) + " kPa";
 const crossSections = conditions.map(id => `<div class="thermal-section" data-condition="${id}"><span>${conditionTitle[id]}</span>
   <svg viewBox="0 0 240 110" role="img" aria-label="${conditionTitle[id]} surface cross section"><path class="section-grid" d="M12 31H228M12 49H228M12 67H228"/><text class="section-tick" x="14" y="27">0.5 mm</text><path class="blood-fluid" id="${id}-section-fill"/><path class="blood-surface" id="${id}-section-line"/><path class="sample-holder" d="M10 22V85Q10 94 19 94H221Q230 94 230 85V22"/><g class="section-tick"><text x="11" y="106">−7.5</text><text x="120" y="106" text-anchor="middle">0</text><text x="229" y="106" text-anchor="end">+7.5 mm</text></g></svg></div>`).join("");
+
+const terminalSensitivity = terminalBloodPressureSensitivity();
+const signedPa = (n: number, digits: number) => (n < 0 ? "−" : n > 0 ? "+" : "") + Math.abs(n).toFixed(digits);
+const terminalSensitivityCard = `<details id="terminal-pressure-sensitivity">
+  <summary>Terminal pressure sensitivity</summary>
+  <table>
+    <caption>Modeled terminal margins in Pa (vapor reference minus sample pressure)</caption>
+    <thead><tr><th scope="col">Shared shift (Pa)</th><th scope="col">Warm (37.00 °C)</th><th scope="col">Cool (36.75 °C)</th></tr></thead>
+    <tbody>${terminalSensitivity.rows.map(r => `<tr><th scope="row">${signedPa(r.shiftPa, 0)}</th><td>${signedPa(r.warmPa, 2)}</td><td>${signedPa(r.coolPa, 2)}</td></tr>`).join("")}</tbody>
+  </table>
+  <p>For the two exposed samples, the margins have opposite signs strictly between
+    ${terminalSensitivity.lowerKpa.toFixed(5)} and ${terminalSensitivity.upperKpa.toFixed(5)} kPa
+    (span: ${((terminalSensitivity.upperKpa - terminalSensitivity.lowerKpa) * 1000).toFixed(1)} Pa).
+    One sample is at equilibrium at each endpoint. This fixed teaching comparison holds both temperatures
+    and water activity constant. It describes exposed-sample equilibrium under these assumptions.</p>
+</details>`;
+
 const thermalSummary = conditions.map(id => `<div class="thermal-result" data-condition="${id}"><h4><i></i>${conditionTitle[id]}</h4><strong id="${id}-temp"></strong><span id="${id}-margin"></span><small id="${id}-gate"></small></div>`).join("");
 
 $("app").innerHTML = `
@@ -92,7 +109,7 @@ $("app").innerHTML = `
       <input type="range" id="exposure" min="0" value="0" step="0.01" aria-label="Exposure clock in minutes"><div id="altitude-control" class="altitude-control"><label for="altitude-seek">Inspect ascent altitude</label><span>0–63,000 ft</span><input id="altitude-seek" type="range" min="0" max="63000" step="1" value="0" aria-label="Inspect ascent at pressure altitude in feet"></div></div>
       <div class="tissue-row"><span>Tissue N₂ tension <strong id="tension"></strong></span><span>Tissue ratio <strong id="ratio"></strong></span></div>
       <div class="water-row"><span>Exposed water · 37 °C <strong id="water-state"></strong></span><span>Vapor pressure − ambient <strong id="water-margin"></strong></span></div>
-      <div class="blood-comparison" id="blood-comparison" hidden><h3>Exposed whole blood</h3><p>Vapor margin = vapor reference − sample pressure</p><div class="thermal-results">${thermalSummary}</div><svg id="thermal-mini" viewBox="0 0 300 53" role="img" aria-label="Warm and cooling vapor pressure margins over the one-second 63,000-foot plateau"></svg><div class="thermal-values"><span>Shared sample pressure <b id="blood-exposed"></b></span><span>Intact 37 °C vessel <b id="blood-intact"></b></span></div><button id="thermal-traces" class="outcome-link">Compare pressure, temperature and margins →</button></div>
+      <div class="blood-comparison" id="blood-comparison" hidden><h3>Exposed whole blood</h3><p>Vapor margin = vapor reference − sample pressure</p><div class="thermal-results">${thermalSummary}</div><svg id="thermal-mini" viewBox="0 0 300 53" role="img" aria-label="Warm and cooling vapor pressure margins over the one-second 63,000-foot plateau"></svg><div class="thermal-values"><span>Shared sample pressure <b id="blood-exposed"></b></span><span>Intact 37 °C vessel <b id="blood-intact"></b></span></div>${terminalSensitivityCard}<button id="thermal-traces" class="outcome-link">Compare pressure, temperature and margins →</button></div>
       <div class="predictions"><div class="pred-head"><h3>Group predictions</h3><select id="horizon" aria-label="Prediction horizon"><option value="end">At profile end</option><option value="now">At clock time</option></select></div><div id="outcomes"></div><small id="outcome-note"></small><div id="observed-context" hidden></div><button id="group-method" class="outcome-link">Population and model limits</button></div>
       <div class="seed-readout" id="seed-readout" hidden><span>Example N₂ nucleus <strong id="seed-phase"></strong></span><span>Radius <strong id="seed-radius"></strong></span></div>
       <details class="gas"><summary>Gas-law readout</summary><dl id="gas-values"></dl></details>
