@@ -83,3 +83,17 @@ test('same ambient pressure gives different equilibrium margins in the open and 
   }
   for(const invalid of [0,-1,NaN,Infinity]) assert.throws(()=>bloodAtPressure(invalid),RangeError)
 })
+
+test('terminal pressure sensitivity uses shared perturbations and exact equilibrium endpoints', async () => {
+  const { terminalBloodPressureSensitivity } = await import('../model/armstrong.ts')
+  const result = terminalBloodPressureSensitivity()
+  const near = (a, b) => assert.ok(Math.abs(a - b) < .01, `${a} vs ${b}`)
+  near((result.upperKpa - result.lowerKpa) * 1000, 84.6838)
+  assert.deepEqual(result.rows.map(row => row.shiftPa), [-50, 0, 50])
+  assert.deepEqual(result.rows.map(row => [Math.sign(row.warmPa), Math.sign(row.coolPa)]), [[1,1], [1,-1], [-1,-1]])
+  const nominal = bloodThermalAt(result.nominalKpa, 1)
+  assert.equal(result.rows[1].warmPa, nominal.warm.marginKpa * 1000)
+  assert.equal(result.rows[1].coolPa, nominal.cool.marginKpa * 1000)
+  assert.equal(bloodThermalAt(result.lowerKpa, 1).cool.marginKpa, 0)
+  assert.equal(bloodThermalAt(result.upperKpa, 1).warm.marginKpa, 0)
+})

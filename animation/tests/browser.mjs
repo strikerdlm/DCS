@@ -93,6 +93,17 @@ try {
   await setSlider(page, "altitude-seek", 62755);
   assert.match(await page.locator("#water-state").innerText(), /possible/);
   const currentPlate = () => page.locator("#plate-img").getAttribute("src");
+
+  const terminalSensitivity = page.locator("#terminal-pressure-sensitivity");
+  await terminalSensitivity.locator("summary").click();
+  assert(await terminalSensitivity.getByRole("table").isVisible());
+  assert.match(await terminalSensitivity.locator("caption").innerText(), /margins in Pa/);
+  assert.deepEqual(await terminalSensitivity.locator("tbody th").allTextContents(), ["−50", "0", "+50"]);
+  const marginSigns = (await terminalSensitivity.locator("tbody td").allTextContents()).map(s => s[0]);
+  assert.deepEqual(marginSigns, ["+", "+", "+", "−", "−", "−"]);
+  assert.match(await terminalSensitivity.locator("p").innerText(), /84\.7 Pa/);
+  await terminalSensitivity.locator("summary").click();
+
   for (const altitude of [62755, 62858, 62859, 62000, 63000]) {
     await setSlider(page, "altitude-seek", altitude);
     const possible = altitude >= 62859;
