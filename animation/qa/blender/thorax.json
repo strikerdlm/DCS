@@ -1,0 +1,663 @@
+{
+  "stage": "thorax",
+  "profile": "game",
+  "coplanar_tolerance_m": 2.5e-05,
+  "contact_tolerance_m": 0.003,
+  "atlas_assembly": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "hidden back-to-back faces: thorax_right_middle_lobe<->thorax_right_lower_lobe (164 pairs) - delete to save tris",
+      "hidden back-to-back faces: thorax_left_upper_lobe<->thorax_left_lower_lobe (135 pairs) - delete to save tris",
+      "hidden back-to-back faces: thorax_right_upper_lobe<->thorax_right_middle_lobe (48 pairs) - delete to save tris",
+      "hidden back-to-back faces: thorax_right_upper_lobe<->thorax_right_lower_lobe (34 pairs) - delete to save tris",
+      "3 parts fully enclosed, not touching (eyes/internals?): ['thorax_pulmonary_veins', 'thorax_pulmonary_veins', 'thorax_pulmonary_veins']",
+      "asset lowest point z=-0.13 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.13,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "thorax_right_middle_lobe<->thorax_right_lower_lobe",
+        "tri_pairs": 164
+      },
+      {
+        "where": "thorax_left_upper_lobe<->thorax_left_lower_lobe",
+        "tri_pairs": 135
+      },
+      {
+        "where": "thorax_right_upper_lobe<->thorax_right_middle_lobe",
+        "tri_pairs": 48
+      },
+      {
+        "where": "thorax_right_upper_lobe<->thorax_right_lower_lobe",
+        "tri_pairs": 34
+      }
+    ],
+    "enclosed": [
+      {
+        "object": "thorax_pulmonary_veins",
+        "island_verts": 57,
+        "center": [
+          -0.068,
+          0.03,
+          0.054
+        ]
+      },
+      {
+        "object": "thorax_pulmonary_veins",
+        "island_verts": 26,
+        "center": [
+          -0.05,
+          0.022,
+          0.084
+        ]
+      },
+      {
+        "object": "thorax_pulmonary_veins",
+        "island_verts": 23,
+        "center": [
+          -0.051,
+          0.033,
+          0.086
+        ]
+      }
+    ]
+  },
+  "parts": {
+    "thorax_right_upper_lobe": {
+      "vertices": 1502,
+      "triangles": 3000,
+      "bounds_size_m": [
+        0.10825838148593903,
+        0.15263481438159943,
+        0.13465259969234467
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1502,
+        "faces": 3000,
+        "tris": 3000,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 57.6
+      }
+    },
+    "thorax_right_middle_lobe": {
+      "vertices": 1501,
+      "triangles": 2998,
+      "bounds_size_m": [
+        0.11536640673875809,
+        0.14511337876319885,
+        0.10394250601530075
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1501,
+        "faces": 2998,
+        "tris": 2998,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 53.8
+      }
+    },
+    "thorax_right_lower_lobe": {
+      "vertices": 1502,
+      "triangles": 3000,
+      "bounds_size_m": [
+        0.12609605491161346,
+        0.17361852526664734,
+        0.1783168911933899
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1502,
+        "faces": 3000,
+        "tris": 3000,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 45.3
+      }
+    },
+    "thorax_left_upper_lobe": {
+      "vertices": 1502,
+      "triangles": 3000,
+      "bounds_size_m": [
+        0.11297030746936798,
+        0.1666673719882965,
+        0.20714393258094788
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1502,
+        "faces": 3000,
+        "tris": 3000,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 42.3
+      }
+    },
+    "thorax_left_lower_lobe": {
+      "vertices": 1502,
+      "triangles": 3000,
+      "bounds_size_m": [
+        0.10887118428945541,
+        0.1777174174785614,
+        0.1913909912109375
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1502,
+        "faces": 3000,
+        "tris": 3000,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 48.3
+      }
+    },
+    "thorax_right_atrium": {
+      "vertices": 952,
+      "triangles": 1900,
+      "bounds_size_m": [
+        0.037194401025772095,
+        0.06092638149857521,
+        0.0919932872056961
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 952,
+        "faces": 1900,
+        "tris": 1900,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 45.6
+      }
+    },
+    "thorax_right_ventricle": {
+      "vertices": 952,
+      "triangles": 1900,
+      "bounds_size_m": [
+        0.07080624997615814,
+        0.05798061192035675,
+        0.08014830946922302
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 952,
+        "faces": 1900,
+        "tris": 1900,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 53.9
+      }
+    },
+    "thorax_left_atrium": {
+      "vertices": 952,
+      "triangles": 1900,
+      "bounds_size_m": [
+        0.06813288480043411,
+        0.055431611835956573,
+        0.061476439237594604
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 952,
+        "faces": 1900,
+        "tris": 1900,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 43.1
+      }
+    },
+    "thorax_left_ventricle": {
+      "vertices": 952,
+      "triangles": 1900,
+      "bounds_size_m": [
+        0.06303957104682922,
+        0.07171645760536194,
+        0.0672164335846901
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 952,
+        "faces": 1900,
+        "tris": 1900,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 51.1
+      }
+    },
+    "thorax_vena_cava": {
+      "vertices": 901,
+      "triangles": 1798,
+      "bounds_size_m": [
+        0.02274714969098568,
+        0.022867631167173386,
+        0.08048754930496216
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 901,
+        "faces": 1798,
+        "tris": 1798,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 62.7
+      }
+    },
+    "thorax_superior_cava": {
+      "vertices": 301,
+      "triangles": 598,
+      "bounds_size_m": [
+        0.022525470703840256,
+        0.02368900366127491,
+        0.034999996423721313
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 301,
+        "faces": 598,
+        "tris": 598,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 58.0
+      }
+    },
+    "thorax_aortic_arch": {
+      "vertices": 1352,
+      "triangles": 2700,
+      "bounds_size_m": [
+        0.04151378199458122,
+        0.0873524397611618,
+        0.1880299150943756
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1352,
+        "faces": 2700,
+        "tris": 2700,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 35.6
+      }
+    },
+    "thorax_left_common_carotid": {
+      "vertices": 87,
+      "triangles": 170,
+      "bounds_size_m": [
+        0.012112201191484928,
+        0.01621769741177559,
+        0.06629004329442978
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 87,
+        "faces": 170,
+        "tris": 170,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 32.6
+      }
+    },
+    "thorax_pulmonary_arteries": {
+      "vertices": 4250,
+      "triangles": 8500,
+      "bounds_size_m": [
+        0.2392818033695221,
+        0.14984722435474396,
+        0.22473278641700745
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 4250,
+        "faces": 8500,
+        "tris": 8500,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.35,
+        "uv_coverage_pct": 8.8
+      }
+    },
+    "thorax_pulmonary_veins": {
+      "vertices": 3515,
+      "triangles": 6998,
+      "bounds_size_m": [
+        0.2321820855140686,
+        0.144913911819458,
+        0.22778722643852234
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 3515,
+        "faces": 6998,
+        "tris": 6998,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 8,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 8.0
+      }
+    },
+    "thorax_conducting_airways": {
+      "vertices": 1352,
+      "triangles": 2700,
+      "bounds_size_m": [
+        0.12249424308538437,
+        0.04524805769324303,
+        0.165865957736969
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 1352,
+        "faces": 2700,
+        "tris": 2700,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 22.4
+      }
+    }
+  }
+}

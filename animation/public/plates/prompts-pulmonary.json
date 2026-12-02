@@ -1,0 +1,20 @@
+{
+  "mode": "Built-in ImageGen",
+  "asset": "alveolar-interface.webp",
+  "references": [
+    {
+      "file": "evidence/anatomy-references/adult-alveolar-capillaries-fig6.jpg",
+      "locator": "Rößler et al., Figure 6",
+      "url": "https://doi.org/10.1038/s41390-024-03572-y",
+      "rights": "CC BY 4.0"
+    },
+    {
+      "file": "evidence/anatomy-references/Alveolus_diagram.svg",
+      "locator": "Wikimedia 960 px color raster of the archived SVG",
+      "url": "https://commons.wikimedia.org/wiki/File:Alveolus_diagram.svg",
+      "rights": "Public domain, LadyofHats"
+    }
+  ],
+  "prompt": "Create one new 16:9 landscape, unlabeled three-dimensional medical atlas plate of an adult human alveolar septum for a lung gas-exchange teaching film. Take the topology of connected, short, irregularly hexagonal capillary loops between tiny tissue pillars from the adult human reconstruction panels b, c, e of the first reference. The second reference gives gross capillary placement outside the alveolar airspace. Compose one oblique cutaway across the curved common wall of adjacent alveoli. Top part: a legible expanse of empty, air-filled alveolar lumen in deep desaturated teal. Mid and lower part: salmon thin septum, an oblique cut through several connected blood-filled channels closely hugging the air surface. Flattened type I alveolar lining, fine supporting basal lamina, endothelial lining and a few endothelial nuclei. Make one cut-open capillary large in the foreground where 2 or 3 correctly proportioned biconcave red blood cells fit in single file. Deeper channels are seen through small windows in the septal tissue and form an integral perfused mesh; no stray vessels or cells lying inside an airspace. Keep the air-blood barrier tissue-thin near the cell, thickness exaggerated only enough to read on a screen. Somber clinical teaching-atlas art direction, cool dark teal vignette background, restrained coral tissue, deep burgundy erythrocytes, polished medical-school PBR render, crisp focal anatomy, subtle depth of field. Keep content in central 80% for landscape cropping. No labels, no typography, no numbering, no legend, no arrows, no N2 symbols or bubbles, no duplicated panels, no bronchial cartilage, stippling, or decorative particles. Produce an original composition, without reproducing the figures’ panels or annotations.",
+  "review": "Illustrative cross section. Air is above the wall. Erythrocytes are inside a cut-open channel. Apparent wall thickness, gas diffusion distance and individual cells are illustrative."
+}

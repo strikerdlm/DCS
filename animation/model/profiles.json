@@ -1,0 +1,1562 @@
+{
+  "schema": 1,
+  "sourceHashes": {
+    "mechanistic/atmosphere.py": "383c236ffa20738cb7d46e4dc7fe00914254cc5ec523832cbf64e7e233e8e971",
+    "mechanistic/conkin_nasa.py": "3ea02e77eb98e39d34d6b7130c6b75736d491d9f9066f3568a8ffbed2e36da31",
+    "tinydcs/chamber_outcomes.py": "9a9342e0a53c80c94541d334552d1d82b440c63b0063784f3e9ab9947756b857",
+    "tinydcs/aviation_models.py": "1f9e32e2500827306338a8b0210805e420c2f0fefd205cc2f505e02790610ac2",
+    "tinydcs/chamber_equations.py": "f10b9af6a69ceaa0bd72f923ae45e3fb281361b67e487106899a57fe7e40ee10",
+    "tinydcs/hypobaric.py": "6fda5394ce665f4558f6b8d22077bdcbb9a23c80cfb0acfd741ca49f411a37a5",
+    "tinydcs/exposure.py": "fcc44ee1208c62c1073376bdcc980254085adf2642ffe15e64ef168bf9d03792",
+    "tinydcs/exposure_physics.py": "c69470d465aae856767a0c60dcb949db81027156641d0bf4943b6415fe5d66d4"
+  },
+  "atmosphere": {
+    "g0": 9.80665,
+    "rAir": 287.05287,
+    "t0": 288.15,
+    "lapse": 0.0065,
+    "t11": 216.65,
+    "kpaPerPsia": 6.894757293168,
+    "minPressureKpa": 5.4748774242810505
+  },
+  "freeWater": {
+    "temperatureC": 37,
+    "vaporPressureKpa": 6.2823,
+    "thresholdAltitudeFt": 62754.61814900369,
+    "source": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf",
+    "locator": "NISTIR 5078 (1998), Table 1, printed page 4, row 37 °C"
+  },
+  "profiles": [
+    {
+      "id": "nasa_2020_appendix_a_rest",
+      "label": "NASA Appendix A resting example",
+      "totalMin": 315.0,
+      "ascentStartMin": 60.0,
+      "arrivalMin": 75.0,
+      "endpointMin": 315.0,
+      "referenceUrl": "https://ntrs.nasa.gov/citations/20200004317",
+      "inputs": {
+        "protocol_id": "nasa_2020_appendix_a_rest",
+        "altitude_ft": null,
+        "plateau_pressure_psia": 6.0,
+        "starting_pressure_psia": 14.7,
+        "time_at_altitude_min": 240.0,
+        "prebreathing_min": 60.0,
+        "ascent_min": 15.0,
+        "activity": "ambulatory",
+        "age_years": 32.0,
+        "bmi_kg_m2": 24.0,
+        "source_sex": "male",
+        "oxygen_interrupted": false
+      },
+      "fingerprint": "7f097407209df025be1c2d5488d5f4e4c0bdf6888cc73231e543e593b67aa1e8",
+      "kinetics": "nasa_2020",
+      "segments": [
+        {
+          "phase": "prebreathe",
+          "startMin": 0.0,
+          "endMin": 60.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 101.3529322095696,
+          "startTissueKpa": 80.04813217368049,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.0019254096308989738
+        },
+        {
+          "phase": "ascent",
+          "startMin": 60.0,
+          "endMin": 75.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 41.368543759008006,
+          "startTissueKpa": 71.31477493702286,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.0019254096308989738
+        },
+        {
+          "phase": "plateau",
+          "startMin": 75.0,
+          "endMin": 315.0,
+          "startKpa": 41.368543759008006,
+          "endKpa": 41.368543759008006,
+          "startTissueKpa": 69.2845809002298,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.001925408834888737
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "symptomatic_dcs",
+          "label": "Symptomatic DCS",
+          "probability": 0.1913299376950021,
+          "modelId": "conkin_1996_eq7",
+          "digest": "64071ab59a60f0592941d49b8ca05120709e423e4c080fc198ce49022b376833",
+          "version": "TP-2020-220529-Eq7",
+          "reason": "",
+          "reasons": [],
+          "population": "male_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "Cumulative symptomatic DCS from arrival at test pressure, as reproduced in the 2020 report.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "vge",
+          "label": "Any Doppler-detected VGE",
+          "probability": 0.5874833103723717,
+          "modelId": "nasa_2020_eq5",
+          "digest": "9b33de4b4eee761da9a2bf4f7778d8978397b03449a70e449c7a9fbcb39e814e",
+          "version": "TP-2020-220529-Eq5",
+          "reason": "",
+          "reasons": [],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "First precordial Doppler detection of any grade pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "grade_iv_vge",
+          "label": "Grade IV VGE",
+          "probability": 0.33437280332814207,
+          "modelId": "nasa_2020_eq6",
+          "digest": "0cf65ac18b4e36e6de471a858299ec1b3434bab4cca01161f0f754dd8416defe",
+          "version": "TP-2020-220529-Eq6",
+          "reason": "",
+          "reasons": [],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "First precordial Doppler detection of Grade IV pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        }
+      ],
+      "dcsFrom120Min": [
+        0.0761623925955272,
+        0.07705529653647511,
+        0.07795031793603141,
+        0.07884742437643405,
+        0.0797465837539675,
+        0.08064776427458611,
+        0.08155093444965024,
+        0.08245606309177043,
+        0.0833631193107563,
+        0.08427207250966565,
+        0.08518289238095086,
+        0.08609554890269862,
+        0.08701001233496002,
+        0.0879262532161674,
+        0.08884424235963567,
+        0.08976395085014444,
+        0.09068535004059834,
+        0.09160841154876331,
+        0.09253310725407593,
+        0.09345940929452311,
+        0.0943872900635904,
+        0.09531672220727604,
+        0.09624767862116924,
+        0.09718013244758973,
+        0.09811405707278753,
+        0.09904942612420038,
+        0.09998621346776704,
+        0.10092439320529513,
+        0.10186393967188127,
+        0.10280482743338215,
+        0.103747031283935,
+        0.10469052624352569,
+        0.10563528755560332,
+        0.10658129068473966,
+        0.10752851131433214,
+        0.10847692534434918,
+        0.10942650888911645,
+        0.11037723827514304,
+        0.11132909003898638,
+        0.11228204092515418,
+        0.11323606788404343,
+        0.11419114806991462,
+        0.1151472588389,
+        0.11610437774704571,
+        0.11706248254838628,
+        0.11802155119305058,
+        0.11898156182539861,
+        0.11994249278218817,
+        0.12090432259077057,
+        0.12186702996731469,
+        0.12283059381505837,
+        0.12379499322258683,
+        0.12476020746213717,
+        0.1257262159879281,
+        0.12669299843451456,
+        0.12766053461516638,
+        0.12862880452027067,
+        0.12959778831575672,
+        0.13056746634154356,
+        0.13153781911000917,
+        0.1325088273044809,
+        0.1334804717777468,
+        0.1344527335505867,
+        0.13542559381032365,
+        0.13639903390939406,
+        0.13737303536393689,
+        0.13834757985240134,
+        0.13932264921417187,
+        0.14029822544821172,
+        0.14127429071172232,
+        0.14225082731882058,
+        0.14322781773923154,
+        0.144205244596998,
+        0.1451830906692045,
+        0.1461613388847179,
+        0.14713997232294207,
+        0.14811897421258718,
+        0.14909832793045405,
+        0.15007801700023143,
+        0.15105802509130797,
+        0.152038336017597,
+        0.15301893373637449,
+        0.1539998023471304,
+        0.15498092609043204,
+        0.1559622893467999,
+        0.156943876635596,
+        0.1579256726139237,
+        0.15890766207553933,
+        0.15988982994977505,
+        0.16087216130047305,
+        0.16185464132493113,
+        0.16283725535285803,
+        0.1638199888453404,
+        0.16480282739381966,
+        0.16578575671907894,
+        0.16676876267024024,
+        0.16775183122377144,
+        0.16873494848250284,
+        0.16971810067465334,
+        0.1707012741528656,
+        0.17168445539325064,
+        0.17266763099444155,
+        0.17365078767665573,
+        0.17463391228076597,
+        0.17561699176738008,
+        0.1766000132159291,
+        0.17758296382376343,
+        0.1785658309052575,
+        0.17954860189092192,
+        0.18053126432652444,
+        0.18151380587221744,
+        0.1824962143016742,
+        0.18347847750123208,
+        0.18446058346904315,
+        0.18544252031423236,
+        0.18642427625606278,
+        0.1874058396231078,
+        0.18838719885243072,
+        0.18936834248877055,
+        0.19034925918373546,
+        0.1913299376950021
+      ],
+      "referenceChecks": [
+        {
+          "minute": 0.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.04813217368049,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 0.3,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.00190789168056,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 15.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 77.76931630783864,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 75.55537393260047,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 52.5,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 72.3520726564234,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 60.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 71.31477493702286,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 60.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 71.31477493702286,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 60.075,
+          "pressureKpa": 101.0530102673168,
+          "tissueN2Kpa": 71.30447741896434,
+          "altitudeFt": 74.36237928154873
+        },
+        {
+          "minute": 63.75,
+          "pressureKpa": 86.3568350969292,
+          "tissueN2Kpa": 70.80171630167783,
+          "altitudeFt": 4356.695777464546
+        },
+        {
+          "minute": 67.5,
+          "pressureKpa": 71.3607379842888,
+          "tissueN2Kpa": 70.29234875508031,
+          "altitudeFt": 9385.008569447193
+        },
+        {
+          "minute": 73.125,
+          "pressureKpa": 48.866592315328205,
+          "tissueN2Kpa": 69.53516019037843,
+          "altitudeFt": 18842.329077228776
+        },
+        {
+          "minute": 75.0,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 69.2845809002298,
+          "altitudeFt": 22791.709797192052
+        },
+        {
+          "minute": 75.0,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 69.2845809002298,
+          "altitudeFt": 22791.709797192052
+        },
+        {
+          "minute": 76.2,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 69.1246843181129,
+          "altitudeFt": 22791.709797192052
+        },
+        {
+          "minute": 135.0,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 61.72554431090536,
+          "altitudeFt": 22791.709797192052
+        },
+        {
+          "minute": 195.0,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 54.99120830310031,
+          "altitudeFt": 22791.709797192052
+        },
+        {
+          "minute": 285.0,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 46.241909932547344,
+          "altitudeFt": 22791.709797192052
+        },
+        {
+          "minute": 315.0,
+          "pressureKpa": 41.368543759008006,
+          "tissueN2Kpa": 43.6465509546719,
+          "altitudeFt": 22791.709797192052
+        }
+      ],
+      "assumptions": [
+        "Initial equilibrium on ordinary air at the entered body pressure; no recent diving or earlier altitude exposure.",
+        "Resting prebreathing time excludes ascent. The calculation includes the ascent once.",
+        "Source sex is the binary covariate recorded in these historical studies.",
+        "Estimates concern the specified chamber reference and plateau time. Follow-up after return requires separate outcomes.",
+        "Resting, semi-recumbent oxygen preparation and ascent, with oxygen and the source exercise pattern at the plateau."
+      ],
+      "arterialGas": {
+        "probability": null,
+        "reason": "No repository model estimates arterial gas embolization or shunt passage."
+      }
+    },
+    {
+      "id": "aviation_training",
+      "label": "Aviation training on air",
+      "totalMin": 55.0,
+      "ascentStartMin": 30.0,
+      "arrivalMin": 45.0,
+      "endpointMin": 55.0,
+      "referenceUrl": "https://ntrs.nasa.gov/citations/20200004317",
+      "inputs": {
+        "protocol_id": "aviation_training",
+        "altitude_ft": 25000.0,
+        "plateau_pressure_psia": null,
+        "starting_pressure_psia": 14.7,
+        "time_at_altitude_min": 10.0,
+        "prebreathing_min": 30.0,
+        "ascent_min": 15.0,
+        "activity": "adynamic",
+        "age_years": null,
+        "bmi_kg_m2": null,
+        "source_sex": null,
+        "oxygen_interrupted": false
+      },
+      "fingerprint": "79c2f33c5b353a2c1015668f1848de1fd676b6e493857e5ddd9a107e0cc86c59",
+      "kinetics": "fixed_360",
+      "segments": [
+        {
+          "phase": "prebreathe",
+          "startMin": 0.0,
+          "endMin": 30.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 101.3529322095696,
+          "startTissueKpa": 80.06881644555999,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.001925408834888737
+        },
+        {
+          "phase": "ascent",
+          "startMin": 30.0,
+          "endMin": 45.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 37.60089029857536,
+          "startTissueKpa": 75.57489908978961,
+          "nitrogenFraction": 0.79,
+          "ratePerMin": 0.001925408834888737
+        },
+        {
+          "phase": "plateau",
+          "startMin": 45.0,
+          "endMin": 55.0,
+          "startKpa": 37.60089029857536,
+          "endKpa": 37.60089029857536,
+          "startTissueKpa": 74.98249723536183,
+          "nitrogenFraction": 0.79,
+          "ratePerMin": 0.001925408834888737
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "symptomatic_dcs",
+          "label": "Symptomatic DCS",
+          "probability": null,
+          "modelId": "conkin_1996_eq7",
+          "digest": "64071ab59a60f0592941d49b8ca05120709e423e4c080fc198ce49022b376833",
+          "version": "TP-2020-220529-Eq7",
+          "reason": "Short air-breathing plateau outside the chamber reference.",
+          "reasons": [
+            "SOURCE_POPULATION_MISMATCH",
+            "SOURCE_PROTOCOL_UNVERIFIED",
+            "PLATEAU_GAS_OUTSIDE_SOURCE",
+            "SOURCE_HORIZON_MISMATCH",
+            "TISSUE_RATIO_OUTSIDE_SOURCE"
+          ],
+          "population": "male_hypobaric_chamber",
+          "window": "From plateau arrival through 10 minutes at test pressure",
+          "detail": "Cumulative symptomatic DCS from arrival at test pressure, as reproduced in the 2020 report.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "vge",
+          "label": "Any Doppler-detected VGE",
+          "probability": null,
+          "modelId": "nasa_2020_eq5",
+          "digest": "9b33de4b4eee761da9a2bf4f7778d8978397b03449a70e449c7a9fbcb39e814e",
+          "version": "TP-2020-220529-Eq5",
+          "reason": "Short air-breathing plateau outside the chamber reference.",
+          "reasons": [
+            "SOURCE_PROTOCOL_UNVERIFIED",
+            "PLATEAU_GAS_OUTSIDE_SOURCE",
+            "VGE_PRESSURE_PROTOCOL_OUTSIDE_SUPPORT",
+            "SOURCE_HORIZON_MISMATCH",
+            "VGE_AGE_OUTSIDE_SUPPORT",
+            "SOURCE_SEX_REQUIRED"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 10 minutes at test pressure",
+          "detail": "First precordial Doppler detection of any grade pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "grade_iv_vge",
+          "label": "Grade IV VGE",
+          "probability": null,
+          "modelId": "nasa_2020_eq6",
+          "digest": "0cf65ac18b4e36e6de471a858299ec1b3434bab4cca01161f0f754dd8416defe",
+          "version": "TP-2020-220529-Eq6",
+          "reason": "Short air-breathing plateau outside the chamber reference.",
+          "reasons": [
+            "SOURCE_PROTOCOL_UNVERIFIED",
+            "PLATEAU_GAS_OUTSIDE_SOURCE",
+            "VGE_PRESSURE_PROTOCOL_OUTSIDE_SUPPORT",
+            "SOURCE_HORIZON_MISMATCH",
+            "VGE_AGE_OUTSIDE_SUPPORT",
+            "SOURCE_SEX_REQUIRED"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 10 minutes at test pressure",
+          "detail": "First precordial Doppler detection of Grade IV pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        }
+      ],
+      "dcsFrom120Min": [],
+      "referenceChecks": [
+        {
+          "minute": 0.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.06881644555999,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 0.15,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.04569500360034,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 7.5,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 78.92088572906471,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 15.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 77.78941266722666,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 26.25,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 76.12254596235904,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 75.57489908978961,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 75.57489908978961,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.075,
+          "pressureKpa": 101.03417200001462,
+          "tissueN2Kpa": 75.5755298087669,
+          "altitudeFt": 79.51878705883597
+        },
+        {
+          "minute": 33.75,
+          "pressureKpa": 85.41492173182104,
+          "tissueN2Kpa": 75.56188339588287,
+          "altitudeFt": 4650.783812034043
+        },
+        {
+          "minute": 37.5,
+          "pressureKpa": 69.47691125407248,
+          "tissueN2Kpa": 75.45837796378602,
+          "altitudeFt": 10075.803550726303
+        },
+        {
+          "minute": 43.125,
+          "pressureKpa": 45.56989553744964,
+          "tissueN2Kpa": 75.13487435598299,
+          "altitudeFt": 20513.615339632994
+        },
+        {
+          "minute": 45.0,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.98249723536182,
+          "altitudeFt": 24999.999999999993
+        },
+        {
+          "minute": 45.0,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.98249723536183,
+          "altitudeFt": 24999.999999999993
+        },
+        {
+          "minute": 45.05,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.97813853195244,
+          "altitudeFt": 24999.999999999993
+        },
+        {
+          "minute": 47.5,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.765075276871,
+          "altitudeFt": 24999.999999999993
+        },
+        {
+          "minute": 50.0,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.54869736898341,
+          "altitudeFt": 24999.999999999993
+        },
+        {
+          "minute": 53.75,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.22607714162136,
+          "altitudeFt": 24999.999999999993
+        },
+        {
+          "minute": 55.0,
+          "pressureKpa": 37.60089029857536,
+          "tissueN2Kpa": 74.11905367515368,
+          "altitudeFt": 24999.999999999993
+        }
+      ],
+      "assumptions": [
+        "Initial equilibrium on ordinary air at the entered body pressure; no recent diving or earlier altitude exposure.",
+        "Resting prebreathing time excludes ascent. The calculation includes the ascent once.",
+        "Source sex is the binary covariate recorded in these historical studies.",
+        "Estimates concern the specified chamber reference and plateau time. Follow-up after return requires separate outcomes.",
+        "Air during ascent and the plateau; a training exposure is outside the oxygen-chamber source protocol."
+      ],
+      "arterialGas": {
+        "probability": null,
+        "reason": "No repository model estimates arterial gas embolization or shunt passage."
+      }
+    },
+    {
+      "id": "extreme_63000",
+      "label": "63,000 ft · extreme hypobaria",
+      "totalMin": 31.0,
+      "ascentStartMin": 30.0,
+      "arrivalMin": 30.983333333333334,
+      "endpointMin": 31.0,
+      "referenceUrl": "https://ntrs.nasa.gov/citations/20200004317",
+      "inputs": {
+        "protocol_id": "aviation_training",
+        "altitude_ft": 63000.0,
+        "plateau_pressure_psia": null,
+        "starting_pressure_psia": 14.7,
+        "time_at_altitude_min": 0.016666666666666666,
+        "prebreathing_min": 30.0,
+        "ascent_min": 0.9833333333333333,
+        "activity": "adynamic",
+        "age_years": null,
+        "bmi_kg_m2": null,
+        "source_sex": null,
+        "oxygen_interrupted": false
+      },
+      "fingerprint": "df7ea155dccfca0b170f9b801c7ba3cea0a8abd4a563f0d73dd8eb11946c158f",
+      "kinetics": "fixed_360",
+      "segments": [
+        {
+          "phase": "prebreathe",
+          "startMin": 0.0,
+          "endMin": 30.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 101.3529322095696,
+          "startTissueKpa": 80.06881644555999,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.001925408834888737
+        },
+        {
+          "phase": "ascent",
+          "startMin": 30.0,
+          "endMin": 30.983333333333334,
+          "startKpa": 101.3529322095696,
+          "endKpa": 6.208642382865253,
+          "startTissueKpa": 75.57489908978961,
+          "nitrogenFraction": 0.79,
+          "ratePerMin": 0.001925408834888737
+        },
+        {
+          "phase": "plateau",
+          "startMin": 30.983333333333334,
+          "endMin": 31.0,
+          "startKpa": 6.208642382865253,
+          "endKpa": 6.208642382865253,
+          "startTissueKpa": 75.51228965045932,
+          "nitrogenFraction": 0.79,
+          "ratePerMin": 0.001925408834888737
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "symptomatic_dcs",
+          "label": "Symptomatic DCS",
+          "probability": null,
+          "modelId": "nasa_2020_eq4",
+          "digest": "2e4c0eac6729b33cff78f956f72994e299af3c8640493e6accb163fd1a003b48",
+          "version": "TP-2020-220529-Eq4",
+          "reason": "63,000 ft lies outside the pressure and exposure windows of the chamber models.",
+          "reasons": [
+            "SOURCE_PROTOCOL_UNVERIFIED",
+            "PLATEAU_GAS_OUTSIDE_SOURCE",
+            "PRESSURE_BRANCH_MISMATCH",
+            "SOURCE_HORIZON_MISMATCH",
+            "TISSUE_RATIO_OUTSIDE_SOURCE",
+            "BMI_OUTSIDE_SOURCE"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 0.0166667 minutes at test pressure",
+          "detail": "Medical officer diagnosis during exposure, with a few first reports after testing; noncases censored at plateau exit.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "vge",
+          "label": "Any Doppler-detected VGE",
+          "probability": null,
+          "modelId": "nasa_2020_eq5",
+          "digest": "9b33de4b4eee761da9a2bf4f7778d8978397b03449a70e449c7a9fbcb39e814e",
+          "version": "TP-2020-220529-Eq5",
+          "reason": "63,000 ft lies outside the pressure and exposure windows of the chamber models.",
+          "reasons": [
+            "SOURCE_PROTOCOL_UNVERIFIED",
+            "PLATEAU_GAS_OUTSIDE_SOURCE",
+            "VGE_PRESSURE_PROTOCOL_OUTSIDE_SUPPORT",
+            "SOURCE_HORIZON_MISMATCH",
+            "TISSUE_RATIO_OUTSIDE_SOURCE",
+            "VGE_AGE_OUTSIDE_SUPPORT",
+            "SOURCE_SEX_REQUIRED"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 0.0166667 minutes at test pressure",
+          "detail": "First precordial Doppler detection of any grade pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "grade_iv_vge",
+          "label": "Grade IV VGE",
+          "probability": null,
+          "modelId": "nasa_2020_eq6",
+          "digest": "0cf65ac18b4e36e6de471a858299ec1b3434bab4cca01161f0f754dd8416defe",
+          "version": "TP-2020-220529-Eq6",
+          "reason": "63,000 ft lies outside the pressure and exposure windows of the chamber models.",
+          "reasons": [
+            "SOURCE_PROTOCOL_UNVERIFIED",
+            "PLATEAU_GAS_OUTSIDE_SOURCE",
+            "VGE_PRESSURE_PROTOCOL_OUTSIDE_SUPPORT",
+            "SOURCE_HORIZON_MISMATCH",
+            "TISSUE_RATIO_OUTSIDE_SOURCE",
+            "VGE_AGE_OUTSIDE_SUPPORT",
+            "SOURCE_SEX_REQUIRED"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 0.0166667 minutes at test pressure",
+          "detail": "First precordial Doppler detection of Grade IV pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        }
+      ],
+      "dcsFrom120Min": [],
+      "referenceChecks": [
+        {
+          "minute": 0.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.06881644555999,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 0.15,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.04569500360034,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 7.5,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 78.92088572906471,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 15.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 77.78941266722666,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 26.25,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 76.12254596235904,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 75.57489908978961,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 75.57489908978961,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 30.004916666666666,
+          "pressureKpa": 100.87721076043607,
+          "tissueN2Kpa": 75.5749398528151,
+          "altitudeFt": 122.51248841646795
+        },
+        {
+          "minute": 30.245833333333334,
+          "pressureKpa": 77.56685975289352,
+          "tissueN2Kpa": 75.57257922418226,
+          "altitudeFt": 7209.0403596485185
+        },
+        {
+          "minute": 30.491666666666667,
+          "pressureKpa": 53.780787296217426,
+          "tissueN2Kpa": 75.5613682244621,
+          "altitudeFt": 16513.06220317652
+        },
+        {
+          "minute": 30.860416666666666,
+          "pressureKpa": 18.101678611203297,
+          "tissueN2Kpa": 75.52789005165472,
+          "altitudeFt": 40736.46816390634
+        },
+        {
+          "minute": 30.983333333333334,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51228965045932,
+          "altitudeFt": 63000.0
+        },
+        {
+          "minute": 30.983333333333334,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51228965045932,
+          "altitudeFt": 63000.0
+        },
+        {
+          "minute": 30.983416666666667,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51227832144095,
+          "altitudeFt": 63000.0
+        },
+        {
+          "minute": 30.9875,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51172320176705,
+          "altitudeFt": 63000.0
+        },
+        {
+          "minute": 30.991666666666667,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51115675761913,
+          "altitudeFt": 63000.0
+        },
+        {
+          "minute": 30.99791666666667,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51030709991778,
+          "altitudeFt": 63000.0
+        },
+        {
+          "minute": 31.0,
+          "pressureKpa": 6.208642382865253,
+          "tissueN2Kpa": 75.51002388295613,
+          "altitudeFt": 63000.0
+        }
+      ],
+      "assumptions": [
+        "Initial equilibrium on ordinary air at the entered body pressure; no recent diving or earlier altitude exposure.",
+        "Resting prebreathing time excludes ascent. The calculation includes the ascent once.",
+        "Source sex is the binary covariate recorded in these historical studies.",
+        "Estimates concern the specified chamber reference and plateau time. Follow-up after return requires separate outcomes.",
+        "Air during ascent and the plateau; a training exposure is outside the oxygen-chamber source protocol.",
+        "Synthetic pressure sweep for physics visualization: 30 minutes of surface oxygen, 59 seconds of decreasing absolute pressure on dry air and a one-second terminal sample.",
+        "Body-experienced absolute pressure equals ambient; no suit differential or breathing overpressure.",
+        "The fixed 360-minute nitrogen state is a mathematical extrapolation. Local fluid pressure, body temperature, tissue perfusion and human survival are unmeasured."
+      ],
+      "arterialGas": {
+        "probability": null,
+        "reason": "No repository model estimates arterial gas embolization or shunt passage."
+      }
+    },
+    {
+      "id": "nasa_2020_table5",
+      "label": "NASA Table 5 chamber example",
+      "totalMin": 385.0,
+      "ascentStartMin": 115.0,
+      "arrivalMin": 145.0,
+      "endpointMin": 385.0,
+      "referenceUrl": "https://ntrs.nasa.gov/citations/20200004317",
+      "inputs": {
+        "protocol_id": "nasa_2020_table5",
+        "altitude_ft": null,
+        "plateau_pressure_psia": 6.5,
+        "starting_pressure_psia": 14.7,
+        "time_at_altitude_min": 240.0,
+        "prebreathing_min": 115.0,
+        "ascent_min": 30.0,
+        "activity": "ambulatory",
+        "age_years": 32.0,
+        "bmi_kg_m2": 24.0,
+        "source_sex": "male",
+        "oxygen_interrupted": false
+      },
+      "fingerprint": "646113f55050ac369482f8e795b04346a9788ee155136205fb51d4f2ea06d0b5",
+      "kinetics": "nasa_2020",
+      "segments": [
+        {
+          "phase": "prebreathe",
+          "startMin": 0.0,
+          "endMin": 115.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 101.3529322095696,
+          "startTissueKpa": 80.04813217368049,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.0019254096308989738
+        },
+        {
+          "phase": "ascent",
+          "startMin": 115.0,
+          "endMin": 145.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 44.815922405592005,
+          "startTissueKpa": 64.14883936442043,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.0019254096308989738
+        },
+        {
+          "phase": "plateau",
+          "startMin": 145.0,
+          "endMin": 385.0,
+          "startKpa": 44.815922405592005,
+          "endKpa": 44.815922405592005,
+          "startTissueKpa": 60.54844021850533,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.001925408834888737
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "symptomatic_dcs",
+          "label": "Symptomatic DCS",
+          "probability": 0.03101097509945641,
+          "modelId": "conkin_1996_eq7",
+          "digest": "64071ab59a60f0592941d49b8ca05120709e423e4c080fc198ce49022b376833",
+          "version": "TP-2020-220529-Eq7",
+          "reason": "",
+          "reasons": [],
+          "population": "male_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "Cumulative symptomatic DCS from arrival at test pressure, as reproduced in the 2020 report.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "vge",
+          "label": "Any Doppler-detected VGE",
+          "probability": null,
+          "modelId": "nasa_2020_eq5",
+          "digest": "9b33de4b4eee761da9a2bf4f7778d8978397b03449a70e449c7a9fbcb39e814e",
+          "version": "TP-2020-220529-Eq5",
+          "reason": "6.5 psia is outside the repository's supported Doppler pressure protocols.",
+          "reasons": [
+            "VGE_PRESSURE_PROTOCOL_OUTSIDE_SUPPORT"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "First precordial Doppler detection of any grade pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "grade_iv_vge",
+          "label": "Grade IV VGE",
+          "probability": null,
+          "modelId": "nasa_2020_eq6",
+          "digest": "0cf65ac18b4e36e6de471a858299ec1b3434bab4cca01161f0f754dd8416defe",
+          "version": "TP-2020-220529-Eq6",
+          "reason": "6.5 psia is outside the repository's supported Doppler pressure protocols.",
+          "reasons": [
+            "VGE_PRESSURE_PROTOCOL_OUTSIDE_SUPPORT"
+          ],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "First precordial Doppler detection of Grade IV pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        }
+      ],
+      "dcsFrom120Min": [
+        0.011028431428700738,
+        0.011166955484165799,
+        0.011306038233599885,
+        0.01144567683886748,
+        0.011585868491064839,
+        0.011726610409942112,
+        0.011867899843341656,
+        0.012009734066651954,
+        0.012152110382276524,
+        0.012295026119117387,
+        0.012438478632072491,
+        0.012582465301546704,
+        0.01272698353297583,
+        0.012872030756363218,
+        0.013017604425828626,
+        0.013163702019168794,
+        0.01331032103742943,
+        0.013457459004488179,
+        0.01360511346664832,
+        0.013753281992242643,
+        0.013901962171247388,
+        0.0140511516149058,
+        0.014200847955361015,
+        0.014351048845298014,
+        0.014501751957594315,
+        0.014652954984979172,
+        0.014804655639700985,
+        0.014956851653202676,
+        0.015109540775804819,
+        0.015262720776396232,
+        0.015416389442131875,
+        0.015570544578137738,
+        0.015725184007222625,
+        0.01588030556959654,
+        0.016035907122595557,
+        0.016191986540412887,
+        0.016348541713836054,
+        0.016505570549989954,
+        0.01666307097208568,
+        0.016821040919174857,
+        0.01697947834590942,
+        0.01713838122230664,
+        0.01729774753351928,
+        0.017457575279610667,
+        0.01761786247533466,
+        0.017778607149920283,
+        0.017939807346860896,
+        0.018101461123707915,
+        0.018263566551868737,
+        0.018426121716408946,
+        0.018589124715858628,
+        0.018752573662022626,
+        0.01891646667979473,
+        0.01908080190697564,
+        0.019245577494094553,
+        0.019410791604234458,
+        0.019576442412860842,
+        0.019742528107653822,
+        0.01990904688834361,
+        0.02007599696654922,
+        0.02024337656562032,
+        0.020411183920482176,
+        0.020579417277483584,
+        0.02074807489424773,
+        0.020917155039525927,
+        0.021086655993054104,
+        0.021256576045412062,
+        0.021426913497885322,
+        0.0215976666623296,
+        0.021768833861037805,
+        0.021940413426609497,
+        0.02211240370182277,
+        0.02228480303950847,
+        0.02245760980242665,
+        0.02263082236314541,
+        0.022804439103921843,
+        0.02297845841658505,
+        0.02315287870242141,
+        0.023327698372061726,
+        0.02350291584537052,
+        0.02367852955133714,
+        0.023854537927968877,
+        0.024030939422185926,
+        0.024207732489718112,
+        0.024384915595003453,
+        0.02456248721108848,
+        0.024740445819530228,
+        0.024918789910299895,
+        0.025097517981688133,
+        0.025276628540211985,
+        0.02545612010052329,
+        0.025635991185318733,
+        0.025816240325251264,
+        0.0259968660588431,
+        0.026177866932400096,
+        0.026359241499927476,
+        0.026540988323047056,
+        0.02672310597091574,
+        0.026905593020145283,
+        0.027088448054723477,
+        0.027271669665936464,
+        0.02745525645229239,
+        0.027639207019446173,
+        0.02782351998012559,
+        0.028008193954058375,
+        0.028193227567900565,
+        0.02837861945516595,
+        0.02856436825615657,
+        0.02875047261789432,
+        0.028936931194053623,
+        0.02912374264489505,
+        0.029310905637200128,
+        0.029498418844206883,
+        0.029686280945546626,
+        0.02987449062718147,
+        0.030063046581342925,
+        0.03025194750647136,
+        0.03044119210715634,
+        0.030630779094077864,
+        0.03082070718394853,
+        0.03101097509945641
+      ],
+      "referenceChecks": [
+        {
+          "minute": 0.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.04813217368049,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 0.5750000000000001,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 79.95955908217088,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 28.75,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 75.73743674144067,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 57.5,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 71.65887783262674,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 100.625,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 65.94913491658977,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 115.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 64.14883936442043,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 115.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 64.14883936442043,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 115.15,
+          "pressureKpa": 101.07024716054971,
+          "tissueN2Kpa": 64.13031512058751,
+          "altitudeFt": 69.64498126345275
+        },
+        {
+          "minute": 122.5,
+          "pressureKpa": 87.2186797585752,
+          "tissueN2Kpa": 63.22914981950733,
+          "altitudeFt": 4089.873995664057
+        },
+        {
+          "minute": 130.0,
+          "pressureKpa": 73.0844273075808,
+          "tissueN2Kpa": 62.32264568632426,
+          "altitudeFt": 8765.75432746453
+        },
+        {
+          "minute": 141.25,
+          "pressureKpa": 51.8830486310892,
+          "tissueN2Kpa": 60.987199357880044,
+          "altitudeFt": 17391.293423423325
+        },
+        {
+          "minute": 145.0,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 60.54844021850533,
+          "altitudeFt": 20909.54932113146
+        },
+        {
+          "minute": 145.0,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 60.54844021850533,
+          "altitudeFt": 20909.54932113146
+        },
+        {
+          "minute": 146.2,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 60.40870510691694,
+          "altitudeFt": 20909.54932113146
+        },
+        {
+          "minute": 205.0,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 53.94252777606336,
+          "altitudeFt": 20909.54932113146
+        },
+        {
+          "minute": 265.0,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 48.0573288489445,
+          "altitudeFt": 20909.54932113146
+        },
+        {
+          "minute": 355.0,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 40.411235555746345,
+          "altitudeFt": 20909.54932113146
+        },
+        {
+          "minute": 385.0,
+          "pressureKpa": 44.815922405592005,
+          "tissueN2Kpa": 38.1431271847981,
+          "altitudeFt": 20909.54932113146
+        }
+      ],
+      "assumptions": [
+        "Initial equilibrium on ordinary air at the entered body pressure; no recent diving or earlier altitude exposure.",
+        "Resting prebreathing time excludes ascent. The calculation includes the ascent once.",
+        "Source sex is the binary covariate recorded in these historical studies.",
+        "Estimates concern the specified chamber reference and plateau time. Follow-up after return requires separate outcomes.",
+        "Resting, semi-recumbent oxygen preparation and ascent, with oxygen and the source exercise pattern at the plateau."
+      ],
+      "arterialGas": {
+        "probability": null,
+        "reason": "No repository model estimates arterial gas embolization or shunt passage."
+      }
+    },
+    {
+      "id": "nasa_2020_simple_oxygen",
+      "label": "NASA resting oxygen chamber",
+      "totalMin": 480.0,
+      "ascentStartMin": 225.0,
+      "arrivalMin": 240.0,
+      "endpointMin": 480.0,
+      "referenceUrl": "https://ntrs.nasa.gov/citations/20200004317",
+      "inputs": {
+        "protocol_id": "nasa_2020_simple_oxygen",
+        "altitude_ft": null,
+        "plateau_pressure_psia": 4.3,
+        "starting_pressure_psia": 14.7,
+        "time_at_altitude_min": 240.0,
+        "prebreathing_min": 225.0,
+        "ascent_min": 15.0,
+        "activity": "ambulatory",
+        "age_years": 32.0,
+        "bmi_kg_m2": 24.0,
+        "source_sex": "male",
+        "oxygen_interrupted": false
+      },
+      "fingerprint": "11e7e32ebf7382de8851b43332d40b4cf6b1dddebdb14e88ca8f60557abfe608",
+      "kinetics": "nasa_2020",
+      "segments": [
+        {
+          "phase": "prebreathe",
+          "startMin": 0.0,
+          "endMin": 225.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 101.3529322095696,
+          "startTissueKpa": 80.04813217368049,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.0019254096308989738
+        },
+        {
+          "phase": "ascent",
+          "startMin": 225.0,
+          "endMin": 240.0,
+          "startKpa": 101.3529322095696,
+          "endKpa": 29.6474563606224,
+          "startTissueKpa": 51.90478274311351,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.0019254096308989738
+        },
+        {
+          "phase": "plateau",
+          "startMin": 240.0,
+          "endMin": 480.0,
+          "startKpa": 29.6474563606224,
+          "endKpa": 29.6474563606224,
+          "startTissueKpa": 50.42715373146529,
+          "nitrogenFraction": 0.0,
+          "ratePerMin": 0.001925408834888737
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "symptomatic_dcs",
+          "label": "Symptomatic DCS",
+          "probability": 0.2272426665709422,
+          "modelId": "nasa_2020_eq4",
+          "digest": "2e4c0eac6729b33cff78f956f72994e299af3c8640493e6accb163fd1a003b48",
+          "version": "TP-2020-220529-Eq4",
+          "reason": "",
+          "reasons": [],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "Medical officer diagnosis during exposure, with a few first reports after testing; noncases censored at plateau exit.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "vge",
+          "label": "Any Doppler-detected VGE",
+          "probability": 0.6118294081120256,
+          "modelId": "nasa_2020_eq5",
+          "digest": "9b33de4b4eee761da9a2bf4f7778d8978397b03449a70e449c7a9fbcb39e814e",
+          "version": "TP-2020-220529-Eq5",
+          "reason": "",
+          "reasons": [],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "First precordial Doppler detection of any grade pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        },
+        {
+          "id": "grade_iv_vge",
+          "label": "Grade IV VGE",
+          "probability": 0.3597882922412313,
+          "modelId": "nasa_2020_eq6",
+          "digest": "0cf65ac18b4e36e6de471a858299ec1b3434bab4cca01161f0f754dd8416defe",
+          "version": "TP-2020-220529-Eq6",
+          "reason": "",
+          "reasons": [],
+          "population": "nasa_hypobaric_chamber",
+          "window": "From plateau arrival through 240 minutes at test pressure",
+          "detail": "First precordial Doppler detection of Grade IV pulmonary artery VGE during the plateau; approximately 15-minute interval monitoring.",
+          "uncertainty": "Joint parameter uncertainty is unavailable for this reference prediction."
+        }
+      ],
+      "dcsFrom120Min": [
+        0.10450489437487477,
+        0.10554494457260506,
+        0.10658544083558626,
+        0.10762635602213434,
+        0.10866766339278748,
+        0.1097093366031106,
+        0.11075134969668785,
+        0.11179367709829345,
+        0.11283629360723603,
+        0.11387917439086881,
+        0.11492229497826331,
+        0.11596563125403697,
+        0.11700915945233165,
+        0.1180528561509384,
+        0.11909669826556266,
+        0.1201406630442237,
+        0.12118472806178832,
+        0.12222887121463004,
+        0.12327307071541213,
+        0.12431730508798959,
+        0.12536155316242673,
+        0.12640579407012692,
+        0.12745000723907082,
+        0.12849417238915836,
+        0.12953826952765446,
+        0.1305822789447325,
+        0.13162618120911407,
+        0.13266995716380076,
+        0.13371358792189644,
+        0.13475705486251888,
+        0.13580033962679403,
+        0.13684342411393327,
+        0.13788629047739254,
+        0.1389289211211076,
+        0.13997129869580577,
+        0.14101340609539073,
+        0.1420552264534005,
+        0.14309674313953263,
+        0.14413793975623915,
+        0.14517880013538664,
+        0.14621930833498065,
+        0.1472594486359507,
+        0.1482992055390005,
+        0.14933856376151142,
+        0.15037750823450916,
+        0.15141602409968236,
+        0.15245409670645887,
+        0.1534917116091335,
+        0.1545288545640475,
+        0.15556551152682205,
+        0.15660166864963532,
+        0.157637312278554,
+        0.1586724289509069,
+        0.15970700539270818,
+        0.16074102851612093,
+        0.1617744854169706,
+        0.1628073633722945,
+        0.16383964983793775,
+        0.16487133244618735,
+        0.1659023990034477,
+        0.16693283748795298,
+        0.1679626360475193,
+        0.1689917829973319,
+        0.17002026681777227,
+        0.17104807615227519,
+        0.17207519980522556,
+        0.17310162673988563,
+        0.17412734607635763,
+        0.17515234708957664,
+        0.17617661920733738,
+        0.17720015200835068,
+        0.1782229352203294,
+        0.17924495871810703,
+        0.18026621252178202,
+        0.18128668679489265,
+        0.1823063718426194,
+        0.18332525811001346,
+        0.18434333618025447,
+        0.18536059677293143,
+        0.18637703074235165,
+        0.18739262907587365,
+        0.18840738289226522,
+        0.18942128344008477,
+        0.19043432209608827,
+        0.19144649036365674,
+        0.19245777987124896,
+        0.19346818237087515,
+        0.19447768973659293,
+        0.1954862939630243,
+        0.19649398716389474,
+        0.19750076157059193,
+        0.19850660953074553,
+        0.19951152350682577,
+        0.20051549607476343,
+        0.20151851992258718,
+        0.20252058784908025,
+        0.20352169276245657,
+        0.20452182767905402,
+        0.205520985722045,
+        0.2065191601201669,
+        0.20751634420646667,
+        0.20851253141706505,
+        0.20950771528993514,
+        0.2105018894636988,
+        0.2114950476764385,
+        0.21248718376452544,
+        0.21347829166146173,
+        0.21446836539674,
+        0.2154573990947157,
+        0.21644538697349625,
+        0.21743232334384183,
+        0.21841820260808434,
+        0.21940301925905703,
+        0.22038676787903852,
+        0.22136944313871204,
+        0.222351039796136,
+        0.22333155269572807,
+        0.22431097676726391,
+        0.22528930702488606,
+        0.22626653856612652,
+        0.2272426665709422
+      ],
+      "referenceChecks": [
+        {
+          "minute": 0.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 80.04813217368049,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 1.125,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 79.87492870299369,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 56.25,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 71.83155140827714,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 112.5,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 64.4583657058331,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 196.875,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 54.79303486331485,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 225.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 51.90478274311351,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 225.0,
+          "pressureKpa": 101.3529322095696,
+          "tissueN2Kpa": 51.90478274311351,
+          "altitudeFt": 0.0
+        },
+        {
+          "minute": 225.075,
+          "pressureKpa": 100.99440483032485,
+          "tissueN2Kpa": 51.897287936629255,
+          "altitudeFt": 90.40640777252362
+        },
+        {
+          "minute": 228.75,
+          "pressureKpa": 83.42656324733281,
+          "tissueN2Kpa": 51.53136507439648,
+          "altitudeFt": 5280.323971234749
+        },
+        {
+          "minute": 232.5,
+          "pressureKpa": 65.500194285096,
+          "tissueN2Kpa": 51.16063387786836,
+          "altitudeFt": 11585.371552532748
+        },
+        {
+          "minute": 238.125,
+          "pressureKpa": 38.610640841740796,
+          "tissueN2Kpa": 50.609531978141014,
+          "altitudeFt": 24391.19637033273
+        },
+        {
+          "minute": 240.0,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 50.42715373146529,
+          "altitudeFt": 30324.659834404178
+        },
+        {
+          "minute": 240.0,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 50.42715373146529,
+          "altitudeFt": 30324.659834404178
+        },
+        {
+          "minute": 241.2,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 50.31077676240841,
+          "altitudeFt": 30324.659834404178
+        },
+        {
+          "minute": 300.0,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 44.92548661882825,
+          "altitudeFt": 30324.659834404178
+        },
+        {
+          "minute": 360.0,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 40.02405844054506,
+          "altitudeFt": 30324.659834404178
+        },
+        {
+          "minute": 450.0,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 33.65608726655952,
+          "altitudeFt": 30324.659834404178
+        },
+        {
+          "minute": 480.0,
+          "pressureKpa": 29.6474563606224,
+          "tissueN2Kpa": 31.76711623627896,
+          "altitudeFt": 30324.659834404178
+        }
+      ],
+      "assumptions": [
+        "Initial equilibrium on ordinary air at the entered body pressure; no recent diving or earlier altitude exposure.",
+        "Resting prebreathing time excludes ascent. The calculation includes the ascent once.",
+        "Source sex is the binary covariate recorded in these historical studies.",
+        "Estimates concern the specified chamber reference and plateau time. Follow-up after return requires separate outcomes.",
+        "Resting, semi-recumbent oxygen preparation and ascent, with oxygen and the source exercise pattern at the plateau."
+      ],
+      "arterialGas": {
+        "probability": null,
+        "reason": "No repository model estimates arterial gas embolization or shunt passage."
+      }
+    }
+  ]
+}

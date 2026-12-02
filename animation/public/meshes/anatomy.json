@@ -1,0 +1,1303 @@
+{
+  "body": {
+    "bounds": {
+      "max": [
+        0.332286,
+        0.861325,
+        0.149298
+      ],
+      "min": [
+        -0.333674,
+        -0.858881,
+        -0.142338
+      ]
+    },
+    "landmarks": {
+      "brain": [
+        0.0,
+        0.791,
+        -0.015
+      ],
+      "heart": [
+        -0.01,
+        0.44,
+        0.018
+      ],
+      "knee": [
+        0.079,
+        -0.405,
+        0.004
+      ]
+    },
+    "parts": {
+      "body_aortic_arch": {
+        "atlas_ids": [
+          "FJ3411",
+          "FJ3413",
+          "FJ1931"
+        ],
+        "origin": "BodyParts3D",
+        "role": "arterial"
+      },
+      "body_body_surface": {
+        "atlas_ids": [
+          "FJ2810"
+        ],
+        "origin": "BodyParts3D",
+        "role": "skin"
+      },
+      "body_iliac_vein": {
+        "atlas_ids": [
+          "FJ3465",
+          "FJ3484"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      },
+      "body_left_atrium": {
+        "atlas_ids": [
+          "FJ2425"
+        ],
+        "origin": "BodyParts3D",
+        "role": "left_heart"
+      },
+      "body_left_common_carotid": {
+        "atlas_ids": [
+          "FJ3483"
+        ],
+        "origin": "BodyParts3D",
+        "role": "arterial"
+      },
+      "body_left_lower_lobe": {
+        "atlas_ids": [
+          "FMA7371"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "body_left_upper_lobe": {
+        "atlas_ids": [
+          "FMA7370"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "body_left_ventricle": {
+        "atlas_ids": [
+          "FJ2422"
+        ],
+        "origin": "BodyParts3D",
+        "role": "left_heart"
+      },
+      "body_pulmonary_outflow": {
+        "atlas_ids": [
+          "FJ2966",
+          "FJ3019",
+          "FJ2924"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      },
+      "body_right_atrium": {
+        "atlas_ids": [
+          "FJ2424"
+        ],
+        "origin": "BodyParts3D",
+        "role": "right_heart"
+      },
+      "body_right_lower_lobe": {
+        "atlas_ids": [
+          "FMA7337"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "body_right_middle_lobe": {
+        "atlas_ids": [
+          "FMA7383"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "body_right_upper_lobe": {
+        "atlas_ids": [
+          "FMA7333"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "body_right_ventricle": {
+        "atlas_ids": [
+          "FJ2423"
+        ],
+        "origin": "BodyParts3D",
+        "role": "right_heart"
+      },
+      "body_superior_cava": {
+        "atlas_ids": [
+          "FJ3645"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      },
+      "body_vena_cava": {
+        "atlas_ids": [
+          "FJ3441",
+          "FJ3659"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      }
+    },
+    "routes": {
+      "venous": [
+        [
+          0.05,
+          0.035,
+          0.046
+        ],
+        [
+          0.036,
+          0.067,
+          0.018
+        ],
+        [
+          0.02,
+          0.11,
+          -0.009
+        ],
+        [
+          0.012,
+          0.133,
+          -0.005
+        ],
+        [
+          -0.008,
+          0.165,
+          0.013
+        ],
+        [
+          -0.011,
+          0.174,
+          0.021
+        ],
+        [
+          -0.014,
+          0.24,
+          0.022
+        ],
+        [
+          -0.015,
+          0.32,
+          0.018
+        ],
+        [
+          -0.016,
+          0.409,
+          0.019
+        ],
+        [
+          -0.019,
+          0.44,
+          0.023
+        ]
+      ]
+    }
+  },
+  "cns": {
+    "bounds": {
+      "max": [
+        0.068885,
+        0.300399,
+        0.088583
+      ],
+      "min": [
+        -0.069621,
+        -0.29,
+        -0.091213
+      ]
+    },
+    "landmarks": {
+      "brain": [
+        0.026,
+        0.25,
+        0.009
+      ],
+      "brainstem": [
+        0.0,
+        0.168,
+        -0.004
+      ],
+      "cerebral": [
+        0.005,
+        0.214,
+        0.038
+      ],
+      "spinal": [
+        -0.00063,
+        -0.13,
+        -0.0532
+      ]
+    },
+    "parts": {
+      "cns_brainstem": {
+        "atlas_ids": [
+          "FJ1770",
+          "FJ1817",
+          "FJ1775",
+          "FJ1822",
+          "FJ1769",
+          "FJ1831"
+        ],
+        "origin": "BodyParts3D",
+        "role": "stem"
+      },
+      "cns_cerebellum": {
+        "atlas_ids": [
+          "FJ1781",
+          "FJ1830"
+        ],
+        "origin": "BodyParts3D",
+        "role": "cerebellum"
+      },
+      "cns_cerebral_inflow": {
+        "atlas_ids": [
+          "FJ1682M",
+          "FJ1654M"
+        ],
+        "origin": "BodyParts3D",
+        "role": "arterial"
+      },
+      "cns_left_cerebrum": {
+        "atlas_ids": [
+          "FJ1732",
+          "FJ1739",
+          "FJ1744",
+          "FJ1746",
+          "FJ1783",
+          "FJ1785",
+          "FJ1787",
+          "FJ1789",
+          "FJ1791",
+          "FJ1797",
+          "FJ1800",
+          "FJ1833",
+          "FJ1835",
+          "FJ1841"
+        ],
+        "origin": "BodyParts3D",
+        "role": "cortex"
+      },
+      "cns_right_cerebrum": {
+        "atlas_ids": [
+          "FJ1733",
+          "FJ1740",
+          "FJ1745",
+          "FJ1747",
+          "FJ1784",
+          "FJ1786",
+          "FJ1788",
+          "FJ1790",
+          "FJ1792",
+          "FJ1798",
+          "FJ1801",
+          "FJ1834",
+          "FJ1836",
+          "FJ1842"
+        ],
+        "origin": "BodyParts3D",
+        "role": "cortex"
+      },
+      "cns_spinal_cord": {
+        "atlas_ids": [],
+        "origin": "schematic reconstruction",
+        "role": "cord"
+      }
+    },
+    "routes": {
+      "cerebral": [
+        [
+          0.029,
+          0.117,
+          0.022
+        ],
+        [
+          0.028,
+          0.135,
+          0.025
+        ],
+        [
+          0.022,
+          0.16,
+          0.028
+        ],
+        [
+          0.015,
+          0.185,
+          0.026
+        ],
+        [
+          0.013,
+          0.201,
+          0.025
+        ],
+        [
+          0.01,
+          0.208,
+          0.034
+        ],
+        [
+          0.005,
+          0.214,
+          0.038
+        ]
+      ]
+    }
+  },
+  "knee": {
+    "bounds": {
+      "max": [
+        0.050275,
+        0.08,
+        0.034629
+      ],
+      "min": [
+        -0.046983,
+        -0.074,
+        -0.09305
+      ]
+    },
+    "landmarks": {
+      "capsule": [
+        -0.039,
+        0.004,
+        0.008
+      ],
+      "joint": [
+        -0.004,
+        -0.01,
+        -0.002
+      ],
+      "periarticular": [
+        -0.039,
+        0.004,
+        0.008
+      ],
+      "tendon": [
+        -0.009,
+        -0.014,
+        0.026
+      ]
+    },
+    "parts": {
+      "knee_distal_femur": {
+        "atlas_ids": [
+          "FJ3259"
+        ],
+        "origin": "BodyParts3D",
+        "role": "bone"
+      },
+      "knee_lateral_gastrocnemius": {
+        "atlas_ids": [
+          "FMA45961"
+        ],
+        "origin": "BodyParts3D",
+        "role": "muscle"
+      },
+      "knee_lateral_meniscus": {
+        "atlas_ids": [],
+        "origin": "schematic reconstruction",
+        "role": "meniscus"
+      },
+      "knee_medial_gastrocnemius": {
+        "atlas_ids": [
+          "FMA45958"
+        ],
+        "origin": "BodyParts3D",
+        "role": "muscle"
+      },
+      "knee_medial_meniscus": {
+        "atlas_ids": [],
+        "origin": "schematic reconstruction",
+        "role": "meniscus"
+      },
+      "knee_patella": {
+        "atlas_ids": [
+          "FJ3275"
+        ],
+        "origin": "BodyParts3D",
+        "role": "bone"
+      },
+      "knee_patellar_ligament": {
+        "atlas_ids": [],
+        "origin": "schematic reconstruction",
+        "role": "tendon"
+      },
+      "knee_proximal_fibula": {
+        "atlas_ids": [
+          "FJ3260"
+        ],
+        "origin": "BodyParts3D",
+        "role": "bone"
+      },
+      "knee_proximal_tibia": {
+        "atlas_ids": [
+          "FJ3282"
+        ],
+        "origin": "BodyParts3D",
+        "role": "bone"
+      },
+      "knee_vastus_medialis": {
+        "atlas_ids": [
+          "FMA38933"
+        ],
+        "origin": "BodyParts3D",
+        "role": "muscle"
+      }
+    },
+    "routes": {}
+  },
+  "oral": {
+    "bounds": {
+      "max": [
+        0.043171,
+        0.017011,
+        0.033485
+      ],
+      "min": [
+        -0.044531,
+        -0.031336,
+        -0.034509
+      ]
+    },
+    "landmarks": {
+      "lower_gingiva": [
+        0.026,
+        -0.004,
+        0.009171
+      ],
+      "saliva": [
+        -0.0009,
+        0.013256,
+        0.002
+      ],
+      "saliva_apex": [
+        -0.0019,
+        0.011279,
+        0.011
+      ],
+      "saliva_left": [
+        0.0051,
+        0.013356,
+        0.001
+      ],
+      "saliva_posterior": [
+        0.0001,
+        0.014344,
+        -0.007
+      ],
+      "saliva_right": [
+        -0.0069,
+        0.013166,
+        0.003
+      ],
+      "tongue": [
+        -0.013,
+        0.010034,
+        0.0
+      ],
+      "tongue_dorsum": [
+        -0.013,
+        0.010034,
+        0.0
+      ],
+      "vapor": [
+        -0.0009,
+        0.013256,
+        0.002
+      ]
+    },
+    "parts": {
+      "oral_left_canine": {
+        "atlas_ids": [
+          "FJ1260"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_left_central_incisor": {
+        "atlas_ids": [
+          "FJ1258"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_left_first_molar": {
+        "atlas_ids": [
+          "FJ1254"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_left_first_premolar": {
+        "atlas_ids": [
+          "FJ1255"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_left_lateral_incisor": {
+        "atlas_ids": [
+          "FJ1259"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_left_second_molar": {
+        "atlas_ids": [
+          "FJ1256"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_left_second_premolar": {
+        "atlas_ids": [
+          "FJ1257"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_lower_gingiva": {
+        "atlas_ids": [
+          "FJ1253"
+        ],
+        "origin": "BodyParts3D",
+        "role": "gingiva"
+      },
+      "oral_mandibular_body": {
+        "atlas_ids": [
+          "FJ3289"
+        ],
+        "origin": "BodyParts3D",
+        "role": "bone"
+      },
+      "oral_right_canine": {
+        "atlas_ids": [
+          "FJ1274"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_right_central_incisor": {
+        "atlas_ids": [
+          "FJ1272"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_right_first_molar": {
+        "atlas_ids": [
+          "FJ1268"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_right_first_premolar": {
+        "atlas_ids": [
+          "FJ1269"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_right_lateral_incisor": {
+        "atlas_ids": [
+          "FJ1273"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_right_second_molar": {
+        "atlas_ids": [
+          "FJ1270"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_right_second_premolar": {
+        "atlas_ids": [
+          "FJ1271"
+        ],
+        "origin": "BodyParts3D",
+        "role": "enamel"
+      },
+      "oral_saliva_film": {
+        "atlas_ids": [],
+        "origin": "schematic reconstruction",
+        "role": "saliva"
+      },
+      "oral_tongue": {
+        "atlas_ids": [
+          "FJ2761"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lingual_mucosa"
+      }
+    },
+    "routes": {
+      "saliva_surface": [
+        [
+          -0.0019,
+          0.011279,
+          0.011
+        ],
+        [
+          -0.0069,
+          0.013166,
+          0.003
+        ],
+        [
+          -0.0009,
+          0.013256,
+          0.002
+        ],
+        [
+          0.0051,
+          0.013356,
+          0.001
+        ],
+        [
+          0.0001,
+          0.014344,
+          -0.007
+        ]
+      ]
+    }
+  },
+  "thorax": {
+    "bounds": {
+      "max": [
+        0.12528,
+        0.13368,
+        0.097359
+      ],
+      "min": [
+        -0.127963,
+        -0.13,
+        -0.083368
+      ]
+    },
+    "landmarks": {
+      "left_atrium": [
+        0.022,
+        -0.002,
+        0.002
+      ],
+      "lung": [
+        0.047,
+        0.089,
+        -0.013
+      ],
+      "pulmonary": [
+        0.047,
+        0.089,
+        -0.013
+      ],
+      "right_atrium": [
+        -0.018,
+        -0.021,
+        0.02
+      ],
+      "septum": [
+        0.0,
+        0.001,
+        0.012
+      ]
+    },
+    "parts": {
+      "thorax_aortic_arch": {
+        "atlas_ids": [
+          "FJ3411",
+          "FJ3413",
+          "FJ1931"
+        ],
+        "origin": "BodyParts3D",
+        "role": "arterial"
+      },
+      "thorax_conducting_airways": {
+        "atlas_ids": [
+          "FJ2541",
+          "FJ2450",
+          "FJ2539"
+        ],
+        "origin": "BodyParts3D",
+        "role": "bronchus"
+      },
+      "thorax_left_atrium": {
+        "atlas_ids": [
+          "FJ2425"
+        ],
+        "origin": "BodyParts3D",
+        "role": "left_heart"
+      },
+      "thorax_left_common_carotid": {
+        "atlas_ids": [
+          "FJ3483"
+        ],
+        "origin": "BodyParts3D",
+        "role": "arterial"
+      },
+      "thorax_left_lower_lobe": {
+        "atlas_ids": [
+          "FMA7371"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "thorax_left_upper_lobe": {
+        "atlas_ids": [
+          "FMA7370"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "thorax_left_ventricle": {
+        "atlas_ids": [
+          "FJ2422"
+        ],
+        "origin": "BodyParts3D",
+        "role": "left_heart"
+      },
+      "thorax_pulmonary_arteries": {
+        "atlas_ids": [
+          "FJ2966",
+          "FJ3019",
+          "FJ2924",
+          "FJ2881",
+          "FJ2882",
+          "FJ2883",
+          "FJ2884",
+          "FJ2885",
+          "FJ2886",
+          "FJ2887",
+          "FJ2888",
+          "FJ2889",
+          "FJ2890",
+          "FJ2891",
+          "FJ2892",
+          "FJ2893",
+          "FJ2894",
+          "FJ2895",
+          "FJ2896",
+          "FJ2897",
+          "FJ2898",
+          "FJ2899",
+          "FJ2900",
+          "FJ2901",
+          "FJ2902",
+          "FJ2903",
+          "FJ2904",
+          "FJ2905",
+          "FJ2906",
+          "FJ2907",
+          "FJ2908",
+          "FJ2909",
+          "FJ2910",
+          "FJ2911",
+          "FJ2912",
+          "FJ2913",
+          "FJ2914",
+          "FJ2915",
+          "FJ2916",
+          "FJ2917",
+          "FJ2918",
+          "FJ2919",
+          "FJ2920",
+          "FJ2921",
+          "FJ2922",
+          "FJ2923",
+          "FJ2967",
+          "FJ2968",
+          "FJ2969",
+          "FJ2970",
+          "FJ2971",
+          "FJ2972",
+          "FJ2973",
+          "FJ2974",
+          "FJ2975",
+          "FJ2976",
+          "FJ2977",
+          "FJ2978",
+          "FJ2979",
+          "FJ2980",
+          "FJ2981",
+          "FJ2982",
+          "FJ2983",
+          "FJ2984",
+          "FJ2985",
+          "FJ2986",
+          "FJ2987",
+          "FJ2988",
+          "FJ2989",
+          "FJ2990",
+          "FJ2991",
+          "FJ2992",
+          "FJ2993",
+          "FJ2994",
+          "FJ2995",
+          "FJ2996",
+          "FJ2997",
+          "FJ2998",
+          "FJ2999",
+          "FJ3000",
+          "FJ3001",
+          "FJ3002",
+          "FJ3003",
+          "FJ3004",
+          "FJ3005",
+          "FJ3006",
+          "FJ3007",
+          "FJ3008",
+          "FJ3009",
+          "FJ3010",
+          "FJ3011",
+          "FJ3012",
+          "FJ3013",
+          "FJ3014",
+          "FJ3015",
+          "FJ3016",
+          "FJ3017",
+          "FJ3018"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      },
+      "thorax_pulmonary_veins": {
+        "atlas_ids": [
+          "FJ2925",
+          "FJ2926",
+          "FJ2927",
+          "FJ2928",
+          "FJ2929",
+          "FJ2930",
+          "FJ2931",
+          "FJ2932",
+          "FJ2933",
+          "FJ2934",
+          "FJ2935",
+          "FJ2936",
+          "FJ2937",
+          "FJ2938",
+          "FJ2939",
+          "FJ2940",
+          "FJ2941",
+          "FJ2942",
+          "FJ2943",
+          "FJ2944",
+          "FJ2945",
+          "FJ2946",
+          "FJ2947",
+          "FJ2948",
+          "FJ2949",
+          "FJ2950",
+          "FJ2951",
+          "FJ2952",
+          "FJ2953",
+          "FJ2954",
+          "FJ2955",
+          "FJ2956",
+          "FJ2957",
+          "FJ2958",
+          "FJ2959",
+          "FJ2960",
+          "FJ2961",
+          "FJ2962",
+          "FJ2963",
+          "FJ2964",
+          "FJ2965",
+          "FJ3020",
+          "FJ3021",
+          "FJ3022",
+          "FJ3023",
+          "FJ3024",
+          "FJ3025",
+          "FJ3026",
+          "FJ3027",
+          "FJ3028",
+          "FJ3029",
+          "FJ3030",
+          "FJ3031",
+          "FJ3032",
+          "FJ3033",
+          "FJ3034",
+          "FJ3035",
+          "FJ3036",
+          "FJ3037",
+          "FJ3038",
+          "FJ3039",
+          "FJ3040",
+          "FJ3041",
+          "FJ3042",
+          "FJ3043",
+          "FJ3044",
+          "FJ3045",
+          "FJ3046",
+          "FJ3047",
+          "FJ3048",
+          "FJ3049",
+          "FJ3050",
+          "FJ3051",
+          "FJ3052",
+          "FJ3053",
+          "FJ3054",
+          "FJ3055",
+          "FJ3056",
+          "FJ3057",
+          "FJ3058",
+          "FJ3059",
+          "FJ3060",
+          "FJ3061",
+          "FJ3062",
+          "FJ3063",
+          "FJ3064",
+          "FJ3065",
+          "FJ3066"
+        ],
+        "origin": "BodyParts3D",
+        "role": "arterial"
+      },
+      "thorax_right_atrium": {
+        "atlas_ids": [
+          "FJ2424"
+        ],
+        "origin": "BodyParts3D",
+        "role": "right_heart"
+      },
+      "thorax_right_lower_lobe": {
+        "atlas_ids": [
+          "FMA7337"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "thorax_right_middle_lobe": {
+        "atlas_ids": [
+          "FMA7383"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "thorax_right_upper_lobe": {
+        "atlas_ids": [
+          "FMA7333"
+        ],
+        "origin": "BodyParts3D",
+        "role": "lung"
+      },
+      "thorax_right_ventricle": {
+        "atlas_ids": [
+          "FJ2423"
+        ],
+        "origin": "BodyParts3D",
+        "role": "right_heart"
+      },
+      "thorax_superior_cava": {
+        "atlas_ids": [
+          "FJ3645"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      },
+      "thorax_vena_cava": {
+        "atlas_ids": [
+          "FJ3441",
+          "FJ3659"
+        ],
+        "origin": "BodyParts3D",
+        "role": "venous"
+      }
+    },
+    "routes": {
+      "pfo": [
+        [
+          -0.016,
+          -0.051,
+          0.016
+        ],
+        [
+          -0.019,
+          -0.02,
+          0.02
+        ],
+        [
+          -0.01,
+          -0.002,
+          0.017
+        ],
+        [
+          0.0,
+          0.001,
+          0.012
+        ],
+        [
+          0.009,
+          0.003,
+          0.009
+        ],
+        [
+          0.019,
+          -0.001,
+          0.001
+        ],
+        [
+          0.031,
+          -0.018,
+          0.022
+        ],
+        [
+          0.041,
+          -0.033,
+          0.038
+        ],
+        [
+          0.027,
+          -0.009,
+          0.032
+        ],
+        [
+          0.012,
+          0.01,
+          0.024
+        ],
+        [
+          0.009,
+          0.035,
+          0.024
+        ],
+        [
+          0.006,
+          0.055,
+          0.016
+        ],
+        [
+          0.014,
+          0.066,
+          -0.006
+        ],
+        [
+          0.018,
+          0.081,
+          0.005
+        ],
+        [
+          0.019,
+          0.12,
+          0.005
+        ]
+      ],
+      "pulmonary": [
+        [
+          -0.016,
+          -0.051,
+          0.016
+        ],
+        [
+          -0.019,
+          -0.02,
+          0.02
+        ],
+        [
+          -0.014,
+          -0.017,
+          0.034
+        ],
+        [
+          0.008,
+          -0.039,
+          0.053
+        ],
+        [
+          0.017,
+          -0.006,
+          0.051
+        ],
+        [
+          0.024,
+          0.02,
+          0.045
+        ],
+        [
+          0.026,
+          0.036,
+          0.032
+        ],
+        [
+          0.028,
+          0.044,
+          0.017
+        ],
+        [
+          0.037,
+          0.042,
+          0.002
+        ],
+        [
+          0.035,
+          0.051,
+          -0.009
+        ],
+        [
+          0.044,
+          0.073,
+          -0.013
+        ],
+        [
+          0.047,
+          0.089,
+          -0.013
+        ]
+      ],
+      "transpulmonary": [
+        [
+          -0.016,
+          -0.051,
+          0.016
+        ],
+        [
+          -0.019,
+          -0.02,
+          0.02
+        ],
+        [
+          -0.014,
+          -0.017,
+          0.034
+        ],
+        [
+          0.008,
+          -0.039,
+          0.053
+        ],
+        [
+          0.017,
+          -0.006,
+          0.051
+        ],
+        [
+          0.024,
+          0.02,
+          0.045
+        ],
+        [
+          0.026,
+          0.036,
+          0.032
+        ],
+        [
+          0.028,
+          0.044,
+          0.017
+        ],
+        [
+          0.037,
+          0.042,
+          0.002
+        ],
+        [
+          0.035,
+          0.051,
+          -0.009
+        ],
+        [
+          0.044,
+          0.073,
+          -0.013
+        ],
+        [
+          0.047,
+          0.089,
+          -0.013
+        ],
+        [
+          0.049,
+          0.098,
+          -0.014
+        ],
+        [
+          0.054,
+          0.101,
+          -0.01
+        ],
+        [
+          0.055,
+          0.089,
+          -0.006
+        ],
+        [
+          0.054,
+          0.059,
+          -0.006
+        ],
+        [
+          0.048,
+          0.03,
+          -0.007
+        ],
+        [
+          0.037,
+          0.016,
+          -0.004
+        ],
+        [
+          0.019,
+          -0.001,
+          0.001
+        ],
+        [
+          0.031,
+          -0.018,
+          0.022
+        ],
+        [
+          0.041,
+          -0.033,
+          0.038
+        ],
+        [
+          0.027,
+          -0.009,
+          0.032
+        ],
+        [
+          0.012,
+          0.01,
+          0.024
+        ],
+        [
+          0.009,
+          0.035,
+          0.024
+        ],
+        [
+          0.006,
+          0.055,
+          0.016
+        ],
+        [
+          0.014,
+          0.066,
+          -0.006
+        ],
+        [
+          0.018,
+          0.081,
+          0.005
+        ],
+        [
+          0.019,
+          0.12,
+          0.005
+        ]
+      ]
+    }
+  }
+}

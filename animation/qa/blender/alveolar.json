@@ -1,0 +1,70 @@
+{
+  "source": "Actual embedded GLB vertex/index/animation data",
+  "blender": "5.2.1 LTS",
+  "glbSha256": "c9c6a1df24ed51b742ce3934479ad2040e4827f8d03eaca4943b78d9dd412d06",
+  "masterSha256": "9002b9b31c08cb1b8da0385439866e745a56e18284e912c366f613a1aa357fff",
+  "indexSha256": "bf892f6c44a2a1803c6b7d01ed4e246d3c685517431b0d5a1942366979b682e2",
+  "boundsMetres": {
+    "min": [
+      -0.00019718135070800782,
+      -0.00011130210113525391,
+      -6.599990844726563e-05
+    ],
+    "max": [
+      0.0001761868896484375,
+      0.0001073404312133789,
+      4.152191925048828e-05
+    ]
+  },
+  "meshNodes": 68,
+  "materials": 9,
+  "renderedTrianglesIncludingOptionalConduit": 152690,
+  "embeddedImages": 2,
+  "plexusTriangles": 63142,
+  "plexusComponents": 1,
+  "plexusBoundaryOrNonmanifoldEdges": 0,
+  "routes": {
+    "upper": {
+      "samples": 268,
+      "exteriorInteriorStations": 0,
+      "nominalBottleneckRadiusUm": 3.250567,
+      "triangleRayRadiusUm": 3.2,
+      "lengthUm": 384.13515
+    },
+    "middle": {
+      "samples": 260,
+      "exteriorInteriorStations": 0,
+      "nominalBottleneckRadiusUm": 2.8502332,
+      "triangleRayRadiusUm": 2.7786,
+      "lengthUm": 378.80802
+    },
+    "lower": {
+      "samples": 274,
+      "exteriorInteriorStations": 0,
+      "nominalBottleneckRadiusUm": 3.6,
+      "triangleRayRadiusUm": 3.5147,
+      "lengthUm": 405.37472
+    }
+  },
+  "clipName": "Septal perfusion",
+  "animatedObjects": 27,
+  "durationSec": 0.8,
+  "nativeFrameRate": 120,
+  "channels": 81,
+  "visibility": "Conditional bypass is hidden in master and by runtime; buffer is available explicitly.",
+  "sampledRbcVertices": 2274886,
+  "timeSamplesPerCell": 193,
+  "verticesOutsideLumenTolerance": 0,
+  "toleranceUm": 0.012,
+  "worstSignedClearanceUm": -0.436271,
+  "worstNodeTimePointUm": [
+    "RBC_lower_08",
+    0.5875,
+    [
+      73.9028,
+      -29.2408,
+      4.9828
+    ]
+  ],
+  "limitations": "Finite animation sampling. Dimensions, pose, perfusion and geometry are illustrative. No subject-specific reconstruction or biological calibration."
+}

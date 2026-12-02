@@ -1,0 +1,1413 @@
+{
+  "schema_version": "1.1",
+  "model": {
+    "id": "altitude-dcs-journey",
+    "title": "Altitude decompression sickness",
+    "subject_domains": [
+      "aerospace-medicine",
+      "pathophysiology",
+      "gas-physics"
+    ],
+    "purpose": "education",
+    "audience": "Aerospace physiology students, chamber educators and researchers",
+    "teaching_objective": "Follow the consequences of a pressure change from dissolved nitrogen to the venous and pulmonary circulation and identify circumstances in which symptoms or arterial passage may occur. Compare inert-gas mechanisms with the 37 °C exposed-water threshold under extreme hypobaria.",
+    "must_not_imply": [
+      "Predictable symptom timing or compulsory progression from Type I to Type II",
+      "A measured bubble burden, source patient, or patient-specific lesion",
+      "Calibration of the group model for routine aviation training, FAC or individual operational decisions",
+      "Organ-level bubble burden, onset of ebullism inside vessels, or a human outcome at 63,000 ft",
+      "Uniform intravascular boiling at the Armstrong line or measured nucleation timing for whole blood."
+    ],
+    "targets": [
+      "desktop-web",
+      "offline-render"
+    ],
+    "status": "scientifically grounded draft",
+    "decision_eligible": false,
+    "use_class": "quantitative-education"
+  },
+  "coordinate_system": {
+    "world_units": "glTF metres before per-scene framing; procedural microanatomy uses normalized display units",
+    "handedness": "right",
+    "anatomical_reference": "Adult human reference in standard anatomical position, anterior camera at reset",
+    "axes": {
+      "x": "subject left",
+      "y": "superior",
+      "z": "anterior"
+    }
+  },
+  "scale": {
+    "mode": "multiscale",
+    "physical_to_world_factor": null,
+    "display_label": "Schematic magnification; scales change by chapter.",
+    "justification": "The presentation separately frames molecular pairs, vessel wall, tissue cutaway and atlas anatomy. Bubbles and paths are enlarged for legibility."
+  },
+  "sources": [
+    {
+      "id": "HENRY",
+      "title": "Henry’s law solubility constant (via c and p)",
+      "authority": "IUPAC Gold Book",
+      "locator": "https://goldbook.iupac.org/terms/view/09024",
+      "version_or_date": "5th ed., 2025",
+      "population_or_material": "Dilute liquid at equilibrium with gas at a specified temperature.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "molecular-claim"
+      ]
+    },
+    {
+      "id": "BOYLE",
+      "title": "Animated Boyle’s Law",
+      "authority": "NASA Glenn Research Center",
+      "locator": "https://www.grc.nasa.gov/www/k-12/airplane/aboyle.html",
+      "version_or_date": "2021-05-13",
+      "population_or_material": "Fixed amount of ideal gas, constant temperature.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "cellular-claim"
+      ]
+    },
+    {
+      "id": "CONKIN",
+      "title": "Probability of Decompression Sickness and Venous Gas Emboli from 49 NASA Hypobaric Chamber Tests",
+      "authority": "Conkin, NASA/TP-2020-220529",
+      "locator": "https://ntrs.nasa.gov/api/citations/20200004317/downloads/20200004317.pdf",
+      "version_or_date": "2020; §§2–3, §5.1 and Appendix A",
+      "population_or_material": "Chamber decompressions with a denitrogenation history and a monitored plateau.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "molecular-claim",
+        "tissue-claim",
+        "venous-claim",
+        "reference-forecast"
+      ]
+    },
+    {
+      "id": "NASA",
+      "title": "Decompression Sickness (DCS) Risk Mitigation, OCHMO-TB-037",
+      "authority": "NASA Office of the Chief Health and Medical Officer",
+      "locator": "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-037-decompression-sickness.pdf",
+      "version_or_date": "Revision D, 2026-10-05, pp. 2–5",
+      "population_or_material": "Spaceflight and ground chamber physiology.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "cellular-claim",
+        "tissue-claim",
+        "venous-claim",
+        "joint-claim",
+        "pulmonary-claim",
+        "arterial-claim"
+      ]
+    },
+    {
+      "id": "VENULE",
+      "title": "The Histology Guide: Veins",
+      "authority": "University of Leeds",
+      "locator": "https://histology.leeds.ac.uk/home/circulatory/veins/",
+      "version_or_date": "Undated digital histology atlas, accessed 2026-12-02",
+      "population_or_material": "Photomicrograph of a venule and its contents.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "cellular-claim"
+      ]
+    },
+    {
+      "id": "SKIN",
+      "title": "The Histology Guide: Skin layers",
+      "authority": "University of Leeds",
+      "locator": "https://histology.leeds.ac.uk/home/skin/skin_layers/",
+      "version_or_date": "Undated digital histology atlas, accessed 2026-12-02",
+      "population_or_material": "Sectional relationships of human skin and subcutis.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "tissue-claim"
+      ]
+    },
+    {
+      "id": "ATLAS",
+      "title": "BodyParts3D: 3D structure database for anatomical concepts",
+      "authority": "Mitsuhashi et al., Database Center for Life Science",
+      "locator": "https://doi.org/10.1093/nar/gkn613",
+      "version_or_date": "2009 journal issue; atlas v4, v3 components",
+      "population_or_material": "Adult male reference anatomy with segmentation and anatomical reconstruction.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "venous-claim",
+        "joint-claim",
+        "pulmonary-claim",
+        "arterial-claim",
+        "neural-claim",
+        "ebullism-claim"
+      ]
+    },
+    {
+      "id": "JOINT",
+      "title": "High-Altitude Joint Pains (Bends): Their Roentgenographic Aspects",
+      "authority": "Thomas and Williams, Radiology",
+      "locator": "https://doi.org/10.1148/44.3.259",
+      "version_or_date": "1945; 44:259, hypobaric knee radiographs",
+      "population_or_material": "Subjects investigated by radiography during high-altitude exposure.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "joint-claim"
+      ]
+    },
+    {
+      "id": "BURKHARDT",
+      "title": "A roentgenographic study of bends and chokes at altitude",
+      "authority": "Burkhardt and Adler, Journal of Aviation Medicine",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/20273606/",
+      "version_or_date": "1946; 17(5):462–477; versioned repository extraction v1.201",
+      "population_or_material": "Lateral knee radiographs during experimental altitude exposure.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "joint-claim"
+      ]
+    },
+    {
+      "id": "CHOKES",
+      "title": "Pulmonary decompression sickness at altitude: early symptoms and circulating gas emboli",
+      "authority": "Balldin et al., Aviation, Space, and Environmental Medicine",
+      "locator": "https://ntrs.nasa.gov/citations/20040088016",
+      "version_or_date": "2002; 73(10):996–999",
+      "population_or_material": "Retrospective review of hypobaric chamber research subjects, pulmonary symptoms and ultrasound monitoring.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "pulmonary-claim"
+      ]
+    },
+    {
+      "id": "SHUNT",
+      "title": "Left ventricular gas emboli in six cases of altitude-induced decompression sickness",
+      "authority": "Pilmanis et al., Aviation, Space, and Environmental Medicine",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/8908349/",
+      "version_or_date": "1996; abstract, methods and results",
+      "population_or_material": "Six selected chamber subjects with left ventricular gas on echocardiography.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "arterial-claim"
+      ]
+    },
+    {
+      "id": "CEREBRAL",
+      "title": "Transcranial Doppler ultrasound and the etiology of neurologic decompression sickness during altitude decompression",
+      "authority": "NASA conference paper",
+      "locator": "https://ntrs.nasa.gov/citations/19940007072",
+      "version_or_date": "1993; case with middle cerebral artery embolic signals and PFO",
+      "population_or_material": "Human hypobaric exposure with arterial Doppler observations.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "arterial-claim",
+        "neural-claim"
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "Neurological altitude decompression sickness among U-2 pilots: 2002–2009",
+      "authority": "Jersey et al., Aviation, Space, and Environmental Medicine",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/21748904/",
+      "version_or_date": "2011; 82(7):673–682",
+      "population_or_material": "Retrospective operational neurological cases, some with delayed or persistent symptoms.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "neural-claim"
+      ]
+    },
+    {
+      "id": "CASE",
+      "title": "Severe neurological decompression sickness in a U-2 pilot",
+      "authority": "Jersey et al., Aviation, Space, and Environmental Medicine",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/20058739/",
+      "version_or_date": "2010; 81(1):64–68",
+      "population_or_material": "A single clinical report of joint pain followed by cognitive and other deficits, with superimposed hypoxia later in flight.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "neural-claim"
+      ]
+    },
+    {
+      "id": "CORD",
+      "title": "Type II altitude decompression sickness (DCS): U.S. Air Force experience with 133 cases",
+      "authority": "USAF historical case series, Aviation, Space, and Environmental Medicine",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/2653301/",
+      "version_or_date": "1989; abstract and case series",
+      "population_or_material": "Selected Type II cases, including spinal cord involvement and pulmonary presentations.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "neural-claim"
+      ]
+    },
+    {
+      "id": "CORE",
+      "title": "Repository chamber profiles, analytic kinetics and applicable published outcomes",
+      "authority": "DCS repository",
+      "locator": "model/README.md",
+      "version_or_date": "Frozen inputs and code SHA-256 in model/profiles.json",
+      "population_or_material": "Five frozen profiles, three chamber oxygen protocols, a short aviation-training illustration and a synthetic extreme hypobaria trace.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "molecular-claim",
+        "reference-forecast",
+        "ebullism-claim",
+        "blood-surface-equilibrium"
+      ]
+    },
+    {
+      "id": "WATER",
+      "title": "Thermodynamic Properties of Water, Table 1 at 37 °C",
+      "authority": "NIST",
+      "locator": "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf",
+      "version_or_date": "NISTIR 5078, Table 1",
+      "population_or_material": "Pure water in liquid–vapor equilibrium. Saturation pressure printed in MPa.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "ebullism-claim",
+        "blood-surface-equilibrium"
+      ]
+    },
+    {
+      "id": "MISHAP",
+      "title": "Spaceflight Mishap Investigation Flight Surgeon Handbook",
+      "authority": "NASA",
+      "locator": "https://www.nasa.gov/wp-content/uploads/2021/06/spaceflight-mishap-handbook_tagged.pdf#page=38",
+      "version_or_date": "NASA-SP-2020-50068912, chapter 2",
+      "population_or_material": "Operational human spaceflight reference. Physiological implications of extreme depressurization.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "ebullism-claim"
+      ]
+    },
+    {
+      "id": "SUIT",
+      "title": "Dressing for Altitude",
+      "authority": "NASA",
+      "locator": "https://www.nasa.gov/wp-content/uploads/2023/03/dressing-for-altitude-ebook-tagged.pdf#page=80",
+      "version_or_date": "NASA SP-2011-595, pressure suit history",
+      "population_or_material": "Human pressure exposure accounts and the pressure-suit context.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "ebullism-claim"
+      ]
+    },
+    {
+      "id": "DERVAY",
+      "title": "The effect of exercise and rest duration on the generation of venous gas bubbles at altitude",
+      "authority": "Dervay et al.",
+      "locator": "https://asma.kglmeridian.com/downloadpdf/view/journals/asem/73/1/article-p22.pdf#page=4",
+      "version_or_date": "2002, Table III, printed p. 25",
+      "population_or_material": "20 complete crossover participants, 6.2 psia and eight observation times per condition. Existing versioned visit records in v1.128.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "venous-claim",
+        "serial-observations"
+      ]
+    },
+    {
+      "id": "DIFFUSION",
+      "title": "On the stability of gas bubbles in liquid–gas solutions",
+      "authority": "Epstein and Plesset",
+      "locator": "https://authors.library.caltech.edu/records/gma52-sej66",
+      "version_or_date": "1950, Journal of Chemical Physics",
+      "population_or_material": "A single spherical gas bubble in a liquid. The educational solver implements the quasi-steady diffusion term.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "tissue-claim",
+        "single-seed"
+      ]
+    },
+    {
+      "id": "SEED",
+      "title": "Finite-volume N₂ nucleus teaching model and coefficients",
+      "authority": "DCS repository",
+      "locator": "evidence/bubble-kinetics.md",
+      "version_or_date": "2026-12-02",
+      "population_or_material": "One hypothetical seed, dry N₂, fixed-temperature homogeneous fluid, selected NEDU library coefficients and synthetic exchange volume.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "single-seed"
+      ]
+    },
+    {
+      "id": "GRAYCNS",
+      "title": "Gray 715 and 663, midsagittal brain and anterior/posterior cord",
+      "authority": "Gray’s Anatomy, 1918 US edition",
+      "locator": "evidence/anatomy-review.md",
+      "version_or_date": "1918; public-domain figures",
+      "population_or_material": "Historical anatomy at separate display scales.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "neural-claim"
+      ]
+    },
+    {
+      "id": "CONUS",
+      "title": "The variation of position of the conus medullaris in an adult population",
+      "authority": "Saifuddin et al.",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/9670396/",
+      "version_or_date": "1998",
+      "population_or_material": "Adult MRI series without spinal deformity.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "neural-claim"
+      ]
+    },
+    {
+      "id": "JSC",
+      "title": "A Systematic Review and Meta-Analysis of Decompression Sickness in Altitude Physiological Training",
+      "authority": "Conkin et al.",
+      "locator": "https://asma.kglmeridian.com/downloadpdf/view/journals/amhp/89/11/article-p941.pdf#page=4",
+      "version_or_date": "2018, Table I, p. 944",
+      "population_or_material": "JSC Profile III refresher trainees. One symptomatic case per 148 student-exposures under a different protocol.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "reference-forecast"
+      ]
+    },
+    {
+      "id": "ACN",
+      "title": "Three-dimensional characteristics of the alveolar capillary network in infant and adult human lungs",
+      "authority": "Rößler et al.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12122371/#Fig6",
+      "version_or_date": "2024 online, Fig. 6",
+      "population_or_material": "Serial sections from an adult human septum illustrating interconnected capillary loops.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "alveolar-nitrogen"
+      ]
+    },
+    {
+      "id": "BLOODN2",
+      "title": "Determination of dissolved N2 in blood by gas chromatography and (a-A)N2 difference",
+      "authority": "Farhi et al.",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/13944363/",
+      "version_or_date": "1963, measurements compiled in IUPAC SDS 10, p. 285",
+      "population_or_material": "Human whole-blood nitrogen solubility.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "alveolar-nitrogen"
+      ]
+    },
+    {
+      "id": "TRANSIT",
+      "title": "Red blood cell pulmonary capillary transit time during exercise in athletes",
+      "authority": "Warren et al.",
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/1798377/",
+      "version_or_date": "1991, abstract",
+      "population_or_material": "Human exercise transit-time estimate used as a sensitivity input.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "alveolar-nitrogen"
+      ]
+    },
+    {
+      "id": "GROLLMAN",
+      "title": "The vapor pressure of dog's blood at body temperature",
+      "authority": "Arthur Grollman",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2140995/",
+      "version_or_date": "1928, J Gen Physiol 11:495–506",
+      "population_or_material": "Canine whole blood and plasma measured at 37.5 °C. Supports vapor pressure depression by solutes.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "blood-surface-equilibrium"
+      ]
+    },
+    {
+      "id": "COUNTERPRESSURE",
+      "title": "Advanced Extravehicular Protective System (AEPS) study",
+      "authority": "J. L. Williams, B. W. Webbon and R. J. Copeland",
+      "locator": "https://ntrs.nasa.gov/api/citations/19720017483/downloads/19720017483.pdf#page=118",
+      "version_or_date": "1972, NASA-CR-114382, appendix B, PDF page 118",
+      "population_or_material": "Engineering and physiological discussion of vascular and tissue pressure during extreme hypobaria.",
+      "accessed": "2026-12-02",
+      "supports": [
+        "blood-surface-equilibrium"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "molecular-claim",
+      "statement": "At fixed temperature and solubility, dissolved nitrogen concentration is proportional to its tissue tension; nitrogen washes out over time during oxygen breathing.",
+      "category": "mechanism",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "HENRY",
+        "CORE",
+        "CONKIN"
+      ],
+      "object_ids": [
+        "molecular"
+      ],
+      "uncertainty": "The displayed diatomic molecules represent relative inventory in a single theoretical compartment. Motion, solvent packing and molecular dimensions are illustrative.",
+      "status": "pending"
+    },
+    {
+      "id": "cellular-claim",
+      "statement": "An existing gas pocket can expand as pressure falls. A dry, closed isothermal gas parcel illustrates Boyle’s law; diffusion and surface tension also influence an actual bubble in tissue.",
+      "category": "mechanism",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "BOYLE",
+        "VENULE",
+        "NASA"
+      ],
+      "object_ids": [
+        "cellular"
+      ],
+      "uncertainty": "Local nucleation site, tissue constraint, composition and cross-interface mass flux are unknown in both scenarios.",
+      "status": "pending"
+    },
+    {
+      "id": "tissue-claim",
+      "statement": "Reduced ambient pressure can leave a tissue gas tension elevated relative to ambient pressure. Extravascular bubbles can form or grow in supersaturated tissue.",
+      "category": "mechanism",
+      "fidelity": "schematic",
+      "source_ids": [
+        "NASA",
+        "SKIN",
+        "CONKIN",
+        "DIFFUSION"
+      ],
+      "object_ids": [
+        "tissue"
+      ],
+      "uncertainty": "The tissue section combines adjacent structures across scales; the displayed compartments have no organ-specific kinetics, nucleation rate or measured bubble burden.",
+      "status": "pending"
+    },
+    {
+      "id": "venous-claim",
+      "statement": "Venous bubbles can reach the venae cavae and right heart; precordial Doppler detection is a distinct outcome that can occur without symptoms.",
+      "category": "mechanism",
+      "fidelity": "topology-faithful",
+      "source_ids": [
+        "NASA",
+        "CONKIN",
+        "ATLAS",
+        "DERVAY"
+      ],
+      "object_ids": [
+        "venous"
+      ],
+      "uncertainty": "The tracer is an enlarged illustrative bolus. Its velocity and size are arbitrary, and no displayed subject is assigned a Doppler grade.",
+      "status": "pending"
+    },
+    {
+      "id": "joint-claim",
+      "statement": "Deep musculoskeletal pain at a joint can be a Type I presentation; original altitude-chamber radiographs demonstrate gas in and around knees.",
+      "category": "mechanism",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "JOINT",
+        "BURKHARDT",
+        "NASA",
+        "ATLAS"
+      ],
+      "object_ids": [
+        "joint"
+      ],
+      "uncertainty": "Gas may be visible without pain. A highlighted periarticular site illustrates one possibility; neither pain intensity nor the precise nociceptive source is measured.",
+      "status": "pending"
+    },
+    {
+      "id": "pulmonary-claim",
+      "statement": "Venous emboli reaching the pulmonary circulation can be filtered and cleared. With a high load, pulmonary DCS may produce cough, substernal discomfort and dyspnea.",
+      "category": "mechanism",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "NASA",
+        "CHOKES",
+        "ATLAS"
+      ],
+      "object_ids": [
+        "pulmonary"
+      ],
+      "uncertainty": "The extent of obstruction and symptoms cannot be inferred from visible symbol density; early clinical presentations varied in the chamber series.",
+      "status": "pending"
+    },
+    {
+      "id": "arterial-claim",
+      "statement": "When right-to-left shunting occurs, a venous bubble may bypass pulmonary filtration through a patent foramen ovale. Transpulmonary passage is a distinct possible route to the left heart.",
+      "category": "mechanism",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "SHUNT",
+        "NASA",
+        "CEREBRAL",
+        "ATLAS"
+      ],
+      "object_ids": [
+        "arterial"
+      ],
+      "uncertainty": "The six-subject study observed left ventricular gas. The exact transpulmonary pathway was unresolved. PFO anatomy alone does not demonstrate a right-to-left pressure gradient.",
+      "status": "pending"
+    },
+    {
+      "id": "neural-claim",
+      "statement": "Neurological altitude DCS can affect cognition, vision or motor and sensory function. Focal cerebral and spinal involvement are possible; neurological disease may present with or without preceding musculoskeletal symptoms.",
+      "category": "mechanism",
+      "fidelity": "schematic",
+      "source_ids": [
+        "U2",
+        "CASE",
+        "CORD",
+        "CEREBRAL",
+        "ATLAS",
+        "GRAYCNS",
+        "CONUS"
+      ],
+      "object_ids": [
+        "neural"
+      ],
+      "uncertainty": "Only some reports document arterial Doppler signals. Mechanisms including local gas effects or vascular injury differ between cases. The highlighted cord segment and cerebral territory are hypothetical.",
+      "status": "pending"
+    },
+    {
+      "id": "reference-forecast",
+      "statement": "The repository evaluates compatible cumulative group endpoints in three four-hour NASA oxygen protocols. The training view supplies a JSC refresher cohort comparator with its own denominator.",
+      "category": "model-output",
+      "fidelity": "data-derived",
+      "source_ids": [
+        "CONKIN",
+        "CORE",
+        "JSC"
+      ],
+      "object_ids": [
+        "readouts"
+      ],
+      "uncertainty": "The Table 5 example supports only a symptomatic endpoint. Both aviation profiles have unscorable forecast probabilities. The JSC cohort has a different pressure, gas and surveillance history. AGE is unscored for every profile.",
+      "status": "pending"
+    },
+    {
+      "id": "ebullism-claim",
+      "statement": "Pure water at 37 °C has a saturation pressure of 6.2823 kPa. An unprotected exposed moisture film can form vapor once its local absolute pressure reaches or falls below this reference value.",
+      "category": "mechanism",
+      "fidelity": "schematic",
+      "source_ids": [
+        "WATER",
+        "MISHAP",
+        "SUIT",
+        "ATLAS",
+        "CORE"
+      ],
+      "object_ids": [
+        "oral",
+        "readouts"
+      ],
+      "uncertainty": "The synthetic pressure trace models an exposed surface at fixed temperature. Saliva properties, local confinement, evaporation, symptoms, exposure tolerance, and an actual vaporization rate are unknown.",
+      "status": "pending"
+    },
+    {
+      "id": "serial-observations",
+      "statement": "Published repeated precordial Doppler checks show different cumulative first-positive counts by time and rest condition in 20 participants who completed all three exposure visits.",
+      "category": "observation",
+      "fidelity": "data-derived",
+      "source_ids": [
+        "DERVAY"
+      ],
+      "object_ids": [
+        "venous",
+        "readouts"
+      ],
+      "uncertainty": "Checks every 15 min after leg flexions establish the first positive examination. Current organ-level gas inventory and true onset between examinations were unobserved.",
+      "status": "pending"
+    },
+    {
+      "id": "single-seed",
+      "statement": "After release the radius of one pre-existing hypothetical nitrogen nucleus responds to changing ambient pressure, curvature and diffusive exchange with a finite liquid volume.",
+      "category": "model-output",
+      "fidelity": "data-derived",
+      "source_ids": [
+        "DIFFUSION",
+        "SEED"
+      ],
+      "object_ids": [
+        "tissue",
+        "joint",
+        "readouts"
+      ],
+      "uncertainty": "The assumed nucleus and exchange volume do not estimate site-specific nucleation, embolus size or organ burden. Early transient diffusion, tissue mechanics and other gases are omitted.",
+      "status": "pending"
+    },
+    {
+      "id": "alveolar-nitrogen",
+      "statement": "At fixed local exposure pressure and perfusion, dissolved nitrogen crosses the blood–air interface down the partial-pressure gradient. Individual illustrative bubble radii respond to diffusive gas exchange and the local liquid and curvature pressures. Capillary geometry, flow and available pathways affect retention, dissolution and outflow.",
+      "category": "model-output",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "ACN",
+        "BLOODN2",
+        "TRANSIT",
+        "DIFFUSION"
+      ],
+      "object_ids": [
+        "septum",
+        "readouts"
+      ],
+      "uncertainty": "The prescribed bubble challenge, local pressure and flow fields and fixed ventilated alveolar boundary are assumptions. Transport outcomes have no patient or cohort denominator.",
+      "status": "pending"
+    },
+    {
+      "id": "blood-surface-equilibrium",
+      "statement": "Two matched open blood samples share one chamber pressure. At 63,000 ft a specimen held at 37 °C has a modeled margin of +42.25 Pa; cooling the other from 37.00 to 36.75 °C at the same pressure gives a final margin of −42.44 Pa.",
+      "category": "model-output",
+      "fidelity": "mechanistic",
+      "source_ids": [
+        "WATER",
+        "GROLLMAN",
+        "COUNTERPRESSURE",
+        "CORE"
+      ],
+      "object_ids": [
+        "blood-sample",
+        "readouts"
+      ],
+      "uncertainty": "Prescribed temperature and assumed water activity. Interpolated equilibrium margin and authored surface relief supply no measurement of sample heat flux or vapor kinetics.",
+      "status": "pending"
+    }
+  ],
+  "objects": [
+    {
+      "id": "molecular",
+      "name": "Dissolved nitrogen in water",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Dissolved N₂ and H₂O",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "Procedurally authored schematic microscopy; proportions and magnification are illustrative.",
+      "asset_or_builder": "src/scene-microscopy.ts#molecular",
+      "claim_ids": [
+        "molecular-claim"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "cellular",
+      "name": "Extracellular gas and venular lumen",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Venular endothelium and erythrocytes",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "Procedurally authored schematic microscopy; proportions and magnification are illustrative.",
+      "asset_or_builder": "src/scene-microscopy.ts#cellular",
+      "claim_ids": [
+        "cellular-claim"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "tissue",
+      "name": "Skin, fat, fascia and muscle",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Subcutaneous tissue and skeletal muscle",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "Procedurally authored schematic microscopy; proportions and magnification are illustrative.",
+      "asset_or_builder": "src/scene-microscopy.ts#tissue",
+      "claim_ids": [
+        "tissue-claim",
+        "single-seed"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "venous",
+      "name": "Systemic venous return and the right heart",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Systemic veins and right atrium",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "BodyParts3D reference anatomy with simplified teaching landmarks and added procedural tracer paths.",
+      "asset_or_builder": "public/meshes/body.glb",
+      "claim_ids": [
+        "venous-claim",
+        "serial-observations"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "joint",
+      "name": "Periarticular gas at the knee",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Knee joint and periarticular tissues",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "BodyParts3D reference anatomy with simplified teaching landmarks and added procedural tracer paths.",
+      "asset_or_builder": "public/meshes/knee.glb",
+      "claim_ids": [
+        "joint-claim",
+        "single-seed"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "pulmonary",
+      "name": "Pulmonary filtration and chokes",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Pulmonary vasculature",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "BodyParts3D reference anatomy with simplified teaching landmarks and added procedural tracer paths.",
+      "asset_or_builder": "public/meshes/thorax.glb",
+      "claim_ids": [
+        "pulmonary-claim"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "arterial",
+      "name": "Possible arterialization",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Interatrial septum and pulmonary circulation",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "BodyParts3D reference anatomy with simplified teaching landmarks and added procedural tracer paths.",
+      "asset_or_builder": "public/meshes/thorax.glb",
+      "claim_ids": [
+        "arterial-claim"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "neural",
+      "name": "Cerebral and spinal manifestations",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Brain and spinal cord",
+        "system": "Anatomical and physiological nomenclature of the cited source",
+        "identifier": null
+      },
+      "geometry_provenance": "Atlas cerebral hemispheres, cerebellum, brainstem and left ICA/ACA. The reconstructed cord is registered to vertebral canal sections. The cerebral route is derived from the exported arterial triangles; distal transit and the transverse cord lesion are illustrative.",
+      "asset_or_builder": "public/meshes/cns.glb",
+      "claim_ids": [
+        "neural-claim"
+      ],
+      "material_encoding": {
+        "meaning": "Color and transparency distinguish tissue, fluid and gas. Display colors do not encode oxygen saturation or lesion severity.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "readouts",
+      "name": "Exposure and predictions panel",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Modeled tissue nitrogen tension, ambient pressure and chamber reference outcomes",
+        "system": "Repository chamber outcomes and NASA/TP-2020-220529",
+        "identifier": null
+      },
+      "geometry_provenance": "Numerical UI, model/index.ts",
+      "claim_ids": [
+        "reference-forecast",
+        "ebullism-claim",
+        "serial-observations",
+        "single-seed",
+        "alveolar-nitrogen",
+        "blood-surface-equilibrium"
+      ],
+      "material_encoding": {
+        "meaning": "Distinct pressure, time, ratio and probability readouts retain their units.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "oral",
+      "name": "Tongue with saliva film",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Dorsal tongue and lower dental arch",
+        "system": "BodyParts3D 4.0",
+        "identifier": "FJ2761"
+      },
+      "geometry_provenance": "Tongue, gingiva, mandible and 14 tooth surfaces from BodyParts3D 4.0. The film is fitted to the mesh and five spatially registered anchors locate the illustrative water-vapor markers.",
+      "asset_or_builder": "public/meshes/oral.glb",
+      "claim_ids": [
+        "ebullism-claim"
+      ],
+      "material_encoding": {
+        "meaning": "Tongue surface, moisture highlights and vapor tracers distinguish exposed fluid and its illustrative vapor.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "septum",
+      "name": "Adult interalveolar septum and capillary plexus",
+      "scientific_role": "scientific",
+      "parent_id": "pulmonary",
+      "terminology": {
+        "label": "Interalveolar septum, pulmonary capillaries and venule",
+        "system": "Anatomical and physiological nomenclature",
+        "identifier": null
+      },
+      "geometry_provenance": "Original Blender teaching geometry based on adult figure 6 serial-section topology and the public-domain LadyofHats alveolus diagram. An authored wider bypass is conditional.",
+      "asset_or_builder": "public/meshes/alveolar.glb",
+      "claim_ids": [
+        "alveolar-nitrogen"
+      ],
+      "material_encoding": {
+        "meaning": "Red cells, cyan gas interfaces, violet molecular tracers and amber pulmonary venous gas. The geometry uses metric units. Molecular symbols are enlarged.",
+        "literal_tissue_color": false
+      }
+    },
+    {
+      "id": "blood-sample",
+      "name": "Paired continuous whole-blood surfaces and intact-vessel comparator",
+      "scientific_role": "scientific",
+      "parent_id": null,
+      "terminology": {
+        "label": "Whole blood, erythrocytes, plasma and vascular endothelium",
+        "system": "Anatomical and physiological nomenclature",
+        "identifier": null
+      },
+      "geometry_provenance": "Matched original Blender chamber specimens, continuous morphable liquid meshes and registered side sections. Native stills and in-browser rendering use the same authored geometry.",
+      "asset_or_builder": "public/meshes/armstrong-blood.glb",
+      "claim_ids": [
+        "blood-surface-equilibrium"
+      ],
+      "material_encoding": {
+        "meaning": "The same blood material and millimetre scale are used for both open samples. The terminal images differ with the imposed temperature.",
+        "literal_tissue_color": false
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "molecular-motion",
+      "description": "Dissolved nitrogen in water",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "Relative dissolved nitrogen changes the number of displayed N₂ pairs. Paired spheres tag nitrogen; bent three-atom clusters tag water.",
+      "source_ids": [
+        "HENRY",
+        "CORE",
+        "CONKIN"
+      ],
+      "object_ids": [
+        "molecular"
+      ]
+    },
+    {
+      "id": "cellular-motion",
+      "description": "Extracellular gas and venular lumen",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "The reference pocket sits outside the venular lumen; display radius follows the cube root of the ideal gas volume ratio.",
+      "source_ids": [
+        "BOYLE",
+        "VENULE",
+        "NASA"
+      ],
+      "object_ids": [
+        "cellular"
+      ]
+    },
+    {
+      "id": "tissue-motion",
+      "description": "Skin, fat, fascia and muscle",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "One solved radius drives illustrative replicas at the tissue sites. A sheltered nucleus can release, grow, shrink and dissolve as exposure physics varies.",
+      "source_ids": [
+        "NASA",
+        "SKIN",
+        "CONKIN",
+        "DIFFUSION",
+        "SEED"
+      ],
+      "object_ids": [
+        "tissue"
+      ]
+    },
+    {
+      "id": "venous-motion",
+      "description": "Systemic venous return and the right heart",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "Animated dots indicate direction of venous return. Atlas coordinates are normalized for the viewport. A separate synchronized study replay displays exact visit-level first detections, first grades and cumulative counts with its original study clock.",
+      "source_ids": [
+        "NASA",
+        "CONKIN",
+        "ATLAS",
+        "DERVAY"
+      ],
+      "object_ids": [
+        "venous"
+      ]
+    },
+    {
+      "id": "joint-motion",
+      "description": "Periarticular gas at the knee",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "The fixed site shows enlarging extravascular gas symbols next to the knee; their size and number are didactic.",
+      "source_ids": [
+        "JOINT",
+        "BURKHARDT",
+        "NASA",
+        "ATLAS"
+      ],
+      "object_ids": [
+        "joint"
+      ]
+    },
+    {
+      "id": "pulmonary-motion",
+      "description": "Pulmonary filtration and chokes",
+      "time_basis": "Film and guided tour zoom from the thorax to a fixed exposure snapshot. The local eight-second perfusion clock measures the hypothetical challenge. It can be replayed for different conditions.",
+      "visual_encoding": "Individually solved gas interfaces move, queue, dissolve or reach the venule. Paired dissolved nitrogen markers show net flux across the barrier. Red cells follow an embedded Blender action.",
+      "source_ids": [
+        "NASA",
+        "CHOKES",
+        "ATLAS",
+        "ACN",
+        "BLOODN2",
+        "TRANSIT"
+      ],
+      "object_ids": [
+        "pulmonary",
+        "septum"
+      ]
+    },
+    {
+      "id": "arterial-motion",
+      "description": "Possible arterialization",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "With no passage selected, gas remains on the pulmonary side. Alternative paths represent interatrial passage or possible transpulmonary passage returning through a pulmonary vein. Color changes after the crossing. The transpulmonary color transition follows the distal bridge on its return to the pulmonary vein.",
+      "source_ids": [
+        "SHUNT",
+        "NASA",
+        "CEREBRAL",
+        "ATLAS"
+      ],
+      "object_ids": [
+        "arterial"
+      ]
+    },
+    {
+      "id": "neural-motion",
+      "description": "Cerebral and spinal manifestations",
+      "time_basis": "Exposure state uses elapsed profile minutes. Camera transitions, tracer speed and graphics use presentation time; chapter boundaries have no clinical timing interpretation.",
+      "visual_encoding": "After a selected arterial route, a marker follows the left ICA and proximal ACA. The alternative spinal view localizes the thoracic level and shows a magnified transverse section. The generated plate uses two gross anatomical specimens at different scales.",
+      "source_ids": [
+        "U2",
+        "CASE",
+        "CORD",
+        "CEREBRAL",
+        "ATLAS"
+      ],
+      "object_ids": [
+        "neural"
+      ]
+    },
+    {
+      "id": "oral-motion",
+      "description": "Archived oral edition. Exposed moisture approaches its vapor pressure",
+      "time_basis": "Synthetic pressure history controls the threshold. Enlargement, motion and timing of the individual H₂O symbols use the presentation clock.",
+      "visual_encoding": "Five surface anchors release enlarged symbolic vapor only while external absolute pressure is at or below the 37 °C pure-water saturation pressure. Nitrogen supersaturation has its own independent condition.",
+      "source_ids": [
+        "WATER",
+        "MISHAP",
+        "SUIT",
+        "ATLAS",
+        "CORE"
+      ],
+      "object_ids": [
+        "oral"
+      ]
+    },
+    {
+      "id": "blood-motion",
+      "description": "Paired blood surfaces across ascent and a one-second prescribed cooling ramp",
+      "time_basis": "Repository exposure clock. Both specimens see the identical pressure at each instant. The right surface cools by 0.25 °C during the extreme plateau.",
+      "visual_encoding": "Matched continuous liquid morphs and registered side sections map the signed local planar vapor-pressure margin to a bounded illustrative height.",
+      "source_ids": [
+        "WATER",
+        "GROLLMAN",
+        "COUNTERPRESSURE",
+        "CORE"
+      ],
+      "object_ids": [
+        "blood-sample",
+        "readouts"
+      ]
+    }
+  ],
+  "generated_assets": [
+    {
+      "id": "molecular-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "molecular",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/molecular.webp",
+      "sha256": "35340e5de0fb4821d5e9a7260bb67a4970e8047baa07772dca90818393d84ca7",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "cellular-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "cellular",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/cellular.webp",
+      "sha256": "a679f465378c380f9b00027a123ff150f067a5a379467783bbc2c6585aec0ea7",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "tissue-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "tissue",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/tissue.webp",
+      "sha256": "d4e9cfe67076be4cb41a5773facac09cee27e77168ce65f890c9df1077d4b90f",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "venous-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "venous",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/venous.webp",
+      "sha256": "d3d6aba7847cdac82a3af7d26b2a93aed4d787c9774bd7b7a858f6a4251eb164",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "joint-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "joint",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/joint.webp",
+      "sha256": "cf3ae7dbccb842eefd718d173fd093a1154c18003f0539b8bf04fe9edfcd0786",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "pulmonary-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "pulmonary",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/pulmonary.webp",
+      "sha256": "93518b6497e3a0f6dbaadcc465559d4f7d8f8dabb25c4db112bc0c9752f67f7e",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "arterial-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "arterial",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/arterial.webp",
+      "sha256": "b2b85adf128c421123455a72d3b3bd6dc73db7cda48bd3e39dca73a7c9f48757",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "neural-plate",
+      "role": "Illustrative anatomical or teaching plate for the chapter",
+      "model": "Built-in ImageGen; model version unavailable",
+      "prompt_file": "public/plates/prompts.json",
+      "prompt_key": "neural",
+      "prompt_sha256": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "output_file": "public/plates/neural.webp",
+      "sha256": "f7e781d0cfa50f41a93230eb06b87ca10046861f8a1f6f5884806c0e32364d68",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "ebullism-plate",
+      "role": "Teaching illustration guided by a digitized 1918 anatomical reference",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-extension.json",
+      "prompt_key": "ebullism",
+      "prompt_sha256": "17de115f54e948b952b468f3183b3e0002454263b841acd2ea5add48ede65b68",
+      "reference_file": "evidence/anatomy-references/Gray1014.png",
+      "output_file": "public/plates/ebullism.webp",
+      "sha256": "e9ebd61fbbfb081e5a7b39938dade9ea11adee797e7cf2a06c84a561c7ae68e4",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "pulmonary-atlas-plate",
+      "role": "Teaching illustration guided by a digitized 1918 anatomical reference",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-extension.json",
+      "prompt_key": "pulmonary-atlas",
+      "prompt_sha256": "17de115f54e948b952b468f3183b3e0002454263b841acd2ea5add48ede65b68",
+      "reference_file": "evidence/anatomy-references/Heart-and-lungs.jpg",
+      "output_file": "public/plates/pulmonary-atlas.webp",
+      "sha256": "c599115b71adf6cb2a4b619763a9a05fbb58d4bbe23d5c9f9e578b465d6f1e4b",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "atrial-atlas-plate",
+      "role": "Teaching illustration guided by a digitized 1918 anatomical reference",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-extension.json",
+      "prompt_key": "atrial-atlas",
+      "prompt_sha256": "17de115f54e948b952b468f3183b3e0002454263b841acd2ea5add48ede65b68",
+      "reference_file": "evidence/anatomy-references/Gray493.png",
+      "output_file": "public/plates/atrial-atlas.webp",
+      "sha256": "b6038c7757826bc43212778d849a5f264b8d42edd7ce4cecd431c942dcad2a28",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "neural-atlas-plate",
+      "role": "Midsagittal brain and anterior spinal cord for the neurological chapter",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-cns.json",
+      "prompt_key": "neural-atlas",
+      "prompt_sha256": "1d51199165fc8276c30e3e41b3bc1d22617544322b35fb3f9127df46c7f4c938",
+      "reference_files": [
+        "evidence/anatomy-references/Gray715.png",
+        "evidence/anatomy-references/Gray663.png"
+      ],
+      "output_file": "public/plates/neural-atlas.webp",
+      "sha256": "a8b32874270ecc365a362f89a14b6db5ef4b3d0d06f080bbacfb4d912ad12499",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "alveolar-interface-plate",
+      "role": "Magnified blood–air interface with RBCs inside a sectioned capillary",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-pulmonary.json",
+      "prompt_key": "prompt",
+      "prompt_sha256": "8825cecba7990f600bec722ba61d9757de03a3c327e7d49c992649af738d9375",
+      "reference_files": [
+        "evidence/anatomy-references/Alveolus_diagram.svg",
+        "evidence/anatomy-references/adult-alveolar-capillaries-fig6.jpg"
+      ],
+      "output_file": "public/plates/alveolar-interface.webp",
+      "sha256": "a09594a678f90e7a81c28776816c0369dbf3995d1a76f57360ba7cc2c919e2fc",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "armstrong-blood-plate",
+      "role": "Historical plate. Exposed blood and intact vessel, baseline",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-armstrong.json",
+      "prompt_key": "plates.armstrong-blood.prompt",
+      "prompt_sha256": "939e3739dd11f95e472a9f08d13c5292ee72b38481152881ff7ad69e307d7ff8",
+      "reference_files": [],
+      "output_file": "public/plates/armstrong-blood.webp",
+      "sha256": "17a6f6b1f314da6e35f745fca9488b51ef0f9cf8234dacecbffc0d6159e0ea12",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    },
+    {
+      "id": "armstrong-blood-vapor-plate",
+      "role": "Historical plate. Exposed blood and intact vessel, vapor-permitted phase",
+      "model": "Built-in ImageGen, exact model version unavailable",
+      "prompt_file": "public/plates/prompts-armstrong.json",
+      "prompt_key": "plates.armstrong-blood-vapor.prompt",
+      "prompt_sha256": "d9df65df6e9e11f0ff9b4b29d49b281e4bb4d7e9713c12cc65e86b069be0d0a3",
+      "reference_files": [
+        "public/plates/armstrong-blood.webp"
+      ],
+      "output_file": "public/plates/armstrong-blood-vapor.webp",
+      "sha256": "ce3697ad8c9e75a53ae20568d52478a80cf994ed64805086157d8648e03f472f",
+      "scientific_ground_truth": false,
+      "scientific_review_status": "pending"
+    }
+  ],
+  "validation": {
+    "science": {
+      "status": "pending",
+      "reviewer_role": "Independent aerospace physician or hyperbaric medicine specialist, with an anatomist for spatial accuracy",
+      "reviewed_at": null,
+      "evidence": [
+        "evidence/README.md",
+        "evidence/anatomy-review.md",
+        "evidence/doppler-and-group-outcomes.md",
+        "evidence/bubble-kinetics.md",
+        "evidence/pulmonary-physics.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "method": "Scientific review of atlas alignment, periarticular sites, route connectivity and orientation",
+      "evidence": [
+        "evidence/anatomy-review.md",
+        "qa/blender/spinal-canal.json",
+        "qa/renderer.md",
+        "qa/blender/alveolar.json",
+        "qa/blender/armstrong.json",
+        "qa/blender/armstrong-native.json"
+      ]
+    },
+    "runtime": {
+      "desktop_web": "pass",
+      "evidence": [
+        "qa/renderer.md",
+        "qa/browser.md",
+        "qa/film-verification.json",
+        "qa/pulmonary-film-verification.json"
+      ],
+      "mobile_web": "not-applicable",
+      "emulated_xr": "not-applicable",
+      "quest_3_device": "not-applicable",
+      "quest_3s_device": "not-applicable",
+      "offline_render": "pass"
+    },
+    "accessibility": {
+      "status": "pending",
+      "evidence": []
+    },
+    "visual": {
+      "status": "pending",
+      "evidence": []
+    },
+    "numerical": {
+      "status": "pass",
+      "scope": "Five frozen profiles, independent compartment integration, controlled single-nucleus mass balance and reconstructed serial Doppler group counts. The pulmonary model checks local nitrogen balance and sensitivities, against authored transport geometry. The temperature sensitivity uses the 36–38 °C NIST water table, common pressure, the cooling crossover on the extreme plateau and paired traces on all five profiles.",
+      "evidence": [
+        "model/README.md",
+        "tests/model.test.mjs",
+        "tests/bubble.test.mjs",
+        "tests/pulmonary-model.test.mjs",
+        "tests/armstrong.test.mjs"
+      ],
+      "clinical_validation": "unassessed"
+    },
+    "release_status": "blocked",
+    "reports": {}
+  },
+  "provenance": {
+    "created_by": "Codex implementation team",
+    "created_at": "2026-12-02",
+    "software": {
+      "manifest_schema": "1.1",
+      "physics": "tinydcs; source hashes and versions in model/profiles.json"
+    },
+    "prompt_log": [
+      "public/plates/prompts.json",
+      "public/plates/prompts-extension.json",
+      "public/plates/prompts-cns.json",
+      "public/plates/prompts-pulmonary.json",
+      "public/plates/prompts-armstrong.json"
+    ],
+    "asset_hashes": {
+      "evidence/anatomy-references/Gray1014.png": "7474495d17594629c4da8681ae9f4c6226a9688a6937345d31f9a647a1e10fe5",
+      "evidence/anatomy-references/Gray493.png": "162173a55e1113179af56830ea92cac37efeaa5d62d019e7697912ca1717431b",
+      "evidence/anatomy-references/Gray663.png": "6fbb03a4f2fd78a625c7ebd0912a7e285c9794092d50a46253bc3d7db8ec0357",
+      "evidence/anatomy-references/Gray715.png": "f66bf2258fe8e6668e8a633a6dea27025053f17fc3c8f268f61915ac54d8c83b",
+      "evidence/anatomy-references/Heart-and-lungs.jpg": "fb5587a571774f50959a6cd08b9441f3dd893a04b1a7c2c06ae17c2d4426b33b",
+      "model/doppler.json": "d5fd757d2e27ae89f04d8f1f30d06102cbdffe90667efb7172837dc4853b5f56",
+      "public/films/armstrong-line.mp4": "5da908dd33d01e58e4f50e8b28c9f277556b1aa9bb27eddcaff101c1ab8802e2",
+      "public/films/armstrong-line.vtt": "34041f645aff492e0283bd31e227ce21a20deba5c0c4ce5765afca2b1cd22f9a",
+      "public/meshes/cns.glb": "2fbac3d2006a14ac7e9d49ccb19e8ff1665045d78343002b29966bf80fad9bdc",
+      "public/meshes/oral.glb": "95a0811b218890ae069cc93ccbd73ba991a8328b09fa140389f2aaa0d19b4c55",
+      "public/plates/arterial.webp": "b2b85adf128c421123455a72d3b3bd6dc73db7cda48bd3e39dca73a7c9f48757",
+      "public/plates/atrial-atlas.webp": "b6038c7757826bc43212778d849a5f264b8d42edd7ce4cecd431c942dcad2a28",
+      "public/plates/cellular.webp": "a679f465378c380f9b00027a123ff150f067a5a379467783bbc2c6585aec0ea7",
+      "public/plates/ebullism.webp": "e9ebd61fbbfb081e5a7b39938dade9ea11adee797e7cf2a06c84a561c7ae68e4",
+      "public/plates/joint.webp": "cf3ae7dbccb842eefd718d173fd093a1154c18003f0539b8bf04fe9edfcd0786",
+      "public/plates/molecular.webp": "35340e5de0fb4821d5e9a7260bb67a4970e8047baa07772dca90818393d84ca7",
+      "public/plates/neural-atlas.webp": "a8b32874270ecc365a362f89a14b6db5ef4b3d0d06f080bbacfb4d912ad12499",
+      "public/plates/neural.webp": "f7e781d0cfa50f41a93230eb06b87ca10046861f8a1f6f5884806c0e32364d68",
+      "public/plates/prompts-cns.json": "1d51199165fc8276c30e3e41b3bc1d22617544322b35fb3f9127df46c7f4c938",
+      "public/plates/prompts-extension.json": "17de115f54e948b952b468f3183b3e0002454263b841acd2ea5add48ede65b68",
+      "public/plates/prompts.json": "842170c930c0472e4039169fd8c27e973ed0322a84da0d7fe4e3ea78a8bf6fcb",
+      "public/plates/pulmonary-atlas.webp": "c599115b71adf6cb2a4b619763a9a05fbb58d4bbe23d5c9f9e578b465d6f1e4b",
+      "public/plates/pulmonary.webp": "93518b6497e3a0f6dbaadcc465559d4f7d8f8dabb25c4db112bc0c9752f67f7e",
+      "public/plates/tissue.webp": "d4e9cfe67076be4cb41a5773facac09cee27e77168ce65f890c9df1077d4b90f",
+      "public/plates/venous.webp": "d3d6aba7847cdac82a3af7d26b2a93aed4d787c9774bd7b7a858f6a4251eb164",
+      "qa/film-inputs.json": "ddf05aaa68fcd04ca7f04e5c89539628033db8616d3e581b79071e1e240dcc95",
+      "evidence/anatomy-references/Alveolus_diagram.svg": "0acf30fac67433b0d7e2ed5b97dc5471f2c97d99b1361cdb75d609fc6dcc51dd",
+      "evidence/anatomy-references/adult-alveolar-capillaries-fig6.jpg": "956c3051aa703dd067d620a861b3763903abb847a0d53bf46f01b7c2786b06cc",
+      "public/plates/prompts-pulmonary.json": "8825cecba7990f600bec722ba61d9757de03a3c327e7d49c992649af738d9375",
+      "public/plates/alveolar-interface.webp": "a09594a678f90e7a81c28776816c0369dbf3995d1a76f57360ba7cc2c919e2fc",
+      "public/meshes/alveolar.glb": "c9c6a1df24ed51b742ce3934479ad2040e4827f8d03eaca4943b78d9dd412d06",
+      "public/meshes/alveolar.json": "bf892f6c44a2a1803c6b7d01ed4e246d3c685517431b0d5a1942366979b682e2",
+      "blender/alveolar.blend": "9002b9b31c08cb1b8da0385439866e745a56e18284e912c366f613a1aa357fff",
+      "public/films/pulmonary-transit.mp4": "2d294b6fdd4bbad7d54bfeaa4e878f12fd094b31ac833cf950fceb221946e77f",
+      "public/films/pulmonary-transit.vtt": "17ad1cd4b3a2f753a428e031aeccd9e7b254da922cf7a305954296eca177974c",
+      "qa/pulmonary-film-inputs.json": "4041d730513d180f420f5b78e3237162757453574b8c042c6afd9244e08d3f1a",
+      "blender/armstrong-blood.blend": "5fed3fd978839668360146e6107908be83f6f67b8edb7a577a2563801cf22ddc",
+      "blender/armstrong-albedo.png": "f7fc9a5bfe19d75f40e8c5d83b8c322a7880a7af0d407950e765b7c5dad5c571",
+      "blender/armstrong-roughness.png": "595915f955682c8e9fd651d1351129668128088dd031316f17d662c491958c35",
+      "public/meshes/armstrong-blood.glb": "7cf7ad76b1919c8d41bec7b3067604935382e0cd1e9f90c67610aaef88f37c3d",
+      "public/meshes/armstrong-blood.json": "4ce2809993dccc938ec0f9a0296427facdad07d064c10010e81c98bdb83a75c7",
+      "qa/blender/armstrong.json": "d85297e08b7670e24be62bae38ac84df0fa4c1bbe43d5c501b0f1c3b6c9777dd",
+      "qa/blender/armstrong-native.json": "acefd1d2e94271ab99020d40d767dde9f243193351305a0930996abd35916650",
+      "public/plates/armstrong-blood.webp": "17a6f6b1f314da6e35f745fca9488b51ef0f9cf8234dacecbffc0d6159e0ea12",
+      "public/plates/armstrong-blood-vapor.webp": "ce3697ad8c9e75a53ae20568d52478a80cf994ed64805086157d8648e03f472f",
+      "public/plates/prompts-armstrong.json": "f8ac7e8c8993be839d3839cc27d3c42b4bfb1c754adac7b02aac7e92da12f571",
+      "public/films/oral-edition/armstrong-line.mp4": "83e03d02fde80c04f3863303993de2d8660a38834ee307acb79d3598eecb7b2c",
+      "public/films/oral-edition/armstrong-line.vtt": "b64390dda7545c222597b6d955dcec935ff5371e5ffded6b9252af85f01d28e6",
+      "public/films/oral-edition/CREDITS.txt": "d2546ed7a426eff77879afbbf5531d8c78983513b16f92985e9c7caf52555036",
+      "qa/blender/armstrong-baseline.png": "06d6f7ac9ecd40a0e6760b4e706f6fd0324c453e76d983a8a3d42287476fadf1",
+      "qa/blender/armstrong-arrival.png": "2ecd8b661d05522a164ff4ee2f543f104daa9c246e7433bc2f51d754ac9f8616",
+      "qa/blender/armstrong-surface.png": "007d93d5ed5a12dffc45b38a80c41e849ffde6916ac2e399a02df0c13efe71ce",
+      "public/plates/armstrong-thermal-baseline.webp": "7d5f8961254d6ead56cd6fd6fa16987b4c66907be58e916d23727fbd8f285b62",
+      "public/plates/armstrong-thermal-endpoint.webp": "dcf117aba22e7c4577fc567ba048de5d850b7c562f79ce79313bd4c0aed96715",
+      "public/films/armstrong-thermal.mp4": "e3f6b69fc49c3859732c3490af3c277bde07862ee0f52ece44b21cb97739dfc1",
+      "public/films/armstrong-thermal.vtt": "8a42db084de7a3775aaa46dd6c43412529fb7fe15746b224af859f28f3013be5",
+      "qa/thermal-film-inputs.json": "b357318457b573d44f214fad90fd53e909a93477e392feefc646c37c342e6d21"
+    },
+    "binding": {
+      "code_revision": "working-tree draft; see git history for current implementation",
+      "parameter_revision": "SHA-256 and model digests in model/profiles.json",
+      "files": []
+    },
+    "author_credit": "Author: Dr Diego Malpica - Aerospace Medicine"
+  }
+}

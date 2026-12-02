@@ -1,0 +1,34 @@
+{
+  "files": {
+    "blender/armstrong-blood.blend": "5fed3fd978839668360146e6107908be83f6f67b8edb7a577a2563801cf22ddc",
+    "model/armstrong.ts": "2ed1625df25a6d4d980d9f925a666d827454c165f2d3460fce1623e90e43aded",
+    "model/index.ts": "11776d1f05ddc55c38cccf4fb1851fd79bd165f9f39f9b52f0eaf4b683fc2af7",
+    "model/profiles.json": "fa7a6b0411ea9a5a3f6e5e616ae3cb3924eeeb040a8eace71cb515d2199798ec",
+    "video/armstrong-frames.mjs": "88803fcd9985f3d8d274d4f0fb8acb57f25ae184a3bae4852aa2f1952b04b3d1",
+    "video/narrate.mjs": "116d3940a4bebde645cee6f57237b688eb5bc0f3eac026e2956d41ccb46b1e81",
+    "video/narrate.ps1": "b1e0fd7ade3d88f2208fb08080e22257571f9c51e999222bc64e6f012e15182d",
+    "video/native_thermal_poses.py": "09e545f767b2046beead361547f348e518af1930ad6f561170a87c406ba835f5",
+    "video/production.mjs": "958a6dbffc398fe375d215091a4318e2dd25c426f45624519b72957fcee18a67",
+    "video/render_thermal.py": "47e5bcf4b3358aa3093d8392173ef7a3838544563270ec22612389e0321db53b",
+    "video/thermal-script.json": "01e47f36f89801261a78839df4874eb44a995cc67b826c4d61a95ee4a7d8c6c8",
+    "video/timing.json": "46859145b33b67667a6728193328bdfa02b199f923e6bcb176ad55cbcf90aa72"
+  },
+  "revision": "786596d07d10e123ad5964a09b81b07e8e81ef5354140d3c696d0cef7ec1bce1",
+  "blender": "Blender 5.2.1 LTS",
+  "nativeFrameCount": 288,
+  "uniqueNativeCameraPoses": 83,
+  "exposureTraceSha256": "7a73c8b60e01a373453f9379a66a2affbbacd47d2edf73ee6c205dc355af3724",
+  "narration": {
+    "speechKey": "0714fab58c3913a9ff6bc7b15b4fe7c6b6dca88bbe8c5482644c232a204ffba5",
+    "voice": "Microsoft Zira Desktop",
+    "cueSeconds": 6,
+    "cueCount": 3,
+    "duration": 18,
+    "tempoByCue": [
+      1.039,
+      1,
+      1.038
+    ],
+    "pcmSha256": "53f284b1f2567bf230803d9af8259d883c584da14da0a07e00d5ca2953e850b1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "built-in ImageGen",
+  "common": "Use case: scientific-educational. Make a new horizontal 16:9 photorealistic 3D medical teaching illustration for an aerospace medicine anatomical atlas. The attached historical plate is a spatial anatomy reference. Keep the anatomical relationships and handedness, remove all its text and leader lines. Neutral near-black petroleum green studio background, anatomically natural soft coral tissue, muted cool venous blue and warm arterial ochre where needed. Sophisticated realistic surface roughness, academy-quality dissection-model lighting, exact legibility of structures central in frame. No text, typography, border, callouts or panels. ",
+  "plates": {
+    "ebullism": {
+      "reference": "evidence/anatomy-references/Gray1014.png",
+      "prompt": "Clean clinical 3D oral cavity teaching model viewed frontally and slightly from above. Center the dorsal surface of a forward tongue with median sulcus, fine papillae, gingiva, arc of teeth, pillars and uvula behind it as in the reference. Make a subtle, continuous reflective film of saliva unmistakable near the anterior dorsum. A clean baseline illustration of the liquid substrate, no large bubbles, froth, boiling, vapor clouds, lesions or skin damage. Crop closely, no face, no steel retractors. Accurate natural proportions with a quiet black-green margin."
+    },
+    "pulmonary-atlas": {
+      "reference": "evidence/anatomy-references/Heart-and-lungs.jpg",
+      "prompt": "Anterior teaching specimen of both lungs and the heart, as a full balanced isolated organ group. Respect the reference superior vena cava, aortic arch, smaller pulmonary trunk anterior and crossing the ascending aorta, left cardiac notch, and relative chamber positions. Keep only local, anatomically meaningful windows into lungs so paired pulmonary arterial branches travel toward each hilum. Do not add gas bubbles or extra vessels or create a mirrored image. No retractors, no surgical hands."
+    },
+    "atrial-atlas": {
+      "reference": "evidence/anatomy-references/Gray493.png",
+      "prompt": "Isolated adult human right heart teaching cutaway. Match the diagram showing opened right atrium on viewer left and opened right ventricle to its right: oval fossa on septal endocardium, vena caval openings superior and inferior, tricuspid leaflets, chordae tendineae and papillary muscles, pulmonary outflow superiorly. Retain the interatrial septal wall; show the fossa ovalis as the normal shallow oval depression, no borehole or communication through the interventricular septum. No gas dots, arrows or painted flows. A single recognizable dissection-style model rather than an artificial four-chamber coronal schematic."
+    }
+  }
+}
