@@ -1,0 +1,249 @@
+{
+  "stage": "cns",
+  "profile": "game",
+  "coplanar_tolerance_m": 2.5e-05,
+  "contact_tolerance_m": 0.003,
+  "atlas_assembly": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "hidden back-to-back faces: cns_cerebellum<->cns_brainstem (24 pairs) - delete to save tris",
+      "asset lowest point z=-0.29 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.29,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "cns_cerebellum<->cns_brainstem",
+        "tri_pairs": 24
+      }
+    ],
+    "enclosed": []
+  },
+  "parts": {
+    "cns_left_cerebrum": {
+      "vertices": 5751,
+      "triangles": 11498,
+      "bounds_size_m": [
+        0.06883512437343597,
+        0.17979612946510315,
+        0.11668908596038818
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 5751,
+        "faces": 11498,
+        "tris": 11498,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.29,
+        "uv_coverage_pct": 12.6
+      }
+    },
+    "cns_right_cerebrum": {
+      "vertices": 5752,
+      "triangles": 11500,
+      "bounds_size_m": [
+        0.06808149069547653,
+        0.17945808172225952,
+        0.11670739948749542
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 5752,
+        "faces": 11500,
+        "tris": 11500,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.05,
+        "uv_coverage_pct": 12.2
+      }
+    },
+    "cns_cerebellum": {
+      "vertices": 2152,
+      "triangles": 4300,
+      "bounds_size_m": [
+        0.10641150176525116,
+        0.055944815278053284,
+        0.05321788787841797
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 2152,
+        "faces": 4300,
+        "tris": 4300,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 47.1
+      }
+    },
+    "cns_brainstem": {
+      "vertices": 952,
+      "triangles": 1900,
+      "bounds_size_m": [
+        0.04207947850227356,
+        0.04561284929513931,
+        0.08091381192207336
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 952,
+        "faces": 1900,
+        "tris": 1900,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.03,
+        "uv_coverage_pct": 46.4
+      }
+    },
+    "cns_cerebral_inflow": {
+      "vertices": 804,
+      "triangles": 1600,
+      "bounds_size_m": [
+        0.03636647015810013,
+        0.027167201042175293,
+        0.1144399419426918
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 804,
+        "faces": 1600,
+        "tris": 1600,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 12.0
+      }
+    },
+    "cns_spinal_cord": {
+      "vertices": 560,
+      "triangles": 1116,
+      "bounds_size_m": [
+        0.014399999752640724,
+        0.0517439991235733,
+        0.43199998140335083
+      ],
+      "materials": 1,
+      "qa": {
+        "verts": 560,
+        "faces": 1116,
+        "tris": 1116,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 6.4
+      }
+    }
+  }
+}

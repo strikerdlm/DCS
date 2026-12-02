@@ -1,0 +1,73 @@
+{
+  "glbSha256": "7cf7ad76b1919c8d41bec7b3067604935382e0cd1e9f90c67610aaef88f37c3d",
+  "masterSha256": "5fed3fd978839668360146e6107908be83f6f67b8edb7a577a2563801cf22ddc",
+  "indexSha256": "4ce2809993dccc938ec0f9a0296427facdad07d064c10010e81c98bdb83a75c7",
+  "frameSourceSha256": "88803fcd9985f3d8d274d4f0fb8acb57f25ae184a3bae4852aa2f1952b04b3d1",
+  "glbBytes": 1920208,
+  "blenderFrameRange": [
+    0,
+    287
+  ],
+  "nativeFramesPerSecond": 24,
+  "movieSeconds": 12,
+  "sharedMaterial": true,
+  "identicalBaselineAndTargetVertexSets": true,
+  "arms": {
+    "warm": {
+      "nodes": 1,
+      "connectedShells": 1,
+      "nonmanifoldEdges": 0,
+      "triangles": 22800,
+      "morphTargets": 1,
+      "maximumNormalVectorChange": 0.15180401324426085,
+      "maximumRiseMm": 0.4,
+      "animatedFramesChecked": 288,
+      "maximumAbsoluteWeightError": 4.0690027203194035e-07,
+      "registeredSectionVertices": 101,
+      "maximumSectionErrorMm": 3.051557539990313e-08,
+      "weightsAtBaselineArrivalEndpoint": [
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cool": {
+      "nodes": 1,
+      "connectedShells": 1,
+      "nonmanifoldEdges": 0,
+      "triangles": 22800,
+      "morphTargets": 1,
+      "maximumNormalVectorChange": 0.15180401324426085,
+      "maximumRiseMm": 0.4,
+      "animatedFramesChecked": 288,
+      "maximumAbsoluteWeightError": 4.0690027203194035e-07,
+      "registeredSectionVertices": 101,
+      "maximumSectionErrorMm": 3.051557539990313e-08,
+      "weightsAtBaselineArrivalEndpoint": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "staticCellVerticesChecked": 7640,
+  "maximumCellRadiusUm": 4.614335938701792,
+  "maximumAbsoluteCellAxialPositionUm": 45.56377794325877,
+  "vaporCapMeshes": 0,
+  "textureBakes": 2,
+  "dishNominalDiameterMm": 21.9,
+  "inputTemperatureC": [
+    37,
+    36.75
+  ],
+  "frame144": "63,000 ft arrival",
+  "frame287": "End of prescribed cooling after one physical second",
+  "warmEndpointMarginKpa": 0.042246117134747685,
+  "coolEndpointMarginKpa": -0.042437710990247623,
+  "distinctNativeGeometryPoses": 83,
+  "webpSha256": {
+    "baseline": "7d5f8961254d6ead56cd6fd6fa16987b4c66907be58e916d23727fbd8f285b62",
+    "endpoint": "dcf117aba22e7c4577fc567ba048de5d850b7c562f79ce79313bd4c0aed96715"
+  },
+  "scope": "Geometric continuity, animation registration, group comparability, source-model conformance and matched rendering. The shape amplitude and the prescribed cooling are illustrative."
+}

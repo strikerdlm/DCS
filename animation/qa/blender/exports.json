@@ -1,0 +1,67 @@
+{
+  "body": {
+    "meshes": 16,
+    "triangles": 35864,
+    "materials": 6,
+    "bytes": 1076952,
+    "sha256": "e74825869ea808ccc32b641612e4abd081fe29a663a1504b137e11f19f35e005"
+  },
+  "cns": {
+    "meshes": 6,
+    "triangles": 31914,
+    "materials": 5,
+    "bytes": 1224040,
+    "sha256": "2fbac3d2006a14ac7e9d49ccb19e8ff1665045d78343002b29966bf80fad9bdc"
+  },
+  "knee": {
+    "meshes": 10,
+    "triangles": 19590,
+    "materials": 4,
+    "bytes": 593216,
+    "sha256": "215d4d0bfa5117081982b9eaeaff57fc037166b7a9cbc10f08983a71c3365e62"
+  },
+  "oral": {
+    "meshes": 18,
+    "triangles": 40142,
+    "materials": 6,
+    "bytes": 4448624,
+    "sha256": "95a0811b218890ae069cc93ccbd73ba991a8328b09fa140389f2aaa0d19b4c55",
+    "surface_check": {
+      "registered_sites": 5,
+      "display_film_offset_mm": [
+        0.302,
+        0.317,
+        0.4,
+        0.323,
+        0.313
+      ]
+    }
+  },
+  "thorax": {
+    "meshes": 16,
+    "triangles": 46062,
+    "materials": 6,
+    "bytes": 1534936,
+    "sha256": "0f7516431f4524848034d03021bc9ff5c9f1bd073a84b8351083935dddedf346"
+  },
+  "calibration": {
+    "blender": "5.2.1 LTS",
+    "bounds": {
+      "min": [
+        1.15,
+        0,
+        -0.25
+      ],
+      "max": [
+        2.15,
+        0.25,
+        0.25
+      ]
+    },
+    "marker": [
+      2.25,
+      0.45,
+      0
+    ]
+  }
+}

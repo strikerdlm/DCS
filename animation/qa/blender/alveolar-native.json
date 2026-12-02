@@ -1,0 +1,285 @@
+{
+  "blender": "5.2.1 LTS",
+  "nativeUnitUm": 100,
+  "checks": {
+    "Open alveolar airspace walls": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.113 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 13772,
+        "faces": 13905,
+        "tris": 27540,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.7,
+        "uv_coverage_pct": 59.5
+      }
+    },
+    "Continuous pulmonary capillary plexus": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-0.5399 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 31515,
+        "faces": 54996,
+        "tris": 63142,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.35,
+        "uv_coverage_pct": 22.7
+      }
+    },
+    "RBC_middle_00": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-0.0128 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 458,
+        "faces": 480,
+        "tris": 912,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 61.4
+      }
+    },
+    "Superior folded septum": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "Superior folded septum: 2 n-gons",
+        "asset lowest point z=0.1609 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 3872,
+        "faces": 3858,
+        "tris": 7740,
+        "ngons": 2,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 20.9
+      }
+    },
+    "Exchange middle \u00b7 Type I epithelium": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-0.0114 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 81,
+        "faces": 64,
+        "tris": 128,
+        "ngons": 0,
+        "boundary_edges": 32,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 29.9
+      }
+    },
+    "Alveolar type II cell 1": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.3978 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 130,
+        "faces": 144,
+        "tris": 256,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 59.3
+      }
+    },
+    "Type I nuclear profile 1": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=0.3182 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 130,
+        "faces": 144,
+        "tris": 256,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 70.8
+      }
+    },
+    "conditional_AV_conduit": {
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "conditional_AV_conduit: 2 n-gons",
+        "asset lowest point z=0.3763 (not resting on ground plane z=0)"
+      ],
+      "mesh": {
+        "verts": 5952,
+        "faces": 5930,
+        "tris": 11900,
+        "ngons": 2,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 48.5
+      }
+    }
+  },
+  "tolerance": {
+    "coplanarityUm": 0.0005,
+    "contactUm": 0.015
+  },
+  "interpretation": "Local origin lies in the specimen, so component geometry can be on either side of the software ground plane. The erythrocytes have animated non-uniform scale and the thin exchange slivers have exposed borders. See the GLB containment and topology report for the whole animated assembly."
+}

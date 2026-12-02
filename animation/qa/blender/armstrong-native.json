@@ -1,0 +1,286 @@
+{
+  "blender": "5.2.1 LTS",
+  "checks": {
+    "warm_free_surface": {
+      "qaUnit": "mm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.0 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 11402,
+        "faces": 11552,
+        "tris": 22800,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 72.6
+      }
+    },
+    "cool_free_surface": {
+      "qaUnit": "mm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.0 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 11402,
+        "faces": 11552,
+        "tris": 22800,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 72.6
+      }
+    },
+    "warm_wall": {
+      "qaUnit": "mm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.3 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 1152,
+        "faces": 1152,
+        "tris": 2304,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 96.9
+      }
+    },
+    "cool_wall": {
+      "qaUnit": "mm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.3 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 1152,
+        "faces": 1152,
+        "tris": 2304,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 96.9
+      }
+    },
+    "warm_rim": {
+      "qaUnit": "mm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=1.255 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 1728,
+        "faces": 1728,
+        "tris": 3456,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 96.9
+      }
+    },
+    "Circumferentially intact perfused wall": {
+      "qaUnit": "µm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-8.8 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 384,
+        "faces": 384,
+        "tris": 768,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 96.9
+      }
+    },
+    "Confined optical blood column": {
+      "qaUnit": "µm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-7.4 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 130,
+        "faces": 192,
+        "tris": 256,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 65.3
+      }
+    },
+    "vessel_RBC_00": {
+      "qaUnit": "µm",
+      "pass": true,
+      "errors": [],
+      "warnings": [
+        "asset lowest point z=-1.2825 (not resting on ground plane z=0)"
+      ],
+      "metrics": {
+        "verts": 870,
+        "faces": 896,
+        "tris": 1736,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 94.6
+      }
+    }
+  },
+  "scope": "Neutral surfaces, evaluated individually in millimetres or micrometres. Additional motion, registration and gate checks use the delivered GLB."
+}

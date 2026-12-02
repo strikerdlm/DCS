@@ -1,0 +1,21 @@
+import {createHash} from "node:crypto";
+import {readFile} from "node:fs/promises";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+
+export const root=fileURLToPath(new URL("../",import.meta.url));
+export const lungFilm=process.argv.includes("--lung");
+export const thermalFilm=process.argv.includes("--thermal");
+export const stem=thermalFilm?"armstrong-thermal":lungFilm?"pulmonary-transit":"armstrong-line";
+export const scriptName=thermalFilm?"thermal-script.json":lungFilm?"pulmonary-script.json":"script.json";
+export const temp=path.join(process.env.FILM_SCRATCH || path.join(root,".artifacts","film-2x"),thermalFilm?"thermal":lungFilm?"lung":".");
+export const script=JSON.parse(await readFile(new URL(scriptName,import.meta.url),"utf8"));
+export const timing=JSON.parse(await readFile(new URL("timing.json",import.meta.url),"utf8"));
+export const {framesPerSecond:fps, cueSeconds}=timing;
+export const chapterSeconds=thermalFilm?cueSeconds:timing.chapterSeconds;
+export const presentationRate=thermalFilm?1:timing.presentationRate;
+export const duration=script.length*chapterSeconds;
+export const cueCount=script.flatMap(ch=>ch.cues).length;
+export const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
+export const speechKey=digest(Buffer.from(JSON.stringify([timing,script.map(ch=>ch.cues)])));
+if(script.some(ch=>ch.cues.length*cueSeconds!==chapterSeconds))throw Error("Each chapter must be fully captioned.");

@@ -1,0 +1,12 @@
+{
+  "mode": "built-in ImageGen",
+  "plates": {
+    "neural-atlas": {
+      "references": [
+        "evidence/anatomy-references/Gray715.png",
+        "evidence/anatomy-references/Gray663.png"
+      ],
+      "prompt": "Use case: scientific-educational. Generate a wide 16:9 museum-quality anatomical dissection render of the human central nervous system for an aerospace medical teaching atlas. Two complementary specimens, accurately differentiated scales, seamless dark petroleum-green background, no divider. Reference image 1 (Gray715) defines the primary specimen at left-center: a single completely mid-sagittal adult human brain viewed on the cut face, frontal pole on viewer left, occipital on right; match the source silhouette, corpus callosum curving above the diencephalon, midbrain tapering down to ventrally bulging pons then medulla into a short proximal cervical cord, cerebellum dorsal to the pons with arbor vitae and thin close folia. Make the brain large, about 55 percent of image width, with the cut face legible and modest depth; medical-school textbook realism, real tissue colors of ivory white matter, warm taupe cortex, soft muted peach. Reference image 2 (Gray663) defines the smaller separate specimen on right: one complete adult spinal cord viewed anteriorly, slender cord clearly continuous from a medullary stump at the top to cervical and lumbosacral enlargements, tapering conus near the bottom and a fine short filum; anatomically proportionate, not a chain of vertebrae. Show a few understated rootlets if necessary. Each specimen is isolated and has a clear outline. Neither schematic lesion nor bubbles in the baseline image. No written text, letters, numbers, labels, leader lines, borders or watermark. Calibrated soft grazing light and restrained depth, still and dignified. Keep a little dark margin at the bottom for the viewer's caption."
+    }
+  }
+}

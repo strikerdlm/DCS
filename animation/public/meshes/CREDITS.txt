@@ -1,0 +1,52 @@
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+Atlas terms: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+Official archive: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+Reference methods: Mitsuhashi et al., BodyParts3D: 3D structure database for anatomical concepts (2009), https://doi.org/10.1093/nar/gkn613
+
+The v4.0 PART-OF 99% reduced atlas supplies the skin, heart chamber lumen casts,
+great vessels, pulmonary vessels, conducting airways, cerebral structures, and
+knee bones. It also supplies the tongue, mandibular gingiva and mandible.
+Fourteen mandibular tooth surfaces come from the v4.0 IS-A atlas archive.
+These original dental OBJ elements travel in blender/oral-dentition.zip.
+Geometry was selected, closed where cut, spatially cropped,
+smoothed, remeshed, decimated, UV-mapped, recolored, and recentered. Each
+atlas-based mesh carries its source IDs in the GLB and in anatomy.json.
+
+The five pulmonary lobe surfaces and three periarticular muscle surfaces come
+from the BodyParts3D 3.0 atlas STL conversion by Kevin M. Moerman, distributed
+with its original notice: BodyParts3D, © The Database Center for Life Science
+licensed under CC Attribution-Share Alike 2.1 Japan.
+Data archive DOI: https://doi.org/10.18908/lsdba.nbdc00837-000
+https://github.com/Kevin-Mattheus-Moerman/BodyParts3D/tree/2c83c698788cff57f6317bddcf712e7acfbea7d8
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+The adapted body, thorax and knee GLBs, their .blend files and images of them
+are distributed under the source CC Attribution-ShareAlike 2.1 Japan license.
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+The CNS and oral GLBs, their .blend files and images of them are supplied under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+Menisci, patellar ligament, spinal cord outside the atlas brainstem, tissue
+roughness and the flow waypoints are authored illustrations. The shunt and
+transpulmonary routes show conditional mechanisms. They were not observed in
+the atlas subject. No subject linkage to repository exposure data is implied.
+
+The saliva patch is an educational surface fitted to the atlas tongue. Film
+thickness, footprint, papillary relief and water-vapor marker sites are authored
+display features. The atlas contains no measured saliva film or vapor formation.
+
+The authored alveolar.glb microanatomy and animated erythrocytes use
+the adult septal reconstruction by G. Rößler, J. Labode, J. Schipke,
+S. A. Tschanz and C. Mühlfeld (figure 6, CC BY 4.0) and the public-domain
+alveolus diagram by LadyofHats as anatomical references. The new cutaway
+and connected channels are illustrative reconstructions at a different scale.
+https://doi.org/10.1038/s41390-024-03572-y
+https://creativecommons.org/licenses/by/4.0/
+https://commons.wikimedia.org/wiki/File:Alveolus_diagram.svg
+
+armstrong-blood.glb is original Blender teaching geometry. The matched
+dishes, continuous morphing liquid surfaces, calibrated sections, vascular
+comparator and baked materials were authored for this atlas. The exposed
+surfaces share chamber pressure and have prescribed temperature histories.
+Model, renders and native comparison film are supplied under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/

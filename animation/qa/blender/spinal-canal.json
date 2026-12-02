@@ -1,0 +1,19 @@
+{
+  "atlas": "1fba9424c85fafa28ccebf939fd4a6b36cce216f51ae5936f790b0419cccee11",
+  "vertebrae": 24,
+  "range_z_mm": [
+    1040,
+    1468
+  ],
+  "sample_spacing_z_mm": 1,
+  "lateral_sections_per_level": 11,
+  "bone_ray_tests": 8932,
+  "intersecting_intervals": 0,
+  "minimum_sampled_ap_clearance_mm": 0.156,
+  "closest_sample": {
+    "file_id": "FJ3167",
+    "z_mm": 1408,
+    "x_mm": -4.828
+  },
+  "scope": "Sampled ellipse against atlas vertebrae. The cord contour and conus are authored. This check excludes soft tissue, disc, dynamic motion and subject-specific neural segmentation."
+}
