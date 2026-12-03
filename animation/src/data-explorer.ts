@@ -11,7 +11,7 @@ import {
   type Window as PlotWindow,
 } from "./explorer-data";
 import { stateAt, type Profile } from "../model/index";
-import { dopplerSeries } from "../model/doppler";
+import { dopplerPairedAt, dopplerSeries } from "../model/doppler";
 import type { PulmonaryRoute } from "../model/pulmonary";
 
 export const authorCredit = "Author: Dr Diego Malpica - Aerospace Medicine";
@@ -107,7 +107,16 @@ export function createDataExplorer(host: HTMLElement, adapter: Adapter) {
    <input type="range" id="dx-clock" aria-labelledby="dx-clock-label"><div class="dx-scrub-info"><span id="dx-clock-domain"></span><label>Exact value <input type="number" id="dx-exact" step="any" aria-label="Exact clock value"></label></div>
    <div id="dx-boundary" class="dx-boundary" hidden></div>
    </div><aside class="dx-snapshot"><span class="dx-caption">At the cursor</span><h3 id="dx-snapshot-title">Model values</h3><dl id="dx-values"></dl></aside></div>
-   <div class="dx-note"><p id="dx-context"></p><a id="dx-source" target="_blank" rel="noreferrer"></a></div></section>
+   <div class="dx-note"><p id="dx-context"></p><a id="dx-source" target="_blank" rel="noreferrer"></a></div>
+   <details class="dx-paired" id="dx-paired" hidden>
+    <summary>Paired Doppler detections</summary>
+    <p>First detected by the indicated check. Each contrast compares the same participants across two visits. The difference is the first condition minus the second, in percentage points. This describes Doppler detections, not clinical DCS risk.</p>
+    <p id="dx-paired-unobserved" hidden>No Doppler check has been completed.</p>
+    <div id="dx-paired-scroll" class="dx-paired-scroll" role="region" aria-label="Paired Doppler results" tabindex="0"><table>
+    <caption id="dx-paired-caption"></caption>
+    <thead><tr><th scope="col">Rest conditions compared</th><th scope="col">Both</th><th scope="col">First only</th><th scope="col">Second only</th><th scope="col">Neither</th><th scope="col">Difference (pp)</th></tr></thead>
+    <tbody id="dx-paired-rows"></tbody></table></div>
+   </details></section>
    <footer class="dx-foot">${authorCredit}</footer></div></section></dialog>`;
   const el = <T extends HTMLElement = HTMLElement>(id: string) =>
     host.querySelector<T>("#" + id)!;
@@ -250,7 +259,28 @@ export function createDataExplorer(host: HTMLElement, adapter: Adapter) {
     );
     svg.innerHTML = `<title>${esc(t.title)}</title><g class="dx-axes">${grid}<text class="dx-axis-label" x="${(x0 + x1) / 2}" y="${height - 5}" text-anchor="middle">${esc(t.axis)}</text></g>${lines}<g id="dx-cross"></g>${nums.length ? "" : `<text class="dx-no-values" x="${(x0 + x1) / 2}" y="${(top + bottom) / 2}" text-anchor="middle">No supported values in this window</text>`}`;
   }
+  let pairedCheck: number | null | undefined;
+  function renderPaired(x: number) {
+    el("dx-paired").hidden = page !== "doppler";
+    if (page !== "doppler") return;
+    const comparisons = dopplerPairedAt(x);
+    const check = comparisons?.[0].point.minute ?? null;
+    if (check === pairedCheck) return;
+    pairedCheck = check;
+    el("dx-paired-unobserved").hidden = check !== null;
+    el("dx-paired-scroll").hidden = check === null;
+    if (comparisons === null) return;
+    el("dx-paired-caption").textContent =
+      check + " min at 6.2 psia · " + comparisons[0].point.denominator + " paired participants";
+    const condition = (rest: number) => rest === 0 ? "Immediate decompression" : rest + " min rest";
+    el("dx-paired-rows").innerHTML = comparisons.map(({restMin: [first, second], point}) => {
+      const diff = (point.differencePp > 0 ? "+" : "") + fmt(point.differencePp);
+      const cells = [point.both, point.firstOnly, point.secondOnly, point.neither, diff];
+      return `<tr><th scope="row">${esc(condition(first) + " vs " + condition(second))}</th>${cells.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+    }).join("");
+  }
   function cursor(t: Trace, x: number) {
+    renderPaired(x);
     const colors = t.colors ?? defaultColors;
     if (!layout) return;
     const l = layout,
