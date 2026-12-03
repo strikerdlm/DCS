@@ -21,6 +21,21 @@ Grades I–IV describe the first positive precordial recording. The highest grad
 
 Source PDF SHA-256 `e0fb072220cc5056328420d34cf2e295c52c177708c886fcef9d732da510bb59`. The versioned UTF-8/LF input SHA-256 is `e7070ddc3df55700ee1609ecbe7afb8bd6e0d0c050f7f32a3294e6d51d417f25`. The export checks the input manifest, identifies the complete arms, and counts first detections at the eight actual observation times. The visualization adds zero research cohorts or original outcome extracts. [Bundled input checksum](doppler-v1.128/manifest.json) · [Original supplement manifest](https://github.com/strikerdlm/DCS/blob/44dacddf77b41759eb4d52051471cd99f90c78a7/data/chamber/v1.128/manifest.json)
 
+## Within-person comparisons in the explorer
+
+**Paired Doppler detections** compares the same 20 crossover completers at each
+observed check. Within each row, both conditions, first only, second only and
+neither partition those 20 people. The signed difference is the first condition's
+cumulative detection proportion minus the second's, in percentage points. At
+60 minutes, 5/20 were detected in each of the two rest conditions (60 and 120
+minutes of rest), yet 2/20 were detected in each condition only. The three
+incomplete visits are outside all paired rows. The first-detection clock does
+not establish a clinical DCS diagnosis or support predictions for other profiles.
+
+Rebuild or verify the aggregate export from `animation/` with
+`python model/export_doppler.py --check`. Run the exporter tests with
+`python -m unittest discover -s tests -p test_export_doppler.py`.
+
 ## Forecast support by exposure
 
 | Reference profile | Four-hour group symptomatic DCS | Four-hour group any VGE | Four-hour group grade IV VGE |

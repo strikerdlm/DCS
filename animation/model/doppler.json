@@ -336,5 +336,247 @@
         }
       ]
     }
+  ],
+  "pairedComparisons": [
+    {
+      "restMin": [
+        0,
+        120
+      ],
+      "points": [
+        {
+          "minute": 15,
+          "both": 0,
+          "firstOnly": 3,
+          "secondOnly": 1,
+          "neither": 16,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 30,
+          "both": 1,
+          "firstOnly": 6,
+          "secondOnly": 0,
+          "neither": 13,
+          "denominator": 20,
+          "differencePp": 30.0
+        },
+        {
+          "minute": 45,
+          "both": 3,
+          "firstOnly": 5,
+          "secondOnly": 1,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 20.0
+        },
+        {
+          "minute": 60,
+          "both": 5,
+          "firstOnly": 4,
+          "secondOnly": 0,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 20.0
+        },
+        {
+          "minute": 75,
+          "both": 5,
+          "firstOnly": 4,
+          "secondOnly": 0,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 20.0
+        },
+        {
+          "minute": 90,
+          "both": 5,
+          "firstOnly": 5,
+          "secondOnly": 0,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 25.0
+        },
+        {
+          "minute": 105,
+          "both": 6,
+          "firstOnly": 4,
+          "secondOnly": 0,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 20.0
+        },
+        {
+          "minute": 120,
+          "both": 6,
+          "firstOnly": 4,
+          "secondOnly": 0,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 20.0
+        }
+      ]
+    },
+    {
+      "restMin": [
+        0,
+        60
+      ],
+      "points": [
+        {
+          "minute": 15,
+          "both": 1,
+          "firstOnly": 2,
+          "secondOnly": 1,
+          "neither": 16,
+          "denominator": 20,
+          "differencePp": 5.0
+        },
+        {
+          "minute": 30,
+          "both": 3,
+          "firstOnly": 4,
+          "secondOnly": 0,
+          "neither": 13,
+          "denominator": 20,
+          "differencePp": 20.0
+        },
+        {
+          "minute": 45,
+          "both": 5,
+          "firstOnly": 3,
+          "secondOnly": 0,
+          "neither": 12,
+          "denominator": 20,
+          "differencePp": 15.0
+        },
+        {
+          "minute": 60,
+          "both": 5,
+          "firstOnly": 4,
+          "secondOnly": 0,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 20.0
+        },
+        {
+          "minute": 75,
+          "both": 6,
+          "firstOnly": 3,
+          "secondOnly": 1,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 90,
+          "both": 8,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 105,
+          "both": 8,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 120,
+          "both": 8,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "neither": 10,
+          "denominator": 20,
+          "differencePp": 10.0
+        }
+      ]
+    },
+    {
+      "restMin": [
+        60,
+        120
+      ],
+      "points": [
+        {
+          "minute": 15,
+          "both": 1,
+          "firstOnly": 1,
+          "secondOnly": 0,
+          "neither": 18,
+          "denominator": 20,
+          "differencePp": 5.0
+        },
+        {
+          "minute": 30,
+          "both": 1,
+          "firstOnly": 2,
+          "secondOnly": 0,
+          "neither": 17,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 45,
+          "both": 2,
+          "firstOnly": 3,
+          "secondOnly": 2,
+          "neither": 13,
+          "denominator": 20,
+          "differencePp": 5.0
+        },
+        {
+          "minute": 60,
+          "both": 3,
+          "firstOnly": 2,
+          "secondOnly": 2,
+          "neither": 13,
+          "denominator": 20,
+          "differencePp": 0.0
+        },
+        {
+          "minute": 75,
+          "both": 3,
+          "firstOnly": 4,
+          "secondOnly": 2,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 90,
+          "both": 4,
+          "firstOnly": 4,
+          "secondOnly": 1,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 15.0
+        },
+        {
+          "minute": 105,
+          "both": 5,
+          "firstOnly": 3,
+          "secondOnly": 1,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 10.0
+        },
+        {
+          "minute": 120,
+          "both": 5,
+          "firstOnly": 3,
+          "secondOnly": 1,
+          "neither": 11,
+          "denominator": 20,
+          "differencePp": 10.0
+        }
+      ]
+    }
   ]
 }

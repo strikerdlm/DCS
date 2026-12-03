@@ -47,3 +47,11 @@ export function dopplerObservationAt(series: DopplerSeries, minute: number): Dop
   const index = Math.floor(minute / 15) - 1
   return index < 0 ? null : series.points[index]
 }
+
+/** All three descriptive contrasts at the last completed source check. */
+export function dopplerPairedAt(minute: number) {
+  const observation = dopplerObservationAt(dopplerSeries[0], minute)
+  if (observation === null) return null
+  const index = observation.minute / 15 - 1
+  return data.pairedComparisons.map(({ restMin, points }) => ({ restMin, point: points[index] }))
+}

@@ -130,8 +130,29 @@ try {
   await numeric(page, 90);
   assert.match(await page.locator("#dx-values").innerText(), /10 \/ 20/);
   assert.equal(await page.locator("#study-visit").inputValue(), "6");
+  const paired = page.locator("#dx-paired");
+  const summary = paired.locator("summary");
+  await numeric(page, 60);
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await paired.getAttribute("open"), "");
+  const pairedTable = paired.getByRole("table");
+  assert.match(await pairedTable.locator("caption").innerText(), /60 min.*20 paired participants/);
+  assert.deepEqual(
+    await pairedTable.getByRole("row", { name: /^60 min rest vs 120 min rest / })
+      .getByRole("cell").allTextContents(),
+    ["3", "2", "2", "13", "0"],
+  );
+  await numeric(page, 120);
+  assert.match(await pairedTable.locator("caption").innerText(), /120 min.*20 paired participants/);
+  assert.deepEqual(
+    await pairedTable.getByRole("row", { name: /^Immediate decompression vs 120 min rest / })
+      .getByRole("cell").allTextContents(),
+    ["6", "4", "0", "10", "+20"],
+  );
   const held = await page.locator("#exposure").inputValue();
   await page.locator("#dx-tab-lung").click();
+  assert.ok(await hidden(page, "#dx-paired"));
   await page.locator("#dx-metric").selectOption("fates");
   await numeric(page, 6);
   assert.equal(await page.locator("#exposure").inputValue(), held);
@@ -240,6 +261,9 @@ try {
       .evaluate((e) => e.scrollWidth <= e.clientWidth),
   );
   await small.locator("#dx-tab-doppler").click();
+  await small.locator("#dx-paired summary").click();
+  assert.ok(await small.locator("#dx-paired table").isVisible());
+  assert.ok(await small.locator("#dx-surface").evaluate((e) => e.scrollWidth <= e.clientWidth));
   await small.screenshot({ path: out + "/mobile.png" });
   await small.locator("#dx-close").click();
   await small.locator("#expand-plot").click();
