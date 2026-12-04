@@ -144,7 +144,7 @@ try {
     ["3", "2", "2", "13", "0"],
   );
   assert.equal(await pairedTable.getByRole("columnheader", { name: "95% CI (pp)" }).count(), 0);
-  await numeric(page, 119);
+  await numeric(page, 105);
   assert.match(await pairedTable.locator("caption").innerText(), /105 min/);
   assert.ok(await hidden(page, "#dx-paired-ci-note"));
   await numeric(page, 120);
@@ -156,7 +156,7 @@ try {
   );
   assert.ok(await page.locator("#dx-paired-ci-note").isVisible());
   assert.ok(await pairedTable.getByRole("columnheader", { name: "95% CI (pp)" }).isVisible());
-  await numeric(page, 119);
+  await numeric(page, 105);
   assert.ok(await hidden(page, "#dx-paired-ci-head"));
   assert.ok(await hidden(page, "#dx-paired-ci-note"));
   await numeric(page, 120);
