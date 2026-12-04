@@ -4,6 +4,8 @@ import argparse
 import csv
 import hashlib
 import json
+import math
+from statistics import NormalDist
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +37,37 @@ def crossover_index(complete):
     return index
 
 
+def newcombe_paired_ci95(both, first_only, second_only, neither, denominator):
+    """Newcombe (1998), method 10; return limits on the proportion scale."""
+    e, f, g, h = both, first_only, second_only, neither
+    n = denominator
+    if (type(n) is not int or n <= 0 or
+            any(type(x) is not int or x < 0 for x in (e, f, g, h)) or
+            e + f + g + h != n):
+        raise ValueError("Invalid paired 2×2 counts or denominator")
+    z = NormalDist().inv_cdf(0.975)
+
+    def wilson(count):
+        p = count / n
+        w = z ** 2 / n
+        mid = (p + w / 2) / (1 + w)
+        half = z * math.sqrt((p * (1 - p) + w / 4) / n) / (1 + w)
+        return (0 if count == 0 else mid - half, 1 if count == n else mid + half)
+
+    p1, p2 = (e + f) / n, (e + g) / n
+    l1, u1 = wilson(e + f)
+    l2, u2 = wilson(e + g)
+    scale = math.sqrt((e + f) * (g + h) * (e + g) * (f + h))
+    cross = e * h - f * g
+    rho = (max(cross - n / 2, 0) if cross > 0 else cross) / scale if scale else 0
+
+    def distance(x, y):
+        return math.sqrt((x - y) ** 2 + 2 * (1 - rho) * x * y)
+
+    difference = (f - g) / n
+    return difference - distance(p1 - l1, u2 - p2), difference + distance(u1 - p1, p2 - l2)
+
+
 def paired_comparisons(index):
     comparisons = []
     rest = dict(CONDITIONS)
@@ -45,10 +78,14 @@ def paired_comparisons(index):
             x = {key for key, found in a.items() if found is not None and found <= minute}
             y = {key for key, found in b.items() if found is not None and found <= minute}
             both, first_only, second_only = len(x & y), len(x - y), len(y - x)
-            points.append(dict(minute=minute, both=both, firstOnly=first_only,
-                               secondOnly=second_only, neither=len(a) - len(x | y),
-                               denominator=len(a),
-                               differencePp=100 * (first_only - second_only) / len(a)))
+            neither = len(a) - len(x | y)
+            point = dict(minute=minute, both=both, firstOnly=first_only,
+                         secondOnly=second_only, neither=neither, denominator=len(a),
+                         differencePp=100 * (first_only - second_only) / len(a))
+            if minute == CHECKS[-1]:
+                lower, upper = newcombe_paired_ci95(both, first_only, second_only, neither, len(a))
+                point["ci95Pp"] = dict(lower=round(100 * lower, 10), upper=round(100 * upper, 10))
+            points.append(point)
         comparisons.append(dict(restMin=[rest[first], rest[second]], points=points))
     return comparisons
 

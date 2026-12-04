@@ -143,13 +143,23 @@ try {
       .getByRole("cell").allTextContents(),
     ["3", "2", "2", "13", "0"],
   );
+  assert.equal(await pairedTable.getByRole("columnheader", { name: "95% CI (pp)" }).count(), 0);
+  await numeric(page, 119);
+  assert.match(await pairedTable.locator("caption").innerText(), /105 min/);
+  assert.ok(await hidden(page, "#dx-paired-ci-note"));
   await numeric(page, 120);
   assert.match(await pairedTable.locator("caption").innerText(), /120 min.*20 paired participants/);
   assert.deepEqual(
     await pairedTable.getByRole("row", { name: /^Immediate decompression vs 120 min rest / })
       .getByRole("cell").allTextContents(),
-    ["6", "4", "0", "10", "+20"],
+    ["6", "4", "0", "10", "+20", "-0.07 to 37.41"],
   );
+  assert.ok(await page.locator("#dx-paired-ci-note").isVisible());
+  assert.ok(await pairedTable.getByRole("columnheader", { name: "95% CI (pp)" }).isVisible());
+  await numeric(page, 119);
+  assert.ok(await hidden(page, "#dx-paired-ci-head"));
+  assert.ok(await hidden(page, "#dx-paired-ci-note"));
+  await numeric(page, 120);
   const held = await page.locator("#exposure").inputValue();
   await page.locator("#dx-tab-lung").click();
   assert.ok(await hidden(page, "#dx-paired"));
