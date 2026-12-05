@@ -414,7 +414,11 @@
           "secondOnly": 0,
           "neither": 10,
           "denominator": 20,
-          "differencePp": 20.0
+          "differencePp": 20.0,
+          "ci95Pp": {
+            "lower": -0.0695986804,
+            "upper": 37.4128077089
+          }
         }
       ]
     },
@@ -494,7 +498,11 @@
           "secondOnly": 0,
           "neither": 10,
           "denominator": 20,
-          "differencePp": 10.0
+          "differencePp": 10.0,
+          "ci95Pp": {
+            "lower": -5.6924372715,
+            "upper": 24.5431320386
+          }
         }
       ]
     },
@@ -574,7 +582,11 @@
           "secondOnly": 1,
           "neither": 11,
           "denominator": 20,
-          "differencePp": 10.0
+          "differencePp": 10.0,
+          "ci95Pp": {
+            "lower": -10.8964716374,
+            "upper": 29.6409342403
+          }
         }
       ]
     }

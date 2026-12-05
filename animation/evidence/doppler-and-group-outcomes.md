@@ -32,6 +32,26 @@ minutes of rest), yet 2/20 were detected in each condition only. The three
 incomplete visits are outside all paired rows. The first-detection clock does
 not establish a clinical DCS diagnosis or support predictions for other profiles.
 
+### Precision at the final Doppler check
+
+The atlas adds an exploratory 95% confidence interval for each paired difference
+at the scheduled 120-minute check (Wilson score limits with a continuity-corrected
+paired correlation, [Newcombe 1998, method 10, pp. 2639–2642](https://www.site.uottawa.ca/~nat/Courses/csi5388/Newcombe.1998.pdf#page=5)).
+The contrasts share the same 20 completers. The intervals describe the precision
+of each unadjusted comparison separately; period and carryover effects were not
+modeled, and the intervals do not provide simultaneous coverage.
+
+| First minus second rest condition | Cumulative detections | Difference, pp | 95% CI, pp |
+|---|---:|---:|---:|
+| Immediate vs 120 min | 10/20 vs 6/20 | +20 | −0.07 to +37.41 |
+| Immediate vs 60 min | 10/20 vs 8/20 | +10 | −5.69 to +24.54 |
+| 60 vs 120 min | 8/20 vs 6/20 | +10 | −10.90 to +29.64 |
+
+Earlier checks show their matched counts and point estimates. All intervals
+refer to first Doppler detection by the end of the source exposure, a venous
+gas endpoint distinct from symptomatic DCS. The clinical model and evidence
+datasets retain their original inputs and estimates.
+
 Rebuild or verify the aggregate export from `animation/` with
 `python model/export_doppler.py --check`. Run the exporter tests with
 `python -m unittest discover -s tests -p test_export_doppler.py`.

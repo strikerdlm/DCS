@@ -111,10 +111,11 @@ export function createDataExplorer(host: HTMLElement, adapter: Adapter) {
    <details class="dx-paired" id="dx-paired" hidden>
     <summary>Paired Doppler detections</summary>
     <p>First detected by the indicated check. Each contrast compares the same participants across two visits. The difference is the first condition minus the second, in percentage points. This describes Doppler detections, not clinical DCS risk.</p>
+    <p id="dx-paired-ci-note" hidden>The final 120-minute check shows exploratory, per-contrast 95% confidence intervals (Newcombe method 10). These are unadjusted paired estimates for Doppler detection.</p>
     <p id="dx-paired-unobserved" hidden>No Doppler check has been completed.</p>
     <div id="dx-paired-scroll" class="dx-paired-scroll" role="region" aria-label="Paired Doppler results" tabindex="0"><table>
     <caption id="dx-paired-caption"></caption>
-    <thead><tr><th scope="col">Rest conditions compared</th><th scope="col">Both</th><th scope="col">First only</th><th scope="col">Second only</th><th scope="col">Neither</th><th scope="col">Difference (pp)</th></tr></thead>
+    <thead><tr><th scope="col">Rest conditions compared</th><th scope="col">Both</th><th scope="col">First only</th><th scope="col">Second only</th><th scope="col">Neither</th><th scope="col">Difference (pp)</th><th id="dx-paired-ci-head" scope="col" hidden>95% CI (pp)</th></tr></thead>
     <tbody id="dx-paired-rows"></tbody></table></div>
    </details></section>
    <footer class="dx-foot">${authorCredit}</footer></div></section></dialog>`;
@@ -269,6 +270,9 @@ export function createDataExplorer(host: HTMLElement, adapter: Adapter) {
     pairedCheck = check;
     el("dx-paired-unobserved").hidden = check !== null;
     el("dx-paired-scroll").hidden = check === null;
+    const showCi = comparisons?.[0].point.ci95Pp !== undefined;
+    el("dx-paired-ci-head").hidden = !showCi;
+    el("dx-paired-ci-note").hidden = !showCi;
     if (comparisons === null) return;
     el("dx-paired-caption").textContent =
       check + " min at 6.2 psia · " + comparisons[0].point.denominator + " paired participants";
@@ -276,7 +280,9 @@ export function createDataExplorer(host: HTMLElement, adapter: Adapter) {
     el("dx-paired-rows").innerHTML = comparisons.map(({restMin: [first, second], point}) => {
       const diff = (point.differencePp > 0 ? "+" : "") + fmt(point.differencePp);
       const cells = [point.both, point.firstOnly, point.secondOnly, point.neither, diff];
-      return `<tr><th scope="row">${esc(condition(first) + " vs " + condition(second))}</th>${cells.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+      const ci = point.ci95Pp;
+      const interval = ci ? `<td>${ci.lower.toFixed(2)} to ${ci.upper.toFixed(2)}</td>` : "";
+      return `<tr><th scope="row">${esc(condition(first) + " vs " + condition(second))}</th>${cells.map((v) => `<td>${v}</td>`).join("")}${interval}</tr>`;
     }).join("");
   }
   function cursor(t: Trace, x: number) {
