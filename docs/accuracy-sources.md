@@ -13,3 +13,5 @@ The 3RUT source transcription is retained at `legacy/BU_3RUT/3RUT_MBe1/3RUT_Theo
 Split conformal methods require held-out calibration on the final deployed predictor and exchangeability. [Romano, Patterson and Candès, Conformalized Quantile Regression (2019)](https://papers.nips.cc/paper/2019/file/5103c3584b063c431bd1268e9b5e76fb-Paper.pdf) is the primary method reference. Statistical interval coverage on a model grid does not quantify biological uncertainty.
 
 Scenario preset names and contextual NASA/ESA links are background only: they do not validate those illustrative schedules. Configured L×C classifications are not agency-approved mission rules. Device accuracy, clinical outcome validation and operational acceptance require separate evidence.
+
+[Schirato et al. (2026)](dcs-surveillance-2026-12-05.md) provides indirect hyperbaric methodological evidence for separating reference-label agreement from clinical evaluation. It is not a hypobaric clinical cohort or coefficient source.
