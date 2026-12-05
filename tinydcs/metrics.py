@@ -152,3 +152,48 @@ def empirical_coverage(y_true, y_lower, y_upper, nominal=0.95):
         "coverage_wilson_95": bounds,
         "unit": "probability",
     }
+
+
+def aggregate_event_audit(events, exposures, mean_probability, *, independent_exposures=False):
+    """Descriptive O:E from an aggregate; not individual clinical validation.
+
+    The optional exact binomial interval assumes independent, identically
+    distributed Bernoulli outcomes. Omit it when clustering is unknown.
+    """
+    from numbers import Integral, Real
+    from math import isfinite
+
+    if (
+        isinstance(events, bool) or isinstance(exposures, bool)
+        or not isinstance(events, Integral) or not isinstance(exposures, Integral)
+        or exposures <= 0 or not 0 <= events <= exposures
+    ):
+        raise ValueError("valid integer event and exposure counts required")
+    if (
+        isinstance(mean_probability, bool) or not isinstance(mean_probability, Real)
+        or not isfinite(mean_probability) or not 0 <= mean_probability <= 1
+    ):
+        raise ValueError("mean probability must be finite and in [0,1]")
+    if not isinstance(independent_exposures, bool):
+        raise ValueError("independence must be explicitly boolean")
+    events, exposures = int(events), int(exposures)
+    expected = exposures * float(mean_probability)
+    bounds = None
+    if independent_exposures:
+        from scipy.stats import beta
+
+        bounds = [
+            0.0 if events == 0 else float(beta.ppf(0.025, events, exposures - events + 1)),
+            1.0 if events == exposures else float(beta.ppf(0.975, events + 1, exposures - events)),
+        ]
+    return {
+        "events": events,
+        "exposures": exposures,
+        "observed_fraction": events / exposures,
+        "mean_predicted_probability": float(mean_probability),
+        "expected_events": expected,
+        "observed_to_expected": events / expected if expected else None,
+        "iid_binomial_95": bounds,
+        "independent_exposures_assumed": independent_exposures,
+        "interpretation": "aggregate descriptive diagnostic; not individual validation",
+    }

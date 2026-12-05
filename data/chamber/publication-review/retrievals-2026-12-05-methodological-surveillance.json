@@ -1,0 +1,94 @@
+[
+  {
+    "id": "2026-12-05-methodological-surveillance-targeted",
+    "date": "2026-12-05",
+    "provider": "PubMed and publisher sites",
+    "operation": "targeted verification of surveillance leads",
+    "params": {
+      "query": "Four identified DOI/PMID records from December 5 surveillance",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 4,
+    "status": "partial_fulltext_verification",
+    "note": "Four targeted records checked; one complete publisher PDF inspected, three pending. Not a formal database export; no new adjudicated operational cohorts or observations.",
+    "records": [
+      {
+        "id": "42416405",
+        "title": "A gradient-based optimization model for predicting decompression sickness risk",
+        "year": 2026,
+        "doi": "10.3389/fphys.2026.1852640",
+        "pmid": "42416405",
+        "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1852640/pdf",
+        "citation": "Schirato SR, Pieri M, Pelliccia R, Marroni A, Balestra C, Chaui-Berlinck JG. Front Physiol. 2026;17:1852640.",
+        "source_kind": "journal article",
+        "access_status": "verified_publisher_pdf",
+        "physical_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "source_locator": "PDF p. 1 abstract; p. 2 methods; p. 7 Tables 5-6; p. 9 Table 7 and Figure 9; pp. 9-10 limitations.",
+        "verification_note": "Publisher PDF opened as 11 pages; Tables 5 and 7 visually checked. PDF byte digest not obtained. Indirect hyperbaric methodological evidence only; no operational hypobaric cohort or compatible role denominator. No independent human review decision. Novelty provisional: exact DOI search and curation inspection returned no match.",
+        "methodological_summary": {
+          "development_profiles": 924,
+          "development_target": "XVal-He-9 model probabilities (0.023 and 0.04), not independent observed events",
+          "compartments": 5,
+          "mae_probability": 0.00535,
+          "rmse_probability": 0.00694,
+          "test_mae_probability": 0.00531,
+          "test_rmse_probability": 0.00702,
+          "clinical_context": "hyperbaric high-risk dives; repeated diver linkage unresolved",
+          "evaluation_dives": 31,
+          "evaluation_dcs_events": 3,
+          "mean_predicted_probability": 0.0486,
+          "table_7_observed_fraction_reported": 0.0938,
+          "recomputed_observed_fraction": 0.0967741935483871,
+          "observed_expected_ratio": 1.9912385503783354,
+          "clinical_auroc": null,
+          "clinical_brier": null,
+          "clinical_calibration_slope": null,
+          "eligible_hypobaric_fitting": false,
+          "eligible_role_meta_analysis": false
+        }
+      },
+      {
+        "id": "43092008",
+        "title": "From Blisters on Vipers to Nanobubbles in Vessels: A Review of Biological Decompression Bubbles",
+        "year": 2026,
+        "doi": "10.3390/ijms272210387",
+        "pmid": "43092008",
+        "url": "https://www.mdpi.com/1422-0067/27/22/10387",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher and PubMed metadata verified; direct PDF retrieval unsuccessful in this pass. No extraction or eligibility decision."
+      },
+      {
+        "id": "42909981",
+        "title": "Principles, concepts, and perspectives for the improvement of decompression procedures: a Neo-Haldanian approach bridging bubble physics and decompression physiology",
+        "year": 2026,
+        "doi": "10.3389/fphys.2026.1943519",
+        "pmid": "42909981",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42909981/",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher and PubMed metadata verified; direct PDF retrieval unsuccessful in this pass. No extraction or eligibility decision."
+      },
+      {
+        "id": "42793171",
+        "title": "Circulating Bubbles in Decompression Sickness: Pathophysiology and Experimental Models",
+        "year": 2026,
+        "doi": "10.3390/biom16091339",
+        "pmid": "42793171",
+        "url": "https://www.mdpi.com/2218-273X/16/9/1339",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher and PubMed metadata verified; direct PDF retrieval unsuccessful in this pass. No extraction or eligibility decision."
+      }
+    ]
+  }
+]

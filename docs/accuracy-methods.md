@@ -31,3 +31,7 @@ The Eq. 14/15 endpoint is a four-hour, 4.3-psia oxygen, adynamic source-referenc
 Planning rules and scientific applicability are separate. Configured stop conditions remain visible during abstention. Telemetry snapshots cannot retrospectively replace a whole mission workload, and uncalibrated physiological proxies are not converted to risk.
 
 3RUT remains quantitatively disabled: corrected units and solver checks do not resolve the gain/volume convention or replace full source-profile benchmarks. Reproduction and evidence are linked in the [runbook](runbook.md).
+
+## Aggregate clinical reporting
+
+Use `aggregate_event_audit` for event counts, mean predicted probability and descriptive observed-to-expected ratio. Exact binomial intervals require explicit IID assumptions; when repeated-person linkage is absent, leave the interval unavailable. Aggregate results cannot establish individual discrimination or calibration slope. See the [December 2026 evidence audit](dcs-surveillance-2026-12-05.md).
