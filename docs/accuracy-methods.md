@@ -43,3 +43,7 @@ Use the offline `compare_aggregate_events` contract before reporting an observed
 For example, 2 observed events in synthetic exposures A/B/C/D with mean predicted probability 0.50 give 2 expected events and O:E = 1.00. Substituting E for A changes the mean to 0.25 while keeping four units, giving a misleading arithmetic ratio of 2.00. The contract withholds the ratio with `cohort_membership_mismatch`. An order-only permutation preserves the result.
 
 This is an opt-in, descriptive data-alignment check. It relies on source review by the analyst to verify locators and clinical definitions; it does not infer linkage or establish individual discrimination, calibration slope, transportability, or suitability for operational use. See the [December 2026 evidence audit](dcs-surveillance-2026-12-05.md).
+
+## Prospective zero-event precision
+
+See [December 6 surveillance and research precision](dcs-surveillance-2026-12-06.md). Use `python -m tinydcs.protocol_precision --target-risk 0.04` to reproduce the 74 independent event-free exposure benchmark. Assessment defaults to abstention unless fixed-sample IID common risk and complete follow-up are explicitly declared; this is not clinical validation or safety certification.

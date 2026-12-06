@@ -15,3 +15,5 @@ Split conformal methods require held-out calibration on the final deployed predi
 Scenario preset names and contextual NASA/ESA links are background only: they do not validate those illustrative schedules. Configured L×C classifications are not agency-approved mission rules. Device accuracy, clinical outcome validation and operational acceptance require separate evidence.
 
 [Schirato et al. (2026)](dcs-surveillance-2026-12-05.md) provides indirect hyperbaric methodological evidence for separating reference-label agreement from clinical evaluation. It is not a hypobaric clinical cohort or coefficient source.
+
+[NASA OCHMO-TB-037 Rev D and neurological DCI evidence intake](dcs-surveillance-2026-12-06.md) distinguishes the fixed-sample zero-event precision reference from pending manuscript extraction and unverified hyperbaric leads.

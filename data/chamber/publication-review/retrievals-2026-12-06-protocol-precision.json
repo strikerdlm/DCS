@@ -1,0 +1,109 @@
+[
+  {
+    "id": "2026-12-06-protocol-precision-targeted",
+    "date": "2026-12-06",
+    "provider": "NASA NTRS, NASA OCHMO, PubMed, publisher sites and prior surveillance",
+    "operation": "targeted follow-up and evidence registration",
+    "params": {
+      "query": "Eight records from Dec 5 evening and Dec 6 morning surveillance",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 8,
+    "status": "partial_fulltext_verification",
+    "note": "One previously indexed technical brief independently reopened and page visually checked; one earlier bibliographic lead with recovered indexed PDF text, live rendering pending; six additional pending leads. Two previously registered mechanistic leads (Wang and Imbert) remain pending in Dec 5 snapshot; no new acquisition attempt claimed for them. No new adjudicated cohorts, cases or outcome counts.",
+    "records": [
+      {
+        "id": "20260004151",
+        "title": "Recommending an Approach for NASA Toward Neurologic Decompression Illness",
+        "year": 2026,
+        "url": "https://ntrs.nasa.gov/citations/20260004151",
+        "report_number": "20260004151",
+        "citation": "Lam AZ, Sanders RW. Recommending an Approach for NASA Toward Neurologic Decompression Illness. NTRS 20260004151; 2026-07-01.",
+        "source_kind": "thesis/dissertation as classified by NTRS",
+        "pdf_url": "https://ntrs.nasa.gov/api/citations/20260004151/downloads/v2_Neurologic%20Decompression%20Illness.pdf",
+        "access_status": "indexed_pdf_text_recovered_live_render_pending",
+        "physical_page_count": 26,
+        "source_locator": "PDF pp. 1-3 (title and abstract); pp. 5-7 and 10-20 (prior surveillance extraction, detailed page-image confirmation pending); NTRS metadata.",
+        "verification_note": "Public NTRS record and indexed 26-page PDF recovered; live screenshot and later page requests failed on Dec 6. Prior bibliographic lead v1.15, historic_v15_gramen rank 6. Do not register as a new independently verified live PDF or new cohort. No PDF byte hash; no copied file. Journal publication status unconfirmed.",
+        "evidence_role": "case/prognosis and endpoint-design lead; no denominator for incidence",
+        "hypobaric_case_descriptions_reported": 2,
+        "unique_cases_added": 0,
+        "overlap_status": "unresolved with NASA exploration-atmosphere cases; no same-case assertion"
+      },
+      {
+        "id": "ochmo-tb-037-rev-d",
+        "title": "Decompression Sickness (DCS) Risk Mitigation",
+        "year": 2026,
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-037-decompression-sickness.pdf",
+        "report_number": "OCHMO-TB-037 Rev D",
+        "citation": "NASA Office of the Chief Health and Medical Officer. OCHMO-TB-037, Revision D, 2026-10-05.",
+        "source_kind": "technical reference, not a clinical cohort",
+        "access_status": "verified_publisher_pdf",
+        "physical_page_count": 19,
+        "source_locator": "PDF p. 12, Statistical Validation Framework (Bayesian vs Frequentist) of Validating PB Protocols.",
+        "verification_note": "Reopened 19-page NASA PDF and visually verified p. 12. Already indexed as a model reference; no new study. PDF byte hash unavailable.",
+        "frequentist_zero_events_required": 74,
+        "bayesian_reported_exposures": 47,
+        "risk_target_fraction": 0.04,
+        "confidence": 0.95,
+        "bayesian_prior_reproducible": false
+      },
+      {
+        "id": "41914190",
+        "title": "Identification of DCS risk factors in recreational diving: multifactorial model based on the DAN DSL Database 2024",
+        "year": 2026,
+        "doi": "10.5603/imh.108038",
+        "pmid": "41914190",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41914190/",
+        "pdf_url": "https://journals.viamedica.pl/international_maritime_health/article/download/108038/88168",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "PubMed and publisher indexed metadata verified; indexed PDF text recovered in earlier surveillance, but live download not accessible on Dec 6. Indirect hyperbaric lead only; no quantitative clinical extraction admitted. DOI not found in inspected default branches; novelty provisional."
+      },
+      {
+        "id": "42793171",
+        "title": "Circulating Bubbles in Decompression Sickness: Pathophysiology and Experimental Models",
+        "year": 2026,
+        "doi": "10.3390/biom16091339",
+        "pmid": "42793171",
+        "url": "https://www.mdpi.com/2218-273X/16/9/1339",
+        "pdf_url": "https://www.mdpi.com/2218-273X/16/9/1339/pdf",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Previously registered on Dec 5; PubMed and publisher metadata verified; indexed PDF text recovered earlier; publisher PDF failed and PMC PDF returned browser challenge Dec 6. No quantitative extraction admitted."
+      },
+      {
+        "id": "10.5603/imh.112295",
+        "title": "Correspondence concerning the DAN DSL recreational diving risk model (bibliographic title to verify)",
+        "year": 2026,
+        "doi": "10.5603/imh.112295",
+        "url": "https://doi.org/10.5603/imh.112295",
+        "access_status": "metadata_lead_unverified",
+        "verification_note": "Correspondence lead from Dec 6 surveillance; identity and PDF require independent verification."
+      },
+      {
+        "id": "10.5603/imh.114056",
+        "title": "Additional methodological correspondence lead (bibliographic title to verify)",
+        "year": 2026,
+        "doi": "10.5603/imh.114056",
+        "url": "https://doi.org/10.5603/imh.114056",
+        "access_status": "metadata_lead_unverified",
+        "verification_note": "Correspondence lead from Dec 6 surveillance; identity and PDF require independent verification."
+      },
+      {
+        "id": "vellore-asma-2026",
+        "title": "Physiologically Adaptive Perfusion Modeling for Decompression Sickness Risk in Partial Gravity",
+        "year": 2026,
+        "url": "https://bioastro.ucdavis.edu/dcs",
+        "access_status": "conference_lead_pdf_pending",
+        "verification_note": "Conference lead from Dec 6 surveillance; complete report, bibliographic details, and possible overlap require verification."
+      },
+      {
+        "id": "gamble-asma-2026",
+        "title": "Exploring Individual Susceptibility to Decompression Sickness during EVA: A Personalized Medicine Approach",
+        "year": 2026,
+        "url": "https://bioastro.ucdavis.edu/dcs",
+        "access_status": "conference_lead_pdf_pending",
+        "verification_note": "Conference lead from Dec 6 surveillance; complete report, bibliographic details, and possible overlap require verification."
+      }
+    ]
+  }
+]
