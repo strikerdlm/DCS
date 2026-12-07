@@ -1,0 +1,74 @@
+[
+  {
+    "id": "2026-12-07-fac-surveillance-targeted",
+    "date": "2026-12-07",
+    "provider": "Duke Health, ClinicalTrials.gov, registry mirror, Oxford Academic, GitHub code search",
+    "operation": "supplementary verification of two surveillance leads",
+    "params": {
+      "query": "NCT07702539 exercise prebreathe Duke NASA; 10.1093/milmed/usag551 Shih hypobaric; exact repository identifier searches",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 2,
+    "status": "targeted_html_verified",
+    "note": "Targeted follow-up, not a rerun of formal searches. Direct registry text unavailable; institution and secondary registry mirror used. Publisher HTML retrieved, complete PDF and private records not verified. No new eligible DCS incidence or fitting observations, no human screening decisions.",
+    "records": [
+      {
+        "id": "NCT07702539",
+        "title": "NASA Exercise Prebreathe Study",
+        "year": 2026,
+        "type": "trial registration",
+        "url": "https://clinicaltrials.gov/study/NCT07702539",
+        "citation": "Duke University. NASA Exercise Prebreathe Study. ClinicalTrials.gov NCT07702539; Duke protocol PRO00120426.",
+        "access_status": "public_protocol_summary",
+        "verification_note": "Duke institutional study page confirms NCT and IRB identifier, healthy adults 30-60, about one hour of oxygen prebreathing with variable exercise, simulated spacewalk in a hypobaric chamber for about six hours, ultrasound and three experimental visits. Direct registry rendered only a shell; first posted 2026-07-14 and last updated 2026-10-05 from secondary registry mirror. No posted outcome counts verified. Potential participant overlap with NCT06740305 unresolved. Exact repository identifier search returned zero; private reconciliation pending. Prospective evidence lead only.",
+        "source_urls": [
+          "https://es.dukehealth.org/clinical-trials/directory/pro00120426",
+          "https://starfile.org/trials/trial/NCT07702539"
+        ],
+        "publication_date": null,
+        "indexing_date": null,
+        "first_registered": "2026-07-14",
+        "last_registry_update": "2026-10-05",
+        "screening_priority": "high for future acquisition",
+        "population": "Healthy adults aged 30-60",
+        "sample_size": null,
+        "exposure": {
+          "oxygen_prebreathe_minutes_approx": 60,
+          "simulated_eva_hours_approx": 6,
+          "experimental_visits": 3,
+          "pressure_psia": null,
+          "decompression_rate": null
+        },
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "analysis_role": "prospective_registry_lead_only"
+      },
+      {
+        "id": "10.1093/milmed/usag551",
+        "title": "Comparison of Oxygen Saturation and Hypoxia Symptoms in Initial and Refresher Hypobaric Hypoxia Training: A Retrospective Matched Study of Flight Cadets",
+        "year": 2026,
+        "doi": "10.1093/milmed/usag551",
+        "url": "https://academic.oup.com/milmed/advance-article/doi/10.1093/milmed/usag551/9185674",
+        "citation": "Shih MH, Tsai WC, Lai CY, Lin YC. Military Medicine. 2026;usag551. doi:10.1093/milmed/usag551.",
+        "type": "journal article",
+        "access_status": "publisher_html_pdf_unverified",
+        "publication_date": "2026-12-03",
+        "indexing_date": null,
+        "verification_note": "Publisher HTML confirms 188 individually matched flight cadets and 376 records, 25,000 ft and up to six minutes of hypoxia. Table 4 both-session percentages refer to within-person recurrence, not pooled incidence. Apparent inconsistent counts in Table 1 refresher 4.0-4.9 min (244 vs 23.4%) and Table 4 initial dizziness (97 vs 48.4%); preserve printed values and seek correction/PDF before extraction. Clinical DCS and VGE ascertainment unreported; no negative labels inferred. Exact DOI-fragment code search returned zero; private reconciliation pending.",
+        "screening_priority": "supplementary hypoxia methodology",
+        "population": "Military flight cadets",
+        "sample_size": 188,
+        "training_records": 376,
+        "exposure": {
+          "hypoxia_altitude_ft": 25000,
+          "hypoxia_duration_max_min": 6
+        },
+        "clinical_dcs_events": null,
+        "evaluable_dcs_exposures": null,
+        "vge_events": null,
+        "analysis_role": "indirect_symptom_capture_only"
+      }
+    ]
+  }
+]

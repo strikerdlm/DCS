@@ -1,0 +1,74 @@
+[
+  {
+    "id": "2026-12-07-eva-imaging-acquisition-targeted",
+    "date": "2026-12-07",
+    "provider": "NASA NTRS, PubMed, PMC, Consensus, publisher sites and GitHub",
+    "operation": "supplementary targeted acquisition of three leads",
+    "params": {
+      "query": "NTRS 20260002050 / ICES-2026-324; PMID 42990287 / 10.64898/2026.10.26.761998; PMID 42841209 / 10.5603/imh.112305",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 3,
+    "status": "partial_metadata_and_indexed_pdf_text_only",
+    "note": "Three report leads tracked; no live full-text PDF verified, no new fitting or review data. Separate NASA paper and presentation records are related versions of one conference contribution. Novelty provisional pending private catalog and overlap review.",
+    "records": [
+      {
+        "id": "20260002050",
+        "title": "Surface Vehicle Atmospheric Considerations for Moon to Mars Exploration",
+        "year": 2026,
+        "authors": [
+          "Brian K. Alpert",
+          "Logan Kennedy",
+          "L. Daren Welsh",
+          "Adam Young",
+          "Gregory L. Mercer",
+          "Daniel S. Baird"
+        ],
+        "publication_date": "2026-07-13",
+        "report_id": "ICES-2026-324",
+        "url": "https://ntrs.nasa.gov/citations/20260002050",
+        "pdf_candidate": "https://ntrs.nasa.gov/api/citations/20260002050/downloads/ICES-2026-324%20Final.pdf",
+        "source_kind": "conference paper",
+        "access_status": "indexed_pdf_text_live_verification_pending",
+        "verification_note": "NTRS catalog and indexed application/pdf text through printed page 9 and references accessible via #page=1; direct PDF and page-image request failed; local DNS unavailable. Do not treat indexed text as a newly verified PDF, import observations, or infer an availability date from the catalog modification date. Exact report ID, title and NTRS ID checks returned no inventory match. Companion presentation NTRS 20260006059 shares the title and report ID; do not count as a separate clinical cohort. Provisional new bibliographic lead only.",
+        "companion_report": "https://ntrs.nasa.gov/citations/20260006059",
+        "analysis_role": "EVA engineering context; no clinical denominators or validated prediction model extracted"
+      },
+      {
+        "id": "42990287",
+        "title": "Ultrasonic Detection of Venous Gas Emboli and Tissue Gas in Rodents: Toward Imaging Biomarkers for Decompression Stress",
+        "year": 2026,
+        "doi": "10.64898/2026.10.26.761998",
+        "pmid": "42990287",
+        "authors": [
+          "Joshua B. Currens",
+          "Katherine M. Eltz",
+          "Rani S. Sellers",
+          "Emmanuel Dugrenot",
+          "Virginie Papadopoulou"
+        ],
+        "publication_date": "2026-10-28",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42990287/",
+        "source_kind": "preprint",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "PubMed bibliographic identity confirmed. PMC13733937 presented browser challenge; publisher and PMC PDF requests failed. Indirect hyperbaric animal imaging lead only, not human clinical DCS validation. No extraction. Distinct DOI/title from the previously tracked Currens pressure-profile similarity preprint. Exact inventory search returned no match; private reconciliation pending."
+      },
+      {
+        "id": "42841209",
+        "title": "Tissue-specific gradient factors to address undeserved decompression sickness",
+        "year": 2026,
+        "doi": "10.5603/imh.112305",
+        "pmid": "42841209",
+        "authors": [
+          "Sergio Angelini",
+          "Attilio Piacente"
+        ],
+        "publication_date": "2026-10-07",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42841209/",
+        "source_kind": "journal article",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "PubMed bibliographic identity confirmed; DOI landing request failed; no verified complete PDF. Indirect diving model lead; do not transfer gradient factors or use as clinical hypobaric validation. Exact DOI/title search returned no inventory match; private reconciliation pending."
+      }
+    ]
+  }
+]
