@@ -1,0 +1,103 @@
+[
+  {
+    "id": "2026-12-06-evening-acquisition-targeted",
+    "date": "2026-12-06",
+    "provider": "Consensus, PubMed, EBSCO, Sciety, publisher/PMC, GitHub",
+    "operation": "supplementary targeted acquisition and deduplication",
+    "params": {
+      "query": "hypobaric altitude chamber decompression sickness risk prediction spaceflight EVA preoxygenation clinical incidence date:2026-09-2026-12",
+      "counts_toward_formal_identification": false,
+      "consensus_returned_count": 20,
+      "consensus_ordered_dois": [
+        "10.17605/osf.io/tb458",
+        "10.5281/zenodo.23840238",
+        "10.64631/zwpl1887",
+        "10.3357/amhp.6973.2026",
+        "10.3389/fphys.2026.1839091",
+        "10.64898/2026.09.16.752047",
+        "10.18502/cbj.v6i1.22785",
+        "10.3389/fphys.2026.1943519",
+        "10.3390/biom16091339",
+        "10.3389/fphys.2026.1953796",
+        "10.7717/peerj.21770",
+        "10.3389/fpubh.2026.1920845",
+        "10.5603/imh.110113",
+        "10.3389/fpubh.2026.1883321",
+        "10.1186/s12967-026-08937-x",
+        "10.5603/imh.114056",
+        "10.1093/jtm/taag087",
+        "10.48550/arxiv.2610.24216",
+        "10.64898/2026.11.04.764430",
+        "10.3389/fneur.2026.1963563"
+      ],
+      "targeted_records": 5
+    },
+    "reported_total": 5,
+    "status": "metadata_only_pdf_pending",
+    "note": "Five focused acquisition records, including two previously indexed and three provisionally new metadata leads. All direct PDF attempts failed. No new full PDF, eligible clinical cohort, fit or formal decision. Crossref/OpenAlex/Scholar direct access unavailable; Undermind monitoring found zero new additions. Exact-name Drive PDF search returned no results; authoritative byte-level custody exports unavailable. No formal PRISMA counts changed.",
+    "records": [
+      {
+        "id": "10.3357/amhp.6973.2026",
+        "title": "Human Tolerance of Frequent Altitude Decompression",
+        "year": 2026,
+        "doi": "10.3357/amhp.6973.2026",
+        "url": "https://doi.org/10.3357/AMHP.6973.2026",
+        "citation": "Connolly DM, D'Oyly TJ, Edwards VC, Lee VM. Aerosp Med Hum Perform. 2026;97(10):840-849.",
+        "pdf_url": "https://asma.kglmeridian.com/downloadpdf/view/journals/amhp/97/10/article-p840.pdf",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Consensus record fetched; EBSCO bibliographic record corroborates DOI. Publisher PDF failed. Already indexed as connolly26 in v1.2/sources.csv, with earlier publisher HTTP 401 documented in chamber-archive-followup-supplement.md. No new extraction. Cohort overlap and person linkage remain unresolved.",
+        "prior_source": "data/chamber/v1.2/sources.csv#connolly26",
+        "consensus_rank": 4
+      },
+      {
+        "id": "10.64898/2026.09.16.752047",
+        "title": "A quantitative approach to assess similarity between dives under the Buhlmann decompression algorithm constraints",
+        "year": 2026,
+        "doi": "10.64898/2026.09.16.752047",
+        "url": "https://sciety.org/articles/activity/10.64898/2026.09.16.752047",
+        "citation": "Currens JB, Tillmans F, Papadopoulou V. bioRxiv preprint. 2026-09-22.",
+        "pdf_url": "https://www.biorxiv.org/content/10.64898/2026.09.16.752047v1.full.pdf",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Preprint title, author and DOI from Sciety. PDF failed. Potentially new indirect methodology lead for pressure-time profile similarity; no clinical hypobaric outcome extraction or model validation. Exact DOI/code-search and curation checks negative; novelty provisional.",
+        "consensus_rank": 6
+      },
+      {
+        "id": "42670255",
+        "title": "Risk factors for decompression sickness among commercial divers in Qingdao, China - a single-center, retrospective study",
+        "year": 2026,
+        "doi": "10.5603/imh.110113",
+        "pmid": "42670255",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42670255/",
+        "citation": "Zhang L, Wang HJ, Sun Q. Int Marit Health. 2026;77(3):168-174. Early publication 2026-08-31.",
+        "pdf_url": "https://journals.viamedica.pl/international_maritime_health/article/download/110113/91012",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "PubMed metadata and Paperity remote-PDF preview corroborate bibliographic identity. Direct publisher PDF failed. Previously screened title/excerpt at v1.30/search_hits.csv, age_strata_v30_thompson rank 8 (same PDF URL); preserve existing exclusion/triage. Diving case-series severity question, not exposure incidence. No clinical counts or estimates admitted.",
+        "prior_source": "data/chamber/v1.30/search_hits.csv#age_strata_v30_thompson:8",
+        "consensus_rank": 13
+      },
+      {
+        "id": "42995629",
+        "title": "Genetic susceptibility to decompression sickness: molecular mechanisms, genomic advances, and precision prevention strategies",
+        "year": 2026,
+        "doi": "10.1186/s12967-026-08777-9",
+        "pmid": "42995629",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13741556/",
+        "citation": "Zhang Y, Xu J, Ma J, Wang N, Bai Y, Li J, Wang H, Bao X. J Transl Med. 2026;24:1399. Published 2026-08-10 (PubMed).",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1186/s12967-026-08777-9.pdf",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher/PMC HTML and indexed accepted-manuscript preview available; publisher and PMC PDF requests failed. Indirect mechanistic review; no new human hypobaric prognostic data or genetic coefficients admitted. Exact DOI/code-search and curation checks negative; novelty provisional."
+      },
+      {
+        "id": "10.1186/s12967-026-08937-x",
+        "title": "Letter to the Editor regarding Genetic susceptibility to decompression sickness: molecular mechanisms, genomic advances, and precision prevention strategies",
+        "year": 2026,
+        "doi": "10.1186/s12967-026-08937-x",
+        "url": "https://link.springer.com/article/10.1186/s12967-026-08937-x",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1186/s12967-026-08937-x.pdf",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher metadata dated 2026-10-16. Correspondence, not independent outcome evidence; PDF request failed. Linked bibliographically to the review above, not a separate cohort. Exact DOI/code-search and curation checks negative; novelty provisional.",
+        "consensus_rank": 15
+      }
+    ]
+  }
+]
