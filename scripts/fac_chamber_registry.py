@@ -16,6 +16,7 @@ from scripts.build_chamber_database import publish
 
 from tinydcs.eva_contract import ScientificInput
 from tinydcs.exposure import ExposureProfile, ObservedExposureProfile, Pressure, SECONDS_PER_UNIT
+from tinydcs.fac_surveillance import Surveillance
 
 Code = Annotated[str, Field(min_length=1, max_length=120, pattern=r"^[A-Za-z0-9_./:-]+$")]
 Text = Annotated[str, Field(min_length=1, max_length=500, pattern=r"\S")]
@@ -117,9 +118,14 @@ class Snapshot(ScientificInput):
     segments: list[SegmentEvidence] = Field(default_factory=list)
     clinical: list[ClinicalObservation] = Field(default_factory=list)
     doppler: list[DopplerObservation] = Field(default_factory=list)
+    surveillance: Surveillance | None = None
 
     @model_validator(mode="after")
     def check_evidence(self):
+        if self.surveillance is not None:
+            self.surveillance.validate_window(
+                self.start_utc, self.recorded_at_utc, self.planned_as_of_utc
+            )
         if (self.measured_start_pressure is None) != (self.start_pressure_instrument is None):
             raise ValueError("a measured starting pressure requires the measuring instrument")
         if (
@@ -216,7 +222,9 @@ def initialize(path):
 def append(path, raw):
     entry = Snapshot.model_validate_json(raw)
     doc = json.dumps(
-        entry.model_dump(mode="json"),
+        entry.model_dump(
+            mode="json", exclude={"surveillance"} if entry.surveillance is None else None
+        ),
         ensure_ascii=False,
         allow_nan=False,
         sort_keys=True,
@@ -252,8 +260,14 @@ def append(path, raw):
             if entry.revision != previous[2] + 1 or recorded < previous[3]:
                 raise ValueError("append the next revision in chronological order")
             prior = json.loads(previous[4])
+            current = json.loads(doc)
+            prior_surveillance = prior.get("surveillance") or {}
+            current_surveillance = current.get("surveillance") or {}
+            if prior_surveillance.get("aerobic_capacity") != current_surveillance.get(
+                "aerobic_capacity"
+            ):
+                raise ValueError("baseline aerobic capacity is frozen after registration")
             if prior["planned"] is not None:
-                current = json.loads(doc)
                 if any(prior[key] != current[key] for key in ("planned", "planned_as_of_utc")):
                     raise ValueError("the original pre-exposure forecast is frozen")
                 original_segments = [s for s in prior["segments"] if s["history"] == "planned"]
