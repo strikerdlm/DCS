@@ -1,0 +1,53 @@
+[
+  {
+    "id": "2026-12-07-denitrogenation-acquisition-targeted",
+    "date": "2026-12-07",
+    "provider": "PubMed, OpenAlex indexed pages, Consensus, EBSCO catalog, publisher, GitHub",
+    "operation": "supplementary targeted acquisition",
+    "params": {
+      "query": "PMID 41698673 / 10.3357/amhp.6810.2026; PMID 42743562 / 10.28920/dhm56.3.237-244",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 2,
+    "status": "partial_metadata_only",
+    "note": "Two provisional new leads; zero verified PDFs, no new outcome data or eligibility decisions.",
+    "records": [
+      {
+        "id": "41698673",
+        "title": "Modeling Intercapillary Distance as a Regulator of Tissue Denitrogenation Rate",
+        "year": 2026,
+        "doi": "10.3357/amhp.6810.2026",
+        "pmid": "41698673",
+        "authors": [
+          "Todd Dart",
+          "Jeffrey Mock",
+          "Jeremy Beer"
+        ],
+        "publication_date": "2026-03",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41698673/",
+        "source_kind": "journal article",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "PubMed and OpenAlex W7129753118 confirm identity; EBSCO catalog lists institutional access but no complete authorized PDF retrieved; DOI request failed. Exact DOI, title and PMID searches returned no match in both GitHub repositories; private Drive/Zotero custody and full cohort reconciliation not verified. Abstract only; no parameter extraction or clinical validation.",
+        "analysis_role": "Directly relevant mechanistic denitrogenation comparator; pending full text."
+      },
+      {
+        "id": "42743562",
+        "title": "A calculation method for inert gas tension based on a multi-tissue model",
+        "year": 2026,
+        "doi": "10.28920/dhm56.3.237-244",
+        "pmid": "42743562",
+        "authors": [
+          "Shuai Di",
+          "Chumeng Liu",
+          "Jinghua Gu"
+        ],
+        "publication_date": "2026-09-30",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42743562/",
+        "source_kind": "journal article",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher explicitly states a 12-month embargo at https://dhmjournal.com/index.php?catid=2&id=441%3Aabstract-doi-10-28920-dhm56-3-237-244&view=article ; no lawful full PDF acquired. Exact DOI and PMID search negative; broad title hits unrelated legacy code; private holdings not reconciled. No assumed release date or clinical extraction.",
+        "analysis_role": "Indirect hyperbaric mathematical verification comparator; not clinical DCS evidence."
+      }
+    ]
+  }
+]
