@@ -1,0 +1,53 @@
+[
+  {
+    "id": "2026-12-08-susceptibility-imaging-targeted",
+    "date": "2026-12-08",
+    "provider": "Consensus, PubMed, NASA NTRS, indexed OpenAlex, publisher, Undermind, GitHub",
+    "operation": "supplementary targeted acquisition",
+    "params": {
+      "query": "hypobaric altitude decompression sickness prediction model oxygen prebreathing EVA repeated chamber exposure; decompression sickness altitude hypobaric prebreathing chamber EVA nitrogen washout; exact DOI/title/author and identifiers",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 2,
+    "status": "partial_metadata_only",
+    "note": "Two provisionally new indirect leads, zero independently verified PDFs or eligible observations. Consensus: two distinct queries, 20 results each; first query repeated for inspection (20 repeat occurrences). Undermind: 20 deep searches in 17 workspaces, no additions since December 7. Direct Crossref/OpenAlex/Scholar unavailable. DCS PR 299 documents local recovery of three historical case narratives with no denominator; not independently accessed in this run. Existing NASA PFO and Kim/Lee records not duplicated.",
+    "records": [
+      {
+        "id": "10.25016/2541-7487-2026-0-1-65-70",
+        "title": "Predictive resistance modelling for decompression sickness in humans",
+        "year": 2026,
+        "doi": "10.25016/2541-7487-2026-0-1-65-70",
+        "authors": [
+          "A. N. Yatmanov",
+          "Yu. V. Stebeleva"
+        ],
+        "publication_date": "2026-03-29",
+        "url": "https://journals.rcsi.science/1995-4441/article/view/413046",
+        "source_kind": "journal article",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "OpenAlex W7143459643 records the date and OA URL https://mchsros.elpub.ru/jour/article/download/1219/689; publisher Russian PDF route https://journals.rcsi.science/1995-4441/article/view/413046/680216 also failed. Exact DOI, English and Russian titles and author searches in both main branches returned no hits. Open PR 299 concerns historical AsMA case reports, not this article. Private custody and earlier cohort overlap not reconciled; novelty provisional.",
+        "analysis_role": "Indirect hyperbaric susceptibility classifier; outcome is resistance to decompression gas formation, not adjudicated symptomatic hypobaric DCS. No coefficients or performance estimates admitted."
+      },
+      {
+        "id": "43004219",
+        "title": "Hyperbaric exposure in rodents with non-invasive imaging assessment of decompression bubbles: a scoping review",
+        "year": 2026,
+        "doi": "10.1186/s12880-026-02620-9",
+        "pmid": "43004219",
+        "pmcid": "PMC13746760",
+        "authors": [
+          "Joshua B. Currens",
+          "Paul A. Dayton",
+          "Peter Buzzacott",
+          "Virginie Papadopoulou"
+        ],
+        "publication_date": "2026-08-12",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43004219/",
+        "source_kind": "journal article",
+        "access_status": "pdf_verification_pending",
+        "verification_note": "Publisher landing page and PubMed confirm bibliographic identity; Springer PDF https://link.springer.com/content/pdf/10.1186/s12880-026-02620-9.pdf failed and PMC returned browser challenge; PMC PDF route inaccessible. DOI, PMID, PMCID, title and author searches returned no hits in both repositories; overlap with related Currens work and private custody not assessed. Distinct report, not established independent cohort.",
+        "analysis_role": "Indirect animal scoping review of post-decompression imaging and bubble endpoints; no human hypobaric fitting data."
+      }
+    ]
+  }
+]
