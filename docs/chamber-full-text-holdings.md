@@ -1,6 +1,6 @@
-# Library holdings for five pending hypobaric DCS reports
+# Full-text retrieval for five hypobaric DCS reports
 
-Checked 27 November 2026. This is a retrieval handoff for the five PMIDs in the 23 November [targeted access log](https://github.com/strikerdlm/DCS/blob/e0f8e9c95ffe7d03c6feefc74b7149996a1d683d/data/chamber/publication-review/retrievals-2026-11-23-missing-chamber-full-text.json). The links below are citation records and institutional holdings, not full texts. No copy was obtained for any of the five, and no library inquiry, order, payment, or data extraction was made.
+Initial check on 27 November 2026. The 8 December update below records three verified journal originals. The initial retrieval handoff covers the five PMIDs in the 23 November [targeted access log](https://github.com/strikerdlm/DCS/blob/e0f8e9c95ffe7d03c6feefc74b7149996a1d683d/data/chamber/publication-review/retrievals-2026-11-23-missing-chamber-full-text.json). The first table records the citations and holdings leads from the initial check.
 
 | Report to request | Holdings lead | What still needs confirmation |
 | --- | --- | --- |
@@ -40,3 +40,17 @@ If page 359 of the [1998 Ríos Tejada letter](https://pubmed.ncbi.nlm.nih.gov/98
 - **December 1990 chamber profiles.** Search for 低壓艙航空生理訓練與艙航模式之研討 in 中華民國航空醫學會刊, 4(1):59–68, using the Chinese title, date and pages. The institutional bibliography lists Ho then Wen in entry 37 and Wen then Ho in entry 113. Both entries point to the same retrieval target. The original byline and any usable outcomes or denominators still require the article. The title was previously searched under `age_strata_v30_twninetys`. [Entry 37, PDF p. 72](https://wwwndmc.ndmutsgh.edu.tw/files/web/192/file_up/100036/5871/%E8%88%AA%E5%A4%AA%E8%88%87%E5%99%AA%E9%9F%B3%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A%E8%92%90%E9%9B%86.pdf#page=72) · [Entry 113, PDF p. 79](https://wwwndmc.ndmutsgh.edu.tw/files/web/192/file_up/100036/5871/%E8%88%AA%E5%A4%AA%E8%88%87%E5%99%AA%E9%9F%B3%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A%E8%92%90%E9%9B%86.pdf#page=79) · [Prior search](../data/chamber/v1.30/search_runs.csv)
 
 This follow-up added retrieval locators. No original was obtained or ordered.
+
+## Journal originals verified on 8 December 2026
+
+The local AsMA DVD contains three of the five journal originals. Each complete PDF matches the archive SHA-256 inventory and the corresponding existing Zotero attachment. The scans and attachment identifiers are in the local verification log.
+
+| Report | Verified printed pages | What the report contributes |
+| --- | --- | --- |
+| [Dully 1975, PMID 1164359](https://pubmed.ncbi.nlm.nih.gov/1164359/) | 1186–1187, Case History and Discussion | One Navy inside observer with pain during chamber descent and neurological findings documented after the flight. Page 1186 gives 20 minutes of preoxygenation in the profile and later reports adherence to a prescribed 30-minute interval. The actual duration needs clarification. No exposed population is reported. The reference to Furry on p. 1187 supplies context without identifying the case in Furry's series. |
+| [Rudge 1990, PMID 2285404](https://pubmed.ncbi.nlm.nih.gov/2285404/) | 1139, Case Reports 1 and 2 | Two chamber cases of pain-only temporomandibular-joint DCS, one cadet and one technician. In Case 2, pain began after the first exposure and worsened after a second exposure the following day. The narrative provides no exposure denominator. The technical abstract for AD-A220959 describes three cases, with case-level correspondence still unresolved. |
+| [Rudge 1991, PMID 1996934](https://pubmed.ncbi.nlm.nih.gov/1996934/) | 60–61, Case Reports and Discussion | Two selected chamber cases initially mistaken for a viral syndrome, including one explicitly identified chamber technician. The article provides symptom chronology and treatment response. It gives no exposed population or exact case dates. AD-A223880 also describes two cases at abstract level. Possible overlap with the USAFSAM treatment archive cannot be resolved from date range and case count alone. |
+
+The three articles contain case narratives without an exposed risk set. This verification adds no incidence denominator, independent cohort, comparative effect, formal screening decision, appraisal or eligible model observation. Both technical-report originals remain unverified. Keep journal and technical-report counts attached to their versions until the cases can be compared.
+
+Wen's February 1988 survey and the 1998 Ríos Tejada letter remain open. The [UCM record for Ríos Tejada's 1989 dissertation](https://produccioncientifica.ucm.es/documentos/5d1df65029995204f7668381) is a separate retrieval lead. The public abstract identifies chamber exposures in both aircrew and instructors. The original tables, clinical endpoint and any relationship to the 1998 letter remain unverified. [Dialnet lists the dissertation without full text.](https://dialnet.unirioja.es/servlet/tesis?codigo=196944)
