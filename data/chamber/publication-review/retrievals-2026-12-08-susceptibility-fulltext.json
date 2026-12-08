@@ -1,0 +1,93 @@
+[
+  {
+    "id": "2026-12-08-evening-susceptibility-fulltext",
+    "date": "2026-12-08",
+    "provider": "Institutional journal issue PDF, publisher, indexed OpenAlex, PubMed, NASA NTRS, Consensus, Undermind, GitHub",
+    "operation": "supplementary full-text recovery of previously registered lead",
+    "params": {
+      "query": "Predictive resistance modelling for decompression sickness in humans; DOI 10.25016/2541-7487-2026-0-1-65-70",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "partial_fulltext_verification",
+    "note": "One previously registered report recovered via issue PDF. No new distinct reports in this snapshot, no independent hypobaric cohort, no formal human decisions, no clinical fitting rows. Direct Crossref/OpenAlex API/Scholar attempts failed; Undermind reported no additions across 20 monitored searches in 17 workspaces. Other pending acquisitions remain pending.",
+    "records": [
+      {
+        "id": "10.25016/2541-7487-2026-0-1-65-70",
+        "title": "Predictive resistance modelling for decompression sickness in humans",
+        "year": 2026,
+        "doi": "10.25016/2541-7487-2026-0-1-65-70",
+        "authors": [
+          "A. N. Yatmanov",
+          "Yu. V. Stebeleva"
+        ],
+        "publication_date": "2026-03-29",
+        "url": "https://nrcerm.ru/files/gurnalMBP/zhurn_01-2026.pdf#page=65",
+        "source_kind": "journal article",
+        "access_status": "verified_publisher_pdf",
+        "source_locator": "Printed pp. 65-70 (Russian article pp. 65-68, English abstract and references pp. 69-70); methods and Table 1 p. 66; Tables 2-3 and classifier p. 67; p. 68 discussion/conclusion.",
+        "verification_note": "Complete article text accessed within issuing institution's journal issue PDF (application/pdf), including final references; printed p. 67 rendered and Tables 2-3 checked. Other requested page renders failed. Binary bytes not retained, no digest or redistribution rights established. Date from OpenAlex W7143459643; issue imprint released 2026-03-27. Previously pending in morning retrieval; not a new report or proven new availability.",
+        "analysis_role": "Indirect hyperbaric surrogate classifier; no new hypobaric fitting observations or human review decisions.",
+        "methodological_summary": {
+          "development": {
+            "environment": "hyperbaric_diving",
+            "endpoint": "ultrasound-defined resistance to intravascular gas formation (moderate versus resistant), not symptomatic clinical DCS",
+            "n_participants": 38,
+            "n_male": 38,
+            "age_year_range": [
+              20,
+              38
+            ],
+            "n_chamber_tests": 38,
+            "n_clinical_dcs_events": null,
+            "moderate_resistance": 8,
+            "resistant": 30,
+            "exposure": "Air, compression over 7 min to reported 0.4 MPa / 30 m water depth, 60 min at pressure, 63 min decompression; no oxygen prebreathe or exercise protocol reported.",
+            "method": "Mann-Whitney comparisons and linear discriminant analysis, four predictors: age, integrated well-being/activity/mood score (SAN), minimum RR interval from 5-min ECG, state anxiety.",
+            "wilks_lambda": 0.264,
+            "global_p_upper_bound": 0.001,
+            "rr_min_exclusion_p": 0.03,
+            "validation": "Apparent classification on development sample; no documented resampling or independent cohort.",
+            "clinical_auroc": null,
+            "clinical_brier": null,
+            "clinical_calibration_slope": null,
+            "clinical_calibration_intercept": null
+          },
+          "evaluation": {
+            "endpoint": "ultrasound-defined resistance to intravascular gas formation (moderate versus resistant), not symptomatic clinical DCS",
+            "actual_moderate": 8,
+            "actual_resistant": 30,
+            "true_moderate_predicted_moderate": 6,
+            "true_moderate_predicted_resistant": 2,
+            "true_resistant_predicted_moderate": 4,
+            "true_resistant_predicted_resistant": 26,
+            "accuracy": 0.8421052631578947,
+            "sensitivity_moderate": 0.75,
+            "specificity": 0.8666666666666667,
+            "majority_class_accuracy": 0.7894736842105263,
+            "exact_95ci_accuracy": [
+              0.687466391708091,
+              0.9397702720826926
+            ],
+            "exact_95ci_sensitivity": [
+              0.3491442055871758,
+              0.9681459737500557
+            ],
+            "exact_95ci_specificity": [
+              0.6927816497238732,
+              0.9624465036616628
+            ],
+            "ci_note": "Recomputed Clopper-Pearson intervals from Table 3; descriptive apparent metrics, not validation estimates. No reported intervals."
+          },
+          "limitations": "High concern: 8 minority outcomes, 4 selected predictors, apparent evaluation only; no clinical incidence or calibration. Table 2 age and SAN directions conflict with the abstract/discussion: printed moderate vs resistant means age 24.5 vs 30.2 years and SAN 18.9 vs 15.4. RRmin is not RMSSD or SDNN. Earlier Levchenko/Nazarov/Yatmanov 2019 and 2020 related reports require cohort reconciliation. No source-backed participant linkage. No quantitative transfer to Bogotá Type IV-A.",
+          "eligibility": {
+            "clinical_hypobaric_training": false,
+            "clinical_hypobaric_validation": false,
+            "systematic_review_role_meta_analysis": false,
+            "coefficient_transfer": false
+          }
+        }
+      }
+    ]
+  }
+]
