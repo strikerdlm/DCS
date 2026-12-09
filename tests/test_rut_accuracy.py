@@ -56,3 +56,21 @@ def test_unstable_recursion_is_rejected_and_stage_state_restored():
     with pytest.raises(NumericalReconciliationError):
         model.run_profile([ProfileSegment(5, .37, 1, 0, .3)], dt_min=.5)
     assert model.state is initial
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"sigma_surface_tension_dyne_per_cm": -0.01},
+    {"sigma_c_factor": -1},
+])
+def test_negative_surface_tension_is_rejected(kwargs):
+    from mechanistic.rut_mbe1 import ModelParameters
+    with pytest.raises(ValueError, match="surface tension"):
+        ModelParameters(**kwargs)
+
+
+def test_resting_undersaturated_tissue_does_not_recruit_free_bubbles():
+    model = RutMbe1Model()
+    initial = model.initialize_state(p_amb_atm=1.0, fio2=0.21, fin2=0.79)
+    assert initial.pt_n2_atm + initial.pt_o2_atm + model.params.p_infty_atm < 1.0
+    history = model.run_profile([ProfileSegment(0.05, 1.0, 0.21, 0.79, 0.0)], dt_min=0.01)
+    assert all(state.n_b == 0 and state.n_b_max == 0 for state in history)
