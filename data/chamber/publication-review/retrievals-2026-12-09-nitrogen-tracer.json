@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2026-12-09-nitrogen-tracer-targeted",
+    "date": "2026-12-09",
+    "provider": "Consensus; PubMed; publisher PDF index; University of Basel repository; GitHub",
+    "operation": "supplementary targeted acquisition",
+    "params": {
+      "query": "altitude decompression sickness hypobaric chamber aviation EVA prediction risk nitrogen kinetics year:2025-2026; Using 13N2 and PET nitrogen gas kinetics PDF; exact DOI, PMID, title and author repository searches",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "partial_metadata_only",
+    "note": "Consensus returned 20 records; repeated identical search for title-level inspection, not an additional 20 distinct records. Undermind: no additions in 20 monitored searches in 17 workspaces since 2026-12-08. Direct Crossref, OpenAlex and Scholar requests failed DNS. Previous Marroni and Alpert PDF routes failed. One older provisional methodological lead, not verified newly available, no clinical eligibility or model change.",
+    "records": [
+      {
+        "id": "40236826",
+        "title": "Using 13N2 and PET to track in vivo nitrogen gas kinetics during normobaric conditions",
+        "year": 2025,
+        "doi": "10.3389/fphys.2025.1556478",
+        "pmid": "40236826",
+        "pmcid": "PMC11996788",
+        "authors": [
+          "Edward T. Ashworth",
+          "Ryotaro Ogawa",
+          "David R. Vera",
+          "Peter Lindholm"
+        ],
+        "publication_date": "2025-04-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40236826/",
+        "source_kind": "journal article",
+        "access_status": "indexed_pdf_text_recovered_pdf_verification_pending",
+        "source_urls": [
+          "https://public-pages-files-2025.frontiersin.org/journals/physiology/articles/10.3389/fphys.2025.1556478/pdf",
+          "https://edoc.unibas.ch/entities/publication/36576d59-f74d-42ff-9edc-58d10aa391b4"
+        ],
+        "verification_note": "Publisher index returned 7 PDF pages; screenshot attempts for pages 4, 5 and 7 failed. Original binary not verified or retained. Exact DOI, PMID, title and author searches returned no hits in both main branches; private custody and related 2024 experimental overlap not reconciled. Not a new publication or verified new availability.",
+        "analysis_role": "Indirect normobaric animal tracer-method feasibility, not a human hypobaric clinical prognostic model. No clinical events, denominator pairs, VGE observations, fitted coefficients or tissue half-times admitted.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
