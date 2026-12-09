@@ -135,3 +135,40 @@ test("invalid pressure, times, parameters and undefined tissue data fail explici
   );
   assert.throws(() => seedBubbleAt(profiles[0], -1), RangeError);
 });
+
+test("signed Laplace barrier across undersaturation, saturation and supersaturation", () => {
+  const ambientPa = 100000;
+  const barrierPa = (2 * p.surfaceTensionNPerM) / p.initialRadiusM;
+  for (const nitrogen of [95000, ambientPa, ambientPa + barrierPa / 2]) {
+    const f = createSeedTrajectory([leg(10, ambientPa, ambientPa, nitrogen)]);
+    const state = f(10);
+    assert.equal(state.phase, "sheltered");
+    assert.equal(state.releaseMin, null);
+    assert.equal(state.gasMol, null);
+    near(state.radiusUm, p.initialRadiusM * 1e6, 1e-12);
+  }
+  const critical = createSeedTrajectory([leg(10, ambientPa, ambientPa, ambientPa + barrierPa)]);
+  const atCritical = critical(10);
+  near(atCritical.laplaceKpa, 6, 1e-9);
+  near(atCritical.gradientKpa, 0, 1e-9);
+  near(atCritical.radiusUm, p.initialRadiusM * 1e6, 1e-8);
+  assert.equal(atCritical.releaseMin, 0);
+  const above = createSeedTrajectory([leg(10, ambientPa, ambientPa, ambientPa + barrierPa + 1000)]);
+  assert.equal(above(0).phase, "growing");
+  assert.ok(above(0).gradientKpa > 0);
+  assert.ok(above(0).diffusionUmPerSec > 0);
+  assert.ok(above(1).radiusUm > p.initialRadiusM * 1e6);
+});
+
+test("released free sphere has outward diffusion at constant pressure in undersaturated tissue", () => {
+  const f = createSeedTrajectory([
+    leg(1, 100000, 100000, 120000),
+    leg(10, 100000, 100000, 95000),
+  ], {}, 0.1);
+  const after = f(1.01);
+  assert.ok(after.laplaceKpa > 0);
+  assert.ok(after.gradientKpa < 0);
+  assert.ok(after.diffusionUmPerSec < 0);
+  near(after.pressureUmPerSec, 0, 1e-12);
+  assert.equal(after.phase, "shrinking");
+});

@@ -29,6 +29,8 @@ import math
 from dataclasses import dataclass, field, fields, replace
 from typing import List, Optional, Sequence
 
+from .bubble_physics import laplace_overpressure
+
 
 class NumericalReconciliationError(RuntimeError):
     """The exploratory recursion failed physical/numerical checks."""
@@ -167,6 +169,8 @@ class ModelParameters:
         # Basic validation
         if not all(math.isfinite(getattr(self, item.name)) for item in fields(self) if item.init):
             raise ValueError("model parameters must be finite")
+        if self.sigma_surface_tension_dyne_per_cm < 0 or self.sigma_c_factor < 0:
+            raise ValueError("surface tension and critical tension factor must be nonnegative")
         if self.rq <= 0:
             raise ValueError("rq must be > 0")
         if self.lambda_cm_inv <= 0:
@@ -519,7 +523,7 @@ class RutMbe1Model:
                             raise NumericalReconciliationError("nonfinite state")
                         if candidate.n_b > 0:
                             gas = candidate.pb_n2_atm + candidate.pb_o2_atm
-                            mechanical = pressure-self.params.p_infty_atm + 2*self.params.sigma_hat_atm/candidate.r_hat + self.params.m_bar_atm*candidate.r_hat**3
+                            mechanical = pressure-self.params.p_infty_atm + laplace_overpressure(self.params.sigma_hat_atm, candidate.r_hat) + self.params.m_bar_atm*candidate.r_hat**3
                             if abs(gas-mechanical) > 1e-4*max(abs(mechanical), .01):
                                 raise NumericalReconciliationError("bubble pressure closure failed")
                             if start_pressure == seg.p_amb_atm and candidate.r_hat > self.state.r_hat and gas > candidate.pt_n2_atm+candidate.pt_o2_atm+1e-5:
@@ -585,6 +589,8 @@ class RutMbe1Model:
         if denom_beta > 0.0:
             beta_f_hat_n = beta_ex_n * (2.0 * p.sigma_c_hat_atm * p.beta0_hat) / denom_beta  # (C.6)
 
+        # C.7 is signed supersaturation, including tissue O2/N2 and fixed CO2/H2O.
+        # Recruitment requires positive excess; do not use abs(p_ss_n).
         p_ss_n = (sum_pt_n + p.p_infty_atm) - s.p_amb_atm  # (C.7)
 
         n_b_max = s.n_b_max
@@ -611,7 +617,7 @@ class RutMbe1Model:
             if sum_pt_n > 1e-12:
                 frac_n2 = s.pt_n2_atm / sum_pt_n
                 frac_o2 = s.pt_o2_atm / sum_pt_n
-            p_total = (s.p_amb_atm - p.p_infty_atm) + (2.0 * p.sigma_hat_atm / r_hat_min_n) + (p.m_bar_atm * (r_hat_min_n**3))
+            p_total = (s.p_amb_atm - p.p_infty_atm) + laplace_overpressure(p.sigma_hat_atm, r_hat_min_n) + (p.m_bar_atm * (r_hat_min_n**3))
             p_total = max(p_total, 0.0)
             x_hat_o_n2 = (p_total * frac_n2) * (r_hat_min_n**3)
             x_hat_o_o2 = (p_total * frac_o2) * (r_hat_min_n**3)
@@ -653,7 +659,7 @@ class RutMbe1Model:
             B_o2 = 0.5 * ((2.0 * a_o2 - b_o2 + a_o2 * b_o2) * s.pt_o2_atm + (a_o2 + b_o2) * (1.0 - a_o2) * pb_o2_n)
 
             p_prime_amb_np1 = p_amb_np1 - p.p_infty_atm
-            term_2sigma = 2.0 * p.sigma_hat_atm / r_hat_n
+            term_2sigma = laplace_overpressure(p.sigma_hat_atm, r_hat_n)
             term_mr3 = p.m_bar_atm * (r_hat_n**3)
 
             num_dr = (A_n2 + A_o2) - (p_prime_amb_np1 + term_2sigma + term_mr3)

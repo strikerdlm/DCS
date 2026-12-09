@@ -1,0 +1,43 @@
+[
+  {
+    "id": "2026-12-09-young-laplace-source-verification",
+    "date": "2026-12-09",
+    "provider": "PubMed; Frontiers publisher HTML; GitHub code search",
+    "operation": "supplementary targeted mechanistic equation verification",
+    "params": {
+      "query": "10.3389/fphys.2026.2051990; 10.3389/fphys.2019.00807; 10.3389/fphys.2026.1943519; exact DOI-fragment repository search",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "publisher_html_verified",
+    "note": "PubMed and publisher HTML verify commentary and equations. Original 2019 article inspected; 2026 review linked by Doolette and identified in prior search snapshots. Exact repository DOI-fragment search returned zero for commentary; private reconciliation pending. Indexing date and complete PDF unverified. Supplementary discovery only; no new cohort, clinical outcome, formal PRISMA decision or model fitting observation.",
+    "records": [
+      {
+        "id": "43134517",
+        "title": "Commentary: Static metabolic bubbles as precursors of vascular gas emboli during divers' decompression: a hypothesis explaining bubbling variability",
+        "year": 2026,
+        "doi": "10.3389/fphys.2026.2051990",
+        "pmid": "43134517",
+        "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2051990/full",
+        "citation": "Doolette DJ. Front Physiol. 2026;17:2051990. Published 2026-11-19.",
+        "type": [
+          "Journal Article",
+          "Comment"
+        ],
+        "publication_date": "2026-11-19",
+        "indexing_date": null,
+        "access_status": "publisher_html_verified_pdf_unverified",
+        "source_urls": [
+          "https://pubmed.ncbi.nlm.nih.gov/43134517/",
+          "https://doi.org/10.3389/fphys.2019.00807",
+          "https://doi.org/10.3389/fphys.2026.1943519"
+        ],
+        "verification_note": "Doolette Eqs. 2-4: free convex spherical bubble internal pressure minus external liquid pressure equals positive 2*gamma/r. With positive oxygen window (ambient minus total dissolved gas tension), the formal radius is negative; no positive finite spherical solution. Distinguish protected concave nuclei and elastic media. Current active 3RUT mechanical closure and animation already use positive Laplace overpressure. No clinical data.",
+        "analysis_role": "indirect_mathematical_commentary_only",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
