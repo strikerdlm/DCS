@@ -1,0 +1,41 @@
+[
+  {
+    "id": "2026-12-10-vge-scale-targeted",
+    "date": "2026-12-10",
+    "provider": "Consensus; OpenAlex; journal; institutional PDF index; GitHub",
+    "operation": "supplementary targeted acquisition",
+    "params": {
+      "query": "Decompression venous gas formation intensity scale; 10.25016/2541-7487-2024-0-4-95-101; Klenkov; Palenyi",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "partial_metadata_only",
+    "note": "Consensus returned 20 records from hypobaric altitude decompression sickness prediction risk model EVA prebreathing repeated exposures venous gas emboli year:2025-2026. Undermind reported no additions in 20 searches across 17 workspaces since 2026-12-09. Focused older methodological lead only; no formal screening or clinical evidence changes.",
+    "records": [
+      {
+        "id": "W4406615000",
+        "title": "Decompression venous gas formation intensity scale",
+        "year": 2024,
+        "doi": "10.25016/2541-7487-2024-0-4-95-101",
+        "authors": [
+          "I.R. Klenkov",
+          "S.R. Palenyi",
+          "S.A. Bychkov"
+        ],
+        "publication_date": "2024-12-30",
+        "url": "https://journals.rcsi.science/1995-4441/article/view/278870",
+        "source_kind": "journal article",
+        "access_status": "indexed_pdf_text_recovered_pdf_verification_pending",
+        "source_urls": [
+          "https://nrcerm.ru/files/gurnalMBP/4_2024_med_biol.pdf#page=95",
+          "https://openalex.org/W4406615000"
+        ],
+        "verification_note": "Institutional issue index lists printed pages 95-101 (PDF indices 94-100); text reaches final references. Issue imprint release 2024-12-30; OpenAlex metadata dates 2025-01-19. No new availability date established. PDF screenshot at index 96 failed, original binary retrieval failed DNS; standalone PDF route failed. Exact DOI and author searches across both repositories found no matching records; title search returned generic legacy hits. Shared institution/protocol with Yatmanov and Stebeleva requires overlap reconciliation. Private archive custody not checked.",
+        "analysis_role": "Indirect hyperbaric post-exposure VGE measurement methodology; not pre-exposure clinical prediction. No imported thresholds or coefficients, no clinical fitting or validation rows.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
