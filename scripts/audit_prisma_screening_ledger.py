@@ -87,7 +87,7 @@ def audit(db, flow):
     # inclusion or evidence that the reviewers acted independently.
     def stage_summary(stage_votes):
         return {
-            "reports_with_votes": len(stage_votes),
+            "reports_with_unambiguous_votes": len(stage_votes),
             "reports_with_two_definitive_votes": sum(
                 sum(v in ("include", "exclude") for v in reviewers.values()) >= 2
                 for reviewers in stage_votes.values()
