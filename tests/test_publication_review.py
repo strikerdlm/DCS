@@ -3,6 +3,7 @@ import sqlite3
 
 import pytest
 
+from scripts.audit_prisma_screening_ledger import FLOW, audit
 from scripts.build_chamber_database import build
 
 
@@ -13,6 +14,12 @@ def test_publication_register_build(tmp_path):
     with sqlite3.connect(path) as db:
         assert db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
+        ledger = audit(db, json.loads(FLOW.read_text(encoding="utf-8")))
+        assert ledger["status"] == "LEDGER_COUNTS_MATCH"
+        assert ledger["formal_occurrences"] == 3878
+        assert ledger["provisional_formal_reports"] == 2842
+        assert ledger["current_formal_occurrence_vote_rows"] == 0
+        assert ledger["publication_release"] == "HUMAN_ADJUDICATION_REQUIRED"
         # Cover each formal report once, even when independent provider hits repeat.
         assert db.execute("""
             WITH formal AS (
