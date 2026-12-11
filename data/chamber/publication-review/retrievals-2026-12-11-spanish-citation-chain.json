@@ -1,0 +1,78 @@
+[
+  {
+    "id": "2026-12-11-spanish-citation-chain",
+    "date": "2026-12-11",
+    "provider": "Spanish Ministry of Defence Virtual Library and Publications; Universidad Complutense de Madrid; GitHub",
+    "operation": "supplementary citation chaining",
+    "params": {
+      "query": "Velamazán Perdomo 1993 desnitrogenización; Ríos Tejada dissertation date; Gray NRC-CAM-258; Li Lu May 1990 AsMA proceedings pagination",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "full_text_public",
+    "note": "One 1993 narrative review inspected in the public official scan, not a new publication. The linked thesis, Gray report and Li–Lu abstract are not counted as retrieved originals. No PDF was added to the repository. Exact surname, scan identifier and washout-title fragments were checked in GitHub code search; private holdings were not rechecked.",
+    "records": [
+      {
+        "id": "defensa:343603",
+        "title": "Prevención de la enfermedad descompresiva: Métodos para reducir el tiempo de desnitrogenización",
+        "year": 1993,
+        "journal": "Medicina Militar",
+        "volume": "49",
+        "issue": "2",
+        "pages": "191–193",
+        "authors": [
+          "V. Velamazán Perdomo",
+          "C. Velasco Díaz",
+          "J. Azofra García",
+          "F. Ríos Tejada",
+          "C. Alonso Rodríguez",
+          "J. B. del Valle Garrido",
+          "J. J. Cantón Romero",
+          "J. M. Sieiro Enríquez"
+        ],
+        "doi": null,
+        "pmid": null,
+        "url": "https://bibliotecavirtual.defensa.gob.es/BVMDefensa/es/catalogo_imagenes/grupo.do?path=343603",
+        "source_urls": [
+          "https://bibliotecavirtual.defensa.gob.es/BVMDefensa/es/catalogo_imagenes/grupo.do?path=343603",
+          "https://publicaciones.defensa.gob.es/media/downloadable/files/links/r/s/rsm_49_2.pdf#page=68",
+          "https://publicaciones.defensa.gob.es/media/downloadable/files/links/r/s/rsm_49_2.pdf#page=70"
+        ],
+        "source_kind": "narrative review",
+        "access_status": "full_text_public",
+        "verification_note": "Official article scan pp. 1–3 = printed pp. 191–193; issue PDF pp. 68–70. Use printed article author order. Tables I–II summarize symptoms and historical practices; Figure 1 is not an original cohort result. Historical discussion is not current operational guidance.",
+        "analysis_role": "Background and citation chaining only for the systematic review; no primary population, risk set, ascertainment window, or eligible clinical DCS effect. No exposure history, participant linkage, adjudicated outcome, or scorable model stratum from this publication. The Li–Lu washout comparison is reported second-hand as an expired-gas endpoint, not clinical DCS or a calibration input.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "citation_links": [
+          {
+            "locator": "p. 193, ref. 1",
+            "target": "Francisco Ríos Tejada, Modificaciones fisiopatológicas y psicológicas en la altitud y su significado en medicina aeronáutica",
+            "canonical_url": "https://produccioncientifica.ucm.es/documentos/5d1df65029995204f7668381",
+            "cited_year": 1988,
+            "institutional_defense_year": 1989,
+            "verification_note": "Same author and title; preserve 1988 as cited-year search alias. Not evidence of a second thesis/cohort or the 1998 letter. No original tables retrieved."
+          },
+          {
+            "locator": "p. 193, ref. 5",
+            "target": "Gray NRC-CAM-258",
+            "cited_year": 1944,
+            "canonical_url": "https://ntrs.nasa.gov/api/citations/19670013549/downloads/19670013549.pdf#page=127",
+            "verification_note": "Cites Gray with a spelling variant and generic USAFSAM attribution, no report number. Corroborates citation trail, not holdings, study independence or an original copy."
+          },
+          {
+            "locator": "p. 193, ref. 8; discussion pp. 192–193",
+            "target": "Li QZ and Lu ZH, Nitrogen washout at 5500 m. for Physiological Training of aviators",
+            "cited_year": 1990,
+            "journal": "Aviation, Space, and Environmental Medicine",
+            "volume": "61",
+            "issue": "5",
+            "cited_page": 482,
+            "verification_note": "Secondary bibliography prints p. 482; another index places it on p. 481. Check both pages against the May AsMA issue, extracting only the exact primary locator, design and measurement if found. Abstract page, sample size, and design unverified; no original retrieved."
+          }
+        ]
+      }
+    ]
+  }
+]

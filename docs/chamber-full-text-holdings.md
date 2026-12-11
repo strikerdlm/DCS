@@ -64,3 +64,13 @@ Roth's NASA SP-117 bibliography identifies John S. Gray's *Effect of Denitrogena
 Yale's Fulton Papers (MS 1236), box 236, folders 624–625, list a scattered range of reports numbered 245–472. Holding NRC-CAM-258 is unconfirmed. NLM lists the 1944 Subcommittee on Decompression Sickness folder (Fulton Papers, MS C 603, box 11, folder 16, digital record 101085500X796). The digital viewer could not load its manifest on 9 December, so the contents could not be checked for this report. [Yale finding aid, p. 104](https://ead-pdfs.library.yale.edu/4468.pdf#page=104) · [NLM folder description](https://findingaids.nlm.nih.gov/repositories/4/archival_objects/61477)
 
 This is a retrieval lead. If the original becomes available, compare its exposure dates, groups, protocols and endpoint definitions with Gray Projects 164 and 227, CAM-315, and Gray, Mahady and Masland's 1946 paper before assigning any study or cohort. Pending that comparison, the evidence register, denominators and model inputs have no additions from this lead. [Existing Gray intake and overlap log](../data/chamber/v1.11/overlap.csv)
+
+## Spanish citation chain, 11 December 2026
+
+[Velamazán Perdomo et al. (1993), *Medicina Militar* 49(2):191–193](https://bibliotecavirtual.defensa.gob.es/BVMDefensa/es/catalogo_imagenes/grupo.do?path=343603) is a narrative review, not an independent clinical cohort. The [printed bibliography, p. 193 (issue PDF p. 70)](https://publicaciones.defensa.gob.es/media/downloadable/files/links/r/s/rsm_49_2.pdf#page=70) contributes three lookup details:
+
+- **Ríos Tejada thesis, ref. 1:** The citation gives 1988 for the exact title whose [UCM record](https://produccioncientifica.ucm.es/documentos/5d1df65029995204f7668381) gives a 1989 defense. Keep both as retrieval labels for the same target unless original copies show otherwise. This does not identify a second cohort or resolve the 1998 letter.
+- **Gray, ref. 5:** Same 1944 work as NRC-CAM-258, with a variant spelling and no report number in the Spanish citation. No new holding, copy or overlap decision.
+- **Li and Lu, ref. 8:** May 1990 AsMA proceedings, *Aviation, Space, and Environmental Medicine* 61(5); the review cites p. 482 and a secondary index lists p. 481. Check pp. 481–482 once in the authorized issue. The secondary discussion describes expired nitrogen, not symptomatic DCS. No primary design, sample or effect was extracted.
+
+This [single supplementary retrieval record](../data/chamber/publication-review/retrievals-2026-12-11-spanish-citation-chain.json) does not alter Wen's priority, formal screening, case counts, denominator eligibility, appraisals or model inputs.
