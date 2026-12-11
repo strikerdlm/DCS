@@ -1,0 +1,98 @@
+[
+  {
+    "id": "2026-12-10-evening-biomarker-companions",
+    "date": "2026-12-10",
+    "provider": "PubMed; Hull institutional repository; OpenAlex indexed records; GitHub",
+    "operation": "supplementary targeted acquisition",
+    "params": {
+      "query": "Connolly frequent altitude decompression; Early Human Pathophysiological Responses; Brain and Lung Biomarker Responses; Coagulation Profiles in Humans Exposed to Exertional Hypobaric Decompression Stress",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 3,
+    "status": "partial_metadata_only",
+    "note": "Three older companion reports identified; likely overlapping existing connolly23 experimental cohort. No claim of newly published evidence or new independent cohort. Consensus October-December query returned 20 records; Undermind no additions in 20 searches across 17 workspaces on or after 2026-12-10. Crossref/OpenAlex API and Google Scholar requests inaccessible. Prior Klenkov issue PDF rendering again failed. No formal human screening decisions changed.",
+    "records": [
+      {
+        "source_kind": "journal article",
+        "access_status": "indexed_pdf_text_recovered_pdf_verification_pending",
+        "analysis_role": "Direct hypobaric experimental biomarker companion report, not an independent clinical DCS prediction cohort; post-exposure biomarkers are not baseline predictors. No clinical observations imported.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "id": "pmid:37726900",
+        "title": "Early Human Pathophysiological Responses to Exertional Hypobaric Decompression Stress",
+        "year": 2023,
+        "doi": "10.3357/amhp.6247.2023",
+        "authors": [
+          "Desmond M. Connolly",
+          "Leigh A. Madden",
+          "Victoria C. Edwards",
+          "Timothy J. D'Oyly",
+          "Stephen D. R. Harridge",
+          "Thomas G. Smith",
+          "Vivienne M. Lee"
+        ],
+        "publication_date": "2023-10-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37726900/",
+        "source_urls": [
+          "https://hull-repository.worktribe.com/output/4337322",
+          "https://hull-repository.worktribe.com/OutputFile/4337333#page=1"
+        ],
+        "verification_note": "Institutional record lists publicly available date 2024-10-02; not newly available in December 2026. Indexed accepted manuscript Introduction and reference 6 link to existing connolly23 (10.3357/amhp.6231.2023). PDF page image and direct binary retrieval failed; no full-text extraction admitted. Exact DOI, PMID and title searches across both repositories negative; private holdings not reconciled."
+      },
+      {
+        "source_kind": "journal article",
+        "access_status": "indexed_pdf_text_recovered_pdf_verification_pending",
+        "analysis_role": "Direct hypobaric experimental biomarker companion report, not an independent clinical DCS prediction cohort; post-exposure biomarkers are not baseline predictors. No clinical observations imported.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "id": "pmid:39169490",
+        "title": "Brain and Lung Biomarker Responses to Hyperoxic Hypobaric Decompression",
+        "year": 2024,
+        "doi": "10.3357/amhp.6391.2024",
+        "authors": [
+          "Desmond M. Connolly",
+          "Leigh A. Madden",
+          "Victoria C. Edwards",
+          "Vivienne M. Lee"
+        ],
+        "publication_date": "2024-09-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39169490/",
+        "source_urls": [
+          "https://hull-repository.worktribe.com/output/4673162",
+          "https://hull-repository.worktribe.com/file/4673162/1/Accepted%20manuscript#page=1",
+          "https://openalex.org/W4401773609"
+        ],
+        "verification_note": "Institutional record gives publicly available date 2025-08-24. Indexed Introduction describes further biomarkers in the 15-man repeat-exposure cohort; reconcile with connolly23 and 10.3357/amhp.6247.2023. PDF screenshot failed; no verified original retained. Exact DOI, PMID and title searches negative in both repositories; private holdings not reconciled."
+      },
+      {
+        "source_kind": "journal article",
+        "access_status": "indexed_pdf_text_recovered_pdf_verification_pending",
+        "analysis_role": "Direct hypobaric experimental biomarker companion report, not an independent clinical DCS prediction cohort; post-exposure biomarkers are not baseline predictors. No clinical observations imported.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "id": "W4387264846",
+        "title": "Coagulation Profiles in Humans Exposed to Exertional Hypobaric Decompression Stress Determined by Calibrated Automated Thrombogram",
+        "year": 2023,
+        "doi": "10.3390/hemato4040024",
+        "authors": [
+          "Leigh A. Madden",
+          "Rebecca V. Vince",
+          "Victoria C. Edwards",
+          "Vivienne M. Lee",
+          "Desmond M. Connolly"
+        ],
+        "publication_date": "2023-10-01",
+        "url": "https://hull-repository.worktribe.com/output/4406277",
+        "source_urls": [
+          "https://hull-repository.worktribe.com/OutputFile/4406276#page=1",
+          "https://openalex.org/W4387264846",
+          "https://doi.org/10.3390/hemato4040024"
+        ],
+        "verification_note": "Indexed CC BY PDF describes matching 15-man exposure protocol and references companion biomarker work. Treat as potentially overlapping connolly23 and related reports; no new availability date established. PDF screenshot and publisher PDF route failed; no verified binary. Exact DOI and title searches negative in both repositories; private holdings not reconciled."
+      }
+    ]
+  }
+]
