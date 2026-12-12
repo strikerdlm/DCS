@@ -767,3 +767,25 @@ def test_publication_register_build(tmp_path):
         assert db.execute("SELECT revision, decision FROM review_current_screening").fetchall() == [
             (2, "include")
         ]
+
+
+@pytest.mark.parametrize("invalid", [{"design": "context"}, ["context"], None])
+def test_register_rejects_non_outcome_observations(tmp_path, invalid):
+    from scripts.publication_review import _new_records
+
+    run = {
+        "id": "synthetic-retrieval",
+        "date": "2000-01-01",
+        "provider": "test",
+        "operation": "test",
+        "params": {},
+        "reported_total": 1,
+        "status": "test",
+        "note": "synthetic",
+        "records": [{"id": "record", "title": "Synthetic", "observations": invalid}],
+    }
+    (tmp_path / "retrievals-synthetic.json").write_text(json.dumps([run]))
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE review_retrieval AS SELECT 0, 1, 2, 3, 4, 5, 6, 7, 8, 9")
+        with pytest.raises(ValueError, match="synthetic-retrieval#record: observations must"):
+            list(_new_records(db, tmp_path))

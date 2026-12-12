@@ -1,0 +1,118 @@
+[
+  {
+    "id": "2026-12-12-post-dive-flight",
+    "date": "2026-12-12",
+    "provider": "PubMed; author-posted original; pinned GitHub repository",
+    "operation": "supplementary historical primary-source verification",
+    "params": {
+      "query": "PMID 17672177; exact title; compare Vann 2004; check pinned GitHub sources and existing review register",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "full_text_public",
+    "note": "Single historical original; post-dive simulated flight, not operational hypobaric training. No full-text file, Zotero change, or formal reviewer decision.",
+    "records": [
+      {
+        "id": "17672177",
+        "title": "Influence of bottom time on preflight surface intervals before flying after diving",
+        "authors": [
+          "R. D. Vann",
+          "N. W. Pollock",
+          "J. J. Freiberger",
+          "M. J. Natoli",
+          "P. J. Denoble",
+          "C. F. Pieper"
+        ],
+        "year": 2007,
+        "journal": "Undersea & Hyperbaric Medicine",
+        "volume": "34",
+        "issue": "3",
+        "pages": "211–220",
+        "pmid": "17672177",
+        "doi": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17672177/",
+        "source_urls": [
+          "https://pubmed.ncbi.nlm.nih.gov/17672177/",
+          "https://www.researchgate.net/publication/6167494_Influence_of_bottom_time_on_preflight_surface_intervals_before_flying_after_diving"
+        ],
+        "source_kind": "controlled human chamber study; adaptive series",
+        "access_status": "author_posted_full_text_verified",
+        "verification_note": "Original printed pp. 211–215, abstract and Methods/Results/Discussion checked. Figure interval-level denominators and participant linkage not used.",
+        "analysis_role": "Supplementary mixed-exposure context only. No operational role comparison, formal pooled effect, or altitude-only calibration or external evaluation input.",
+        "contextual_observations": {
+          "population": {
+            "setting": "Duke/Divers Alert Network pressure chamber",
+            "eligibility": "Certified recreational divers or people with prior hyperbaric or hypobaric experience; age limit 60 years",
+            "unique_participants_in_paired_profiles": null,
+            "locator": "Methods, pp. 211–212"
+          },
+          "exposure": {
+            "dive_depth_fsw": 60,
+            "simulated_flight_altitude_ft": 8000,
+            "conditions": "Dry and resting during dive and simulated flight. Surface intervals shortened adaptively; each profile spans ten tested intervals.",
+            "denominator_unit": "flight trial (one per person per dive-profile/interval combination, but people could participate across combinations)",
+            "locator": "Methods, pp. 212–213; Results, p. 214"
+          },
+          "clinical_endpoint": {
+            "definition": "Study-defined symptomatic DCS adjudicated retrospectively; marginal symptoms, preflight skin event and ultrasound endpoints tracked separately.",
+            "onset_window_hours_after_flight": 24,
+            "follow_up": "In-person next morning; telephone second morning.",
+            "locator": "Methods, p. 212"
+          },
+          "profile_totals": [
+            {
+              "bottom_time_min": 40,
+              "profile": "no-stop dive",
+              "clinical_dcs_events": 3,
+              "mild_dcs_events": 3,
+              "marginal_symptom_events": 6,
+              "flight_trials": 281,
+              "intervals_tested": 10,
+              "locator": "Results, p. 214; Figure 1, p. 216"
+            },
+            {
+              "bottom_time_min": 120,
+              "profile": "decompression dive",
+              "clinical_dcs_events": 9,
+              "marginal_symptom_events": 2,
+              "flight_trials": 281,
+              "intervals_tested": 10,
+              "locator": "Results, p. 214; Figure 2, p. 216"
+            }
+          ],
+          "other_endpoints": {
+            "skin_only_event_after_120_min_profile_excluded_before_flight": 1,
+            "post_dive_vge_grade_2_to_4_percent_by_profile": [
+              1.8,
+              18.9
+            ],
+            "vge_post_dive_denominators": null,
+            "clinical_dcs_cases_with_doppler_result": 7,
+            "clinical_dcs_cases_recompressed_before_doppler": 5,
+            "doppler_monitored_dcs_cases_by_spencer_grade": {
+              "0": 4,
+              "3": 2,
+              "4": 1
+            },
+            "early_asymptomatic_termination_after_left_heart_bubbles": 1,
+            "locator": "Results, p. 214; precordial Doppler and TTE Methods, p. 213"
+          },
+          "confidence_interval_for_profile_totals": null,
+          "limitations": [
+            "Bottom time, decompression stops and adaptive interval allocation differ; totals do not isolate an effect of bottom time.",
+            "The same person could participate in more than one combination. No independent exposure or participant inference from the aggregate counts.",
+            "Physiologic and clinical endpoints were assessed separately; missing Doppler after early recompression cannot be treated as grade zero.",
+            "The single early termination for left-heart bubbles does not establish an event-free completed profile.",
+            "No exposure-level contrast, risk threshold, or operational recommendation derived."
+          ],
+          "related_study": {
+            "year": 2004,
+            "url": "https://scholars.duke.edu/publication/679117",
+            "relation": "Earlier dive profiles compared in Figure 4. Authors state different recruitment periods using the same recruitment methods; participant overlap between studies remains unverified. Do not duplicate Figure 4's earlier trials as new 2007 observations.",
+            "locator": "Discussion, pp. 214–215; Figure 4, p. 217"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -59,6 +59,17 @@ def _new_records(db, directory):
                 ),
             )
             for position, raw in enumerate(run["records"], 1):
+                if "observations" in raw:
+                    observations = raw["observations"]
+                    # The SQL view consumes one JSON object per outcome row.
+                    # Grouped contextual metadata is not an outcome array.
+                    if not isinstance(observations, list) or not all(
+                        isinstance(row, dict) for row in observations
+                    ):
+                        raise ValueError(
+                            f"{snapshot}:{run_id}#{raw['id']}: observations must be an "
+                            "array of objects; use contextual_observations for grouped notes"
+                        )
                 yield {
                     "record_key": run_id + "#" + raw["id"],
                     "stream": run_id,
