@@ -1150,3 +1150,23 @@ def test_mixed_or_edited_files_rejected(release, tmp_path):
         publish_pair(folder)
     with sqlite3.connect(folder / PRODUCTS["review"]) as db:
         assert db.execute("SELECT release_id FROM dataset_release").fetchone() == ("different",)
+
+
+def test_context_only_retrievals_do_not_create_outcome_rows(release):
+    with connect_pair(release) as db:
+        rows = dict(db.execute("""
+            SELECT source_key, metadata_json FROM review.review_record
+            WHERE run_id IN ('2026-12-12-rodent-imaging-verification',
+                             '2026-12-12-post-dive-flight')
+        """))
+        assert set(rows) == {"42990287", "17672177"}
+        rat = json.loads(rows["42990287"])["contextual_observations"]
+        assert rat["imaging_population"]["n"] == 8
+        prof = json.loads(rows["17672177"])["contextual_observations"]
+        assert [(r["clinical_dcs_events"], r["flight_trials"])
+                for r in prof["profile_totals"]] == [(3, 281), (9, 281)]
+        assert db.execute("""
+            SELECT COUNT(*) FROM review.review_search_observation
+            WHERE run_id IN ('2026-12-12-rodent-imaging-verification',
+                             '2026-12-12-post-dive-flight')
+        """).fetchone() == (0,)
