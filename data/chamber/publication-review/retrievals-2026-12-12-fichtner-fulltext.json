@@ -1,0 +1,53 @@
+[
+  {
+    "id": "2026-12-12-evening-fichtner-pdf-verification",
+    "date": "2026-12-12",
+    "provider": "Springer publisher PDF; PubMed; PMC; GitHub; Consensus; Undermind; NASA NTRS",
+    "operation": "supplementary full-text verification of previously registered lead",
+    "params": {
+      "query": "Fichtner DOI 10.1186/s40798-025-00832-x; retry publisher PDF and dataset; prior record 40153151",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "partial_fulltext_verification",
+    "note": "One previously registered report with newly successful PDF page rendering; no new distinct report or formal decision. No new independent hypobaric cohorts, denominator pairs, comparable clinical effects, fitting or evaluation rows. Jones remains pending; Zenodo dataset/code inaccessible. Crossref, OpenAlex API and Google Scholar direct requests unsuccessful. Undermind reported no additions across 20 monitored searches in 17 workspaces since 2026-12-12. Full binary and private custody pending.",
+    "records": [
+      {
+        "id": "40153151",
+        "title": "Predicting Post-Dive Inert Gas Bubble Grades in Non-Decompression Scuba Diving with Air: Simplified Model for Enhanced Diver Safety",
+        "year": 2025,
+        "doi": "10.1186/s40798-025-00832-x",
+        "pmid": "40153151",
+        "pmcid": "PMC11953488",
+        "authors": [
+          "Andreas Fichtner",
+          "Björn Hannesen",
+          "Felix Stein",
+          "Benedikt Schrofner-Brunner",
+          "Thomas Pohl",
+          "Thomas Grab",
+          "Thea Koch",
+          "Tobias Fieback"
+        ],
+        "publication_date": "2025-03-28",
+        "journal": "Sports Medicine - Open",
+        "volume": "11",
+        "pages": "29",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40153151/",
+        "source_kind": "journal article",
+        "access_status": "verified_publisher_pdf",
+        "source_urls": [
+          "https://link.springer.com/content/pdf/10.1186/s40798-025-00832-x.pdf",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11953488/",
+          "https://zenodo.org/records/15068564"
+        ],
+        "verification_note": "Publisher application/pdf returned eight pages including references; rendered pages 1, 5, 6, 7 and 8 visually checked. Pages 2–4 available as indexed text only; render requests failed. CC BY 4.0 notice on p. 1. Original binary not retained or hashed because local download failed DNS; Drive/Zotero exact-rendition custody not reconciled. This verifies access to the complete publisher PDF, not archival custody. Same PMID and DOI as prior pending occurrence (PR #314); no new report or proven new availability date.",
+        "analysis_role": "Indirect hyperbaric VGE methods only; no clinical hypobaric training, validation, pooled effects, coefficients or labels admitted. Results report 59 divers, 359 dives, 107 VGE-positive (29.8%) and no symptomatic DCS, but listed grade counts sum to 369 (nonzero 117) and Table 3 gives 369 observations. Preserve discrepancy, do not repair or use denominators quantitatively. Table 2: previous formula Spearman rs 0.39, p<0.001, maximum depth 0.37 p<0.001, age 0.13 p=0.013 (narrative p=0.011). Table 3: standardized maximum-depth beta 0.41, interaction -0.17, both p<0.001; ICC 0.14 (p. 5). Table 4: random forest dive computer data rs 0.49, all variables 0.47, minimal dive data 0.44, personal only 0.08. Random forest internal 70/30 split; participant disjointness unestablished. Prior formula tested on authors' reported independent dataset; participant overlap with 2021 development not independently checked. No clinical AUROC/calibration. Dataset/code link p. 7 could not be accessed. High preliminary concern: clustered observations, denominator discrepancy, zero clinical cases, no established independent ML validation. No formal eligibility or appraisal decision. No quantitative transfer to Bogotá Type IV-A.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "source_locator": "PDF pp. 1–8; Methods pp. 2–3; Results p. 3–4; Table 2 p. 5; Tables 3–4 p. 6; data availability p. 7; references p. 8."
+      }
+    ]
+  }
+]
