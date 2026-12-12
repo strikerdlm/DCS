@@ -1,0 +1,133 @@
+[
+  {
+    "id": "2026-12-12-rodent-imaging-verification",
+    "date": "2026-12-12",
+    "provider": "PubMed, indexed PMC manuscript text, Sciety, GitHub",
+    "operation": "supplementary repeat retrieval of previously registered preprint",
+    "params": {
+      "query": "PMID 42990287; DOI 10.64898/2026.10.26.761998; PMC13733937; exact prior retrieval comparison",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "abstract_and_indexed_manuscript_sections_available",
+    "note": "Same report as December 7. Only an access and evidence enrichment; no new unique report, clinical data, or screening decision. No whole-library import; private bibliography not available.",
+    "records": [
+      {
+        "id": "42990287",
+        "title": "Ultrasonic Detection of Venous Gas Emboli and Tissue Gas in Rodents: Toward Imaging Biomarkers for Decompression Stress",
+        "year": 2026,
+        "doi": "10.64898/2026.10.26.761998",
+        "pmid": "42990287",
+        "authors": [
+          "Joshua B. Currens",
+          "Katherine M. Eltz",
+          "Rani S. Sellers",
+          "Emmanuel Dugrenot",
+          "Virginie Papadopoulou"
+        ],
+        "publication_date": "2026-10-28",
+        "indexing_date": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42990287/",
+        "source_urls": [
+          "https://pubmed.ncbi.nlm.nih.gov/42990287/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13733937/"
+        ],
+        "source_kind": "preprint",
+        "access_status": "pubmed_abstract_and_indexed_pmc_sections_live_full_text_unavailable",
+        "verification_note": "Repeat retrieval of exact December 7 DOI, PMID and title; author abstract and indexed PMC Methods and Results excerpts accessible on December 12. Direct PMC page returned browser challenge and bioRxiv full-text request failed. No new report or cohort asserted. Whole private library unverified. No PDF, no source reproduction, no clinical extraction or fitting input.",
+        "prior_record_key": "2026-12-07-eva-imaging-acquisition-targeted#42990287",
+        "analysis_role": "indirect hyperbaric animal imaging methods; candidate context only",
+        "observations": {
+          "design": "exploratory controlled animal exposure; descriptive analysis",
+          "imaging_population": {
+            "species": "Sprague-Dawley rat",
+            "n": 8,
+            "male": 4,
+            "female": 4,
+            "age_weeks_at_procedure": [
+              13,
+              14
+            ],
+            "weight_g_mean": 305.3,
+            "weight_g_dispersion_reported": 45,
+            "locator": "Methods: Hyperbaric Exposures; Results: Decompression Exposure"
+          },
+          "imaging_exposure": {
+            "pressure_kpa": 700,
+            "compression_rate_kpa_min": 202,
+            "decompression_rate_kpa_min": 50,
+            "gas_groups": [
+              {
+                "gas": "air",
+                "n": 4,
+                "model_estimated_pdcs_percent": 13,
+                "peak_vge_grade_summary": 2
+              },
+              {
+                "gas": "heliox",
+                "n": 4,
+                "model_estimated_pdcs_percent": 0.1,
+                "peak_vge_grade_summary": 1
+              }
+            ],
+            "duration_min": null,
+            "oxygen_fraction": null,
+            "oxygen_prebreathe": null,
+            "exercise": null,
+            "repeated_exposure": null,
+            "locator": "Abstract; Methods: Hyperbaric Exposures; Results: Decompression Exposure; Fig. 2 referenced in text"
+          },
+          "observation": {
+            "cardiac_endpoint": "ordinal Eftedal-Brubakk VGE grades",
+            "renal_endpoint": "mean ultrasound grayscale intensity in manually delineated renal region",
+            "renal_mean_au_by_grade": [
+              {
+                "grade_range": [
+                  0,
+                  1
+                ],
+                "mean_au": 67
+              },
+              {
+                "grade_range": [
+                  2,
+                  4
+                ],
+                "mean_au": 60.7
+              }
+            ],
+            "observation_window_min": 90,
+            "completed_window_n": 1,
+            "early_humane_endpoint_labored_breathing_n": 3,
+            "spontaneous_respiratory_arrest_n": 4,
+            "skin_lesions_air_group_n": 2,
+            "inferential_tests_performed": false,
+            "confidence_intervals": null,
+            "adjudicated_dcs_event_count": null,
+            "locator": "Abstract; Methods: Data Analysis; Results: Decompression Exposure"
+          },
+          "histology": {
+            "separate_animals_n": 4,
+            "male": 2,
+            "female": 2,
+            "age_weeks": [
+              9,
+              12
+            ],
+            "pressure_kpa": 583,
+            "gas": "air",
+            "duration_min": 90,
+            "compression_min": 5,
+            "decompression_min": 10,
+            "qualitative_finding": "round renal voids compatible with gas before death",
+            "locator": "Methods: Renal Histology; Abstract: Results"
+          },
+          "limitations": [
+            "Small pilot groups, descriptive analysis, incomplete observation due to respiratory events, separate histology cohort with different pressure protocol, ultrasound shadowing hypothesis, no human hypobaric exposures, predicted risk values are model outputs rather than observed clinical incidence",
+            "Exact gas fractions, detailed time series, uncertainty and cohort overlap with other publications require accessible full text and independent checks."
+          ]
+        }
+      }
+    ]
+  }
+]
