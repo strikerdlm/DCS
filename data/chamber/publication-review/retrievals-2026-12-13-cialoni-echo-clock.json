@@ -1,0 +1,78 @@
+[
+  {
+    "id": "2026-12-13-cialoni-echo-clock",
+    "date": "2026-12-13",
+    "provider": "Diving and Hyperbaric Medicine; Université libre de Bruxelles institutional copy; PubMed",
+    "operation": "source reconciliation of an already indexed flight series",
+    "params": {
+      "query": "PMID 25964033: compare Figure 1 caption, study protocol and Results on echo observation clock",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "fulltext_locators_verified",
+    "note": "One supplementary source reconciliation, no new report or independent cohort. Frozen v1.36 extraction, screening and model inputs retained.",
+    "records": [
+      {
+        "id": "25964033",
+        "pmid": "25964033",
+        "title": "Flying after diving: should recommendations be reviewed? In-flight echocardiographic study in bubble-prone and bubble-resistant divers.",
+        "authors": [
+          "Danilo Cialoni",
+          "Massimo Pieri",
+          "Costantino Balestra",
+          "Alessandro Marroni"
+        ],
+        "year": 2015,
+        "journal": "Diving and Hyperbaric Medicine",
+        "volume": "45",
+        "issue": "1",
+        "pages": "10–15",
+        "url": "https://www.dhmjournal.com/images/IndividArticles/45March/Cialoni_dhm.45.1.10-15.pdf",
+        "source_urls": [
+          "https://dipot.ulb.ac.be/dspace/bitstream/2013/199711/3/CialoniFlyingafterdivingDHM2015.pdf",
+          "https://pubmed.ncbi.nlm.nih.gov/25964033/"
+        ],
+        "source_kind": "journal article",
+        "access_status": "public institutional full-text copy examined",
+        "source_locator": "Abstract p. 10; Figure 1 caption p. 11; Study Protocol pp. 11–12; Results p. 13.",
+        "analysis_role": "Descriptive VGE after diving and return flight only. Exclude from precise-time or time-to-event comparisons pending a verified echo clock; no symptomatic chamber incidence, external clinical validation or model training contribution.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "contextual_observations": {
+          "prior_source_id": "cialoni15_flight",
+          "design": "56 divers in a repeated observational dive-week and commercial-flight series; return echocardiography, Eftedal–Brubakk grades. Same people across monitored outbound, ground and return assessments.",
+          "scan_clock": {
+            "nominal_minutes": [
+              30,
+              60,
+              90
+            ],
+            "abstract_protocol_results_anchor": "takeoff",
+            "figure_1_caption_anchor": "reaching cruising altitude",
+            "verified_acquisition_anchor": null,
+            "pressure_logger_clock_is_separate": true,
+            "late_scans_restricted_to_previous_positives": true,
+            "late_all_diver_denominator": null
+          },
+          "retained_descriptive_counts": {
+            "return_any_vge": {
+              "numerator": 8,
+              "denominator": 56
+            },
+            "return_grade_3": {
+              "numerator": 1,
+              "denominator": 56
+            },
+            "nominal_90_min_previous_positives": {
+              "numerator": 0,
+              "denominator": 8
+            }
+          },
+          "method_contribution": "Keep the conflicting anchors together with the existing cohort ID. Any-detected VGE during the return flight is an aggregate across scheduled measurements, not a minute-specific risk. Do not interpret positive-only later follow-up as a full-cohort denominator, convert VGE to symptomatic DCS, or assign an exact onset or resolution time.",
+          "backfill_action": "No overwrite of archived v1.36 rows. Qualifies time-window use of the return-aircraft and prior-positives observations; both anchors stay unresolved pending acquisition times."
+        }
+      }
+    ]
+  }
+]
