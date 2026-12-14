@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2026-12-14-eubs-flying-bubbles",
+    "date": "2026-12-14",
+    "provider": "EUBS official REUNION2013 proceedings",
+    "operation": "historical proceedings retrieval and publication-family reconciliation",
+    "params": {
+      "query": "REUNION2013 abstract book, posters P-30/P-31; compare 2014 and 2015 reports",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 2,
+    "status": "fulltext_locators_verified",
+    "note": "Two distinct conference reports, no verified additional cohort. Descriptive post-dive VGE and technical context only; no formal selection, chamber risk estimates or frozen model updates.",
+    "records": [
+      {
+        "year": 2013,
+        "journal": "REUNION2013 Tricontinental Scientific Meeting on Diving and Hyperbaric Medicine: Abstract Book",
+        "source_kind": "conference abstract",
+        "access_status": "public proceedings abstract examined",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "id": "EUBS2013-P30",
+        "title": "Flying after diving: in-flight echocardiographic study after a week of intensive recreational diving",
+        "authors": [
+          "D Cialoni",
+          "M Pieri",
+          "A Marroni"
+        ],
+        "url": "https://www.eubs.org/wp-content/uploads/2019/03/EUBS2013%20AbstractBook.pdf#page=92",
+        "source_locator": "Poster P-30, PDF p. 92, Methods and Results",
+        "analysis_role": "Preliminary publication-family and scan-anchor context; not a symptomatic chamber DCS outcome or external validation sample.",
+        "contextual_observations": {
+          "related_journal_reports": [
+            {
+              "pmid": "25245898",
+              "reported_return_vge_people": 6,
+              "reported_divers": 32
+            },
+            {
+              "pmid": "25964033",
+              "reported_return_vge_people": 8,
+              "reported_divers": 56
+            }
+          ],
+          "relation": "Same research program; exact overlap of participants or flights unverified. Do not pool or subtract counts. Earlier cruise wording is not the 2015 acquisition clock.",
+          "verified_2015_acquisition_anchor": null,
+          "design": "Twenty-two healthy participants examined by Doppler echocardiography across four phases spanning two dive weeks in the Maldives and commercial return flights.",
+          "preflight_surface_interval_h": 24,
+          "return_vge": {
+            "numerator": 3,
+            "denominator": 22,
+            "counting_unit": "people",
+            "nominal_minutes": 30,
+            "anchor": "reaching cruise altitude",
+            "eftedal_brubakk_grades": [
+              3,
+              1,
+              2
+            ]
+          },
+          "inference_limit": "The three participants were the ones reported positive after every dive. Published comparison P value not used because the tested contrast is not adequately specified; no verified clinical endpoint, exact acquisition timestamp or participant crosswalk."
+        }
+      },
+      {
+        "year": 2013,
+        "journal": "REUNION2013 Tricontinental Scientific Meeting on Diving and Hyperbaric Medicine: Abstract Book",
+        "source_kind": "conference abstract",
+        "access_status": "public proceedings abstract examined",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "id": "EUBS2013-P31",
+        "title": "Flying after diving: technical hurdles and procedures for in-flight echocardiographic monitoring of circulating gas emboli in divers",
+        "url": "https://www.eubs.org/wp-content/uploads/2019/03/EUBS2013%20AbstractBook.pdf#page=93",
+        "source_locator": "Poster P-31, PDF p. 93",
+        "analysis_role": "Companion methods only; not a second outcome series or independent calibration evidence.",
+        "contextual_observations": {
+          "related_journal_reports": [
+            {
+              "pmid": "25245898",
+              "reported_return_vge_people": 6,
+              "reported_divers": 32
+            },
+            {
+              "pmid": "25964033",
+              "reported_return_vge_people": 8,
+              "reported_divers": 56
+            }
+          ],
+          "relation": "Same research program; exact overlap of participants or flights unverified. Do not pool or subtract counts. Earlier cruise wording is not the 2015 acquisition clock.",
+          "verified_2015_acquisition_anchor": null,
+          "design": "Technical account of in-flight monitoring with separate cabin-pressure logging.",
+          "analyzable_person_denominator": null,
+          "ultrasound_event_timestamps": null,
+          "inference_limit": "A pressure stream cannot identify echo acquisition times without explicit synchronization. Do not interpret the instrument comparison as an agreement or calibration validation."
+        }
+      }
+    ]
+  }
+]
