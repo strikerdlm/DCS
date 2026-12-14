@@ -1,0 +1,55 @@
+[
+  {
+    "id": "2026-12-13-evening-doppler-pdf-verification",
+    "date": "2026-12-13",
+    "provider": "Diving and Hyperbaric Medicine publisher PDF; PubMed; NASA NTRS; Consensus; Undermind; GitHub",
+    "operation": "supplementary full-text verification of previously registered lead",
+    "params": {
+      "query": "hypobaric altitude decompression sickness risk prediction hypobaric chamber spaceflight EVA prebreathing probabilistic models clinical DCS venous gas emboli date:2025-01-2026-12 papers:50; focused DOI 10.28920/dhm56.1.8-12",
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "partial_fulltext_verification",
+    "note": "One previously registered report now visually verified in full; original binary custody and independent dataset verification pending. Consensus returned 50 titles; 39 matched the morning ordered DOI/title inventory, 11 differed (not necessarily novel); two identical evening requests not counted twice. Undermind: no added papers across 20 searches in 17 workspaces since 2026-12-13. No new independently eligible cohorts, denominators, formal decisions, comparable clinical effects, fitting or evaluation rows. Crossref/OpenAlex API, Scholar and Zenodo access failed. No change to canonical synthesis.",
+    "records": [
+      {
+        "id": "41875437",
+        "title": "An echo from the past: open access repository of over 10,000 annotated Doppler audio recordings of venous gas emboli",
+        "year": 2026,
+        "doi": "10.28920/dhm56.1.8-12",
+        "pmid": "41875437",
+        "pmcid": "PMC13654605",
+        "authors": [
+          "S Lesley Blogg",
+          "Arian Azarang",
+          "Rachel Lance",
+          "Frauke Tillmans",
+          "Richard Moon",
+          "Virginie Papadopoulou",
+          "Peter Lindholm"
+        ],
+        "publication_date": "2026-03-31",
+        "journal": "Diving and Hyperbaric Medicine",
+        "volume": "56",
+        "pages": "8-12",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41875437/",
+        "source_kind": "journal article; dataset description",
+        "access_status": "verified_publisher_pdf",
+        "source_urls": [
+          "https://www.dhmjournal.com/index.php/abstracts-2026-56-1/401-abstract-doi-10-28920-dhm56-1-8-12",
+          "https://dhmjournal.com/index.php/abstracts-2026-56-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13654605/",
+          "https://openalex.org/W7140230091",
+          "https://www.dhmjournal.com/images/IndividArticles/56March/Blogg_OpenAccessRepository_2025-1031319.pdf",
+          "https://doi.org/10.5281/zenodo.16877955"
+        ],
+        "verification_note": "On 2026-12-13 the publisher-hosted complete five-page PDF was accessible without credentials; rendered printed pp. 8–12 inspected (all five). Same PMID and DOI as morning PR #317; no new report or proven availability date. Publisher copyright notice p. 12: do not assume redistribution rights; direct binary download and exact-rendition Drive/Zotero preflight unavailable. Original byte SHA-256 and Zenodo data/license files not verified. Article p. 10 identifies public-domain dataset DOI 10.5281/zenodo.16877955; repository request failed. Archive custody remains pending.",
+        "analysis_role": "Indirect hyperbaric VGE measurement methodology only. Table 2 p. 11: 10,099 audio clips, 3,918 precordial and 6,181 subclavian, Spencer grade counts 6,993/1,428/800/784/94. 170 identified male divers plus up to 141 unidentified persons; 12 individuals reported symptomatic DCS, not independent events per exposure. No compatible clinical denominator. Page 11: 24–91.4 m, mixed gases, wet/dry diving and tunnelling, 2–594 min post-exposure sampling; some subject aliases and unknown identities. Page 10: metadata and KM to Spencer mapping. Page 12: prior 2023 Azarang model results are reused, not a new validation; 2025 Blogg site-comparison shares this resource, possible overlap. Require identity/source-tape-disjoint partitions, site/rest/flex stratification, class-balanced ordinal metrics, independent hypobaric measurement validation. No clinical, surrogate or synthetic observations admitted; no new clinical calibration or formal reviewer judgment.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null,
+        "source_locator": "Printed pp. 8–12; p. 9 Methods; p. 10 Table 1 and dataset DOI; p. 11 Table 2 and descriptive data; p. 12 Discussion and references 6–7."
+      }
+    ]
+  }
+]
