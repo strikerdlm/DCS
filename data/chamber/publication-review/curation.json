@@ -1,6 +1,18 @@
 {
   "aliases": [
     {
+      "record_key": "2026-12-14-fulltext-aviation-connolly#10.3384/ecp215.1155",
+      "report_id": "doi:10.3384/ecp215.1155",
+      "basis": "The publisher DOI and title match the formal OpenAlex record W4415697094. The publisher links the PDF with the same title on p. 1. The byline order differs from the landing page.",
+      "evidence_url": "https://www.ecp.ep.liu.se/index.php/ft/article/view/1155"
+    },
+    {
+      "record_key": "2026-12-14-fulltext-aviation-connolly#pmid:37726900",
+      "report_id": "pmid:37726900",
+      "basis": "King’s cover and printed p. 738 identify the same DOI, title and authors as the formal PubMed record 37726900. The biomarker paper is distinct from the dispatcher report cited as reference 6.",
+      "evidence_url": "https://kclpure.kcl.ac.uk/ws/files/233430571/DCS-2_2023.pdf#page=2"
+    },
+    {
       "record_key": "legacy:data/chamber/v1.15/search_hits.csv#historic_v15_gramen:6",
       "report_id": "record:legacy:data/chamber/v1.15/search_hits.csv#historic_v15_gramen:6",
       "basis": "Same NTRS accession 20260004151, exact substantive title and public catalog record; bibliographic identity only, not case/cohort identity.",
@@ -9945,6 +9957,12 @@
   ],
   "studies": [
     {
+      "study_id": "connolly23-phase-1",
+      "label": "Connolly et al. simulated parachutist dispatch, Phase 1",
+      "period": "Exposure dates unreported, published 2023",
+      "setting": "Experimental hypobaric chamber at MOD Boscombe Down, UK"
+    },
+    {
       "study_id": "u2-flight-ford-2014-2025",
       "label": "Ford et al. U-2 operational flight surveillance",
       "period": "2014-2025",
@@ -10624,6 +10642,18 @@
     }
   ],
   "study_reports": [
+    {
+      "study_id": "connolly23-phase-1",
+      "report_id": "pmid:37587625",
+      "role": "primary_experimental",
+      "locator": "Phase 1, pp. 668–671, Figure 1 and Table III. Existing v1.6 source connolly23, strata P1A1 and P1A2."
+    },
+    {
+      "study_id": "connolly23-phase-1",
+      "report_id": "pmid:37726900",
+      "role": "companion_biomarkers",
+      "locator": "Methods and Results, pp. 740–741. Sampling limitations and reference 6, p. 748."
+    },
     {
       "study_id": "u2-flight-ford-2014-2025",
       "report_id": "asma:2026:220",
@@ -11664,6 +11694,13 @@
     }
   ],
   "relations": [
+    {
+      "left_report": "pmid:37726900",
+      "right_report": "pmid:37587625",
+      "relationship": "same_underlying_cohort",
+      "evidence": "The companion cites the dispatcher study for the protocol and clinical results (p. 740 and reference 6 on p. 748). The two same-day ascents to 25,000 ft and the timing of withdrawals on p. 741 match Phase 1 in the primary report (pp. 668–671, Figure 1 and Table III). Count P1A1 and P1A2 only at connolly23. This link excludes Phase 2 and does not resolve overlap with other studies.",
+      "evidence_url": "https://kclpure.kcl.ac.uk/ws/files/233430571/DCS-2_2023.pdf#page=4"
+    },
     {
       "left_report": "asma:2026:220",
       "right_report": "pmid:23066619",
