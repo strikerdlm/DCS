@@ -1,6 +1,18 @@
 {
   "aliases": [
     {
+      "record_key": "2026-12-06-evening-acquisition-targeted#10.3357/amhp.6973.2026",
+      "report_id": "doi:10.3357/amhp.6973.2026",
+      "basis": "Exact DOI and title match to the newly verified PubMed record; retain prior DOI report identity.",
+      "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/43173021/"
+    },
+    {
+      "record_key": "2026-12-15-pubmed-repeat-verification#pmid:43173021",
+      "report_id": "doi:10.3357/amhp.6973.2026",
+      "basis": "Same DOI, title, publication month and experiment as connolly26 and the December 6 occurrence; verified PMID at PubMed. Preserve the existing DOI report identity rather than create a second report or rekey existing evidence.",
+      "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/43173021/"
+    },
+    {
       "record_key": "2026-12-14-fulltext-aviation-connolly#10.3384/ecp215.1155",
       "report_id": "doi:10.3384/ecp215.1155",
       "basis": "The publisher DOI and title match the formal OpenAlex record W4415697094. The publisher links the PDF with the same title on p. 1. The byline order differs from the landing page.",
