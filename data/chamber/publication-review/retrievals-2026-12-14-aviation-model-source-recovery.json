@@ -1,0 +1,122 @@
+[
+  {
+    "id": "2026-12-14-evening-aviation-model-source-recovery",
+    "date": "2026-12-14",
+    "provider": "Consensus; Undermind; PubMed; NASA NTRS; publisher; King's Research Portal; GitHub",
+    "operation": "supplementary retrieval and report-family reconciliation",
+    "params": {
+      "query": "hypobaric decompression sickness altitude chamber EVA risk prediction probabilistic model exercise repeated exposure human year:2024-2026 papers:50",
+      "counts_toward_formal_identification": false,
+      "consensus_ordered_doi_or_title": [
+        "10.5281/zenodo.20466742",
+        "10.3389/fphys.2026.1852640",
+        "10.2139/ssrn.6716241",
+        "10.3357/amhp.6554.2025",
+        "10.3357/amhp.6973.2026",
+        "Decompression Sickness; Not Only in Divers: Altitude as a Risk Factor.",
+        "10.64898/2026.07.22.737513",
+        "10.3384/ecp215.1155",
+        "10.1089/ham.2024.0108",
+        "10.14814/phy2.70147",
+        "10.1109/aero66936.2026.11520147",
+        "10.1113/ep091853",
+        "10.25016/2541-7487-2026-0-1-65-70",
+        "10.1093/jtm/taag009",
+        "The effect of eccentric exercise on decompression strain",
+        "10.54022/shsv6n3-004",
+        "10.3389/fphys.2026.1943519",
+        "10.64898/2026.09.16.752047",
+        "10.1186/s12880-026-02620-9",
+        "10.12775/qs.2026.49.67991",
+        "10.1136/military-2025-003189",
+        "10.5281/zenodo.20041733",
+        "10.12775/jehs.2026.91.70950",
+        "10.5603/imh.108038",
+        "10.36227/techrxiv.176521315.58382488/v1",
+        "10.12775/qs.2026.64.73119",
+        "10.12775/jehs.2026.96.78107",
+        "10.3389/fpubh.2026.1883321",
+        "10.32865/2346/102645",
+        "10.3389/fpubh.2026.1920845",
+        "10.3357/amhp.6810.2026",
+        "10.3389/fphys.2025.1637834",
+        "10.3389/fphys.2026.1839091",
+        "10.36922/jctr.24.00021",
+        "10.3389/fmed.2025.1735083",
+        "10.3390/biom16091339",
+        "10.26582/k.56.1.17",
+        "10.1186/s40798-025-00832-x",
+        "10.1152/ajpregu.00149.2025",
+        "10.3357/amhp.6445.2024",
+        "10.13174/pjambp.23.05.2025.03",
+        "10.5603/imh.101076",
+        "10.3389/fphys.2026.1953796",
+        "10.54097/123hjy23",
+        "10.1186/s12890-026-04513-7",
+        "Decompression Sickness: Current Recommendations.",
+        "10.1038/s41598-025-13622-y",
+        "10.1038/s41598-026-73585-6",
+        "10.53941/wah.2026.100010",
+        "10.1016/j.ijthermalsci.2024.109285"
+      ],
+      "prior_morning_exact_doi_or_title_matches": 32
+    },
+    "reported_total": 2,
+    "status": "partial_metadata_only",
+    "note": "50/50 returned titles screened, identical repeat request not counted again. Undermind 20 searches in 17 workspaces, no additions since 2026-12-14. One provisionally novel conference report, one previously pending source-route update; no new eligible clinical cohort, verified denominator, formal decision, or model observation. Crossref/OpenAlex API/Scholar and original PDF byte requests failed DNS. Gottschalk PDF screenshot retries and Jones publisher route failed. Private artifact custody and global deduplication incomplete. No original PDFs committed.",
+    "records": [
+      {
+        "id": "10.3384/ecp215.1155",
+        "title": "Bayesian Networks Applied to Risk Modeling of Depressurized Flight at High Altitude",
+        "year": 2025,
+        "doi": "10.3384/ecp215.1155",
+        "authors": [
+          "Bruno de Paula",
+          "Moacyr Machado Cardoso Jr.",
+          "Thyago Leal Silva"
+        ],
+        "publication_date": "2025-10-28",
+        "url": "https://www.ecp.ep.liu.se/index.php/ft/article/view/1155",
+        "source_kind": "conference paper; Bayesian mission-risk model",
+        "access_status": "metadata_only_pdf_verification_pending",
+        "source_urls": [
+          "https://www.ecp.ep.liu.se/index.php/ft/article/view/1155/1264",
+          "https://ecp.ep.liu.se/index.php/ft/article/download/1155/1264"
+        ],
+        "verification_note": "Publisher record verifies DOI, publication date, CC BY 4.0 and PDF link; both PDF routes failed. Exact DOI and two title phrases returned zero code-search matches in both repositories; novelty provisional, private holdings and complete search-hit coverage not reconciled. Abstract describes Netica Bayesian networks; probability inputs, observed outcomes, denominator, and independent validation not verified. Do not interpret modeled mission harm as observed DCS incidence. No new public-availability date asserted.",
+        "analysis_role": "Hypobaric aviation mission-risk modeling lead; pending full text, no clinical or surrogate labels, coefficients, or calibrated probabilities admitted.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      },
+      {
+        "id": "pmid:37726900",
+        "title": "Early Human Pathophysiological Responses to Exertional Hypobaric Decompression Stress",
+        "year": 2023,
+        "doi": "10.3357/amhp.6247.2023",
+        "authors": [
+          "Desmond M. Connolly",
+          "Leigh A. Madden",
+          "Victoria C. Edwards",
+          "Timothy J. D'Oyly",
+          "Stephen D. R. Harridge",
+          "Thomas G. Smith",
+          "Vivienne M. Lee"
+        ],
+        "publication_date": "2023-10-01",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37726900/",
+        "source_kind": "journal article; companion biomarker study",
+        "access_status": "indexed_pdf_text_recovered_pdf_verification_pending",
+        "source_urls": [
+          "https://kclpure.kcl.ac.uk/ws/files/233430571/DCS-2_2023.pdf",
+          "https://hull-repository.worktribe.com/output/4337322"
+        ],
+        "verification_note": "Reuse existing ID from retrievals-2026-12-10-biomarker-companions.json. New acquisition route: King's Research Portal identifies publisher version of record; PDF index 13 pages including cover, printed 738-749. Visually verified printed pp. 740-741 (PDF indices 3-4), Methods explicitly references underpinning study (reference 6); Procedures and Results confirm repeated cohort and outcome-dependent curtailment. Existing connolly23 in data/chamber/v1.6/sources.csv is already extracted. Do not count companion events twice. Other requested page images and direct original bytes failed; no checksum or complete PDF verification. Portal permits private research and restricts redistribution; do not commit PDF. No new availability date asserted.",
+        "analysis_role": "Direct hypobaric experimental recovery biomarkers; not independent clinical prediction validation. Post-exposure sampling and treatment-dependent timing are not same-session baseline predictors. No outcome extraction or screening changes.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
