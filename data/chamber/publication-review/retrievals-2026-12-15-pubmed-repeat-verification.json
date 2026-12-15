@@ -1,0 +1,187 @@
+[
+  {
+    "id": "2026-12-15-pubmed-repeat-verification",
+    "date": "2026-12-15",
+    "provider": "PubMed (indexed author abstracts); targeted web search; Consensus; Undermind; GitHub",
+    "operation": "supplementary verification of previously identified reports",
+    "params": {
+      "previous_search": "2026-12-14",
+      "overlap_start": "2026-11-15",
+      "overlap_end": "2026-12-15",
+      "query": "(decompression sickness OR decompression illness OR venous gas emboli OR denitrogenation OR prebreathe) AND (altitude OR hypobaric OR aviation OR chamber OR spaceflight OR EVA OR flying after diving)",
+      "targeted_identifiers": [
+        "43173021",
+        "43172901",
+        "10.3357/amhp.6973.2026",
+        "10.3357/amhp.6936.2026"
+      ],
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 2,
+    "status": "repeat_abstract_verification",
+    "note": "Two previously reported articles verified at PubMed indexed-abstract level. Zero newly discovered unique candidates in this run. Crossref/OpenAlex APIs, PubMed EDAT, Google Scholar, publisher DOI endpoints inaccessible; Elicit requires authentication. Consensus returned 50 ranked records; Undermind reported zero additions across 20 searches and 17 workspaces since December 14. Fincke DOI already in v1.32/v1.41; prior context retained. No private whole-library dedup, formal eligibility or outcome import. No new independent cohorts, risk-set denominators, model rows or human decisions.",
+    "records": [
+      {
+        "id": "pmid:43173021",
+        "title": "Human Tolerance of Frequent Altitude Decompression",
+        "year": 2026,
+        "doi": "10.3357/amhp.6973.2026",
+        "pmid": "43173021",
+        "authors": [
+          "Desmond M Connolly",
+          "Timothy J D'Oyly",
+          "Victoria C Edwards",
+          "Vivienne M Lee"
+        ],
+        "publication_date": "2026-10",
+        "publication_date_precision": "month",
+        "indexing_date": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43173021/",
+        "citation": "Connolly DM, D'Oyly TJ, Edwards VC, Lee VM. Aerosp Med Hum Perform. 2026;97(10):840-849.",
+        "source_kind": "journal article; repeated-measures human chamber experiment",
+        "access_status": "pubmed_author_abstract_verified_publisher_fulltext_pending",
+        "source_locator": "PubMed abstract, Methods and Results; DOI and PMID metadata",
+        "prior_source": "data/chamber/v1.2/sources.csv#connolly26",
+        "verification_note": "Existing report; title, DOI, author-year and protocol match the registered source and December 6 retrieval. Previously provisional PMID now verified. Publication month verified; EDAT unknown. No new cohort or clinical outcome rows. Full-text access hold persists; person-level links, ascent-specific denominators and overlap with companion cohorts unverified.",
+        "contextual_observations": {
+          "population": {
+            "participants": 11,
+            "female": 2,
+            "male": 9,
+            "age_range_years": [
+              23,
+              41
+            ]
+          },
+          "exposure": {
+            "planned_ascents_per_participant": 4,
+            "consecutive_days": 2,
+            "observed_decompressions": 43,
+            "target_altitude_ft": 25000,
+            "denitrogenation_altitude_ft": 8000,
+            "denitrogenation_duration_min": 60,
+            "planned_target_dwell_min": 60,
+            "bounce_after_target_min": 15,
+            "bounce_altitude_ft": 10000,
+            "bounce_duration_min": 15,
+            "between_ascents_ground_air_interval": "nearly 3 h",
+            "exercise": "dispatcher-representative tasks",
+            "decompression_rate": null,
+            "absolute_pressure": null,
+            "prebreathe_fio2": null,
+            "exercise_intensity": null
+          },
+          "outcome": {
+            "clinical_dcs_event_count_reported": 1,
+            "denominator_decompressions_reported": 43,
+            "incidence_percent_reported": 2.3,
+            "phenotype": "limb pain",
+            "event_ascent": 3,
+            "event_after_target_exposure_min": 53,
+            "vge_method": "echocardiography",
+            "vge_grading_interval_min": 15,
+            "vge_summary": "Kisman integrated severity lower on second ascent each day; nonparametric analysis",
+            "vge_event_count": null,
+            "effect_size": null,
+            "confidence_interval": null
+          }
+        },
+        "analysis_role": "Direct human experimental candidate; existing aggregate result, not additional operational training risk set. Use verified protocol as a candidate repeat-exposure validation specification only; separate VGE and symptoms. Repeated measures and unavailable individual pressure/gas histories prevent independent clinical model evaluation. No change to fitting or eligibility.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      },
+      {
+        "id": "pmid:43172901",
+        "title": "Decompression Stress in Bama Swine Exposed to 10-km High Altitude",
+        "year": 2026,
+        "doi": "10.3357/amhp.6936.2026",
+        "pmid": "43172901",
+        "authors": [
+          "Wenjing Gong",
+          "Lei Tu",
+          "Xiaozhou Fan",
+          "Yanchun You",
+          "Jinjin Liu",
+          "Zhao Gu",
+          "Xi Liu",
+          "Xiaopeng Liu"
+        ],
+        "publication_date": "2026-11",
+        "publication_date_precision": "month",
+        "indexing_date": null,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43172901/",
+        "citation": "Gong W, Tu L, Fan X, You Y, Liu J, Gu Z, Liu X, Liu X. Aerosp Med Hum Perform. 2026;97(11):930-939.",
+        "source_kind": "journal article; hypobaric large animal experiment",
+        "access_status": "pubmed_indexed_author_abstract_verified_direct_page_challenge_fulltext_pending",
+        "source_locator": "PubMed indexed abstract, Methods and Results; DOI and PMID metadata",
+        "prior_source": "docs/dcs-surveillance-2026-12-12-rodent-imaging.md",
+        "verification_note": "Prior surveillance candidate, not a newly discovered publication. PMID, DOI, title and abstract verified via indexed PubMed record today; direct page returned browser challenge, publisher DOI retrieval inaccessible. Official indexing date and full text unverified. Private whole-library and cohort deduplication incomplete. Candidate-only acquisition log; no formal study import, pooling or fitting.",
+        "contextual_observations": {
+          "population": {
+            "species": "Bama swine",
+            "n": 8,
+            "sex": "male",
+            "health": "healthy",
+            "anesthesia": "intravenous"
+          },
+          "exposure": {
+            "altitude_m": 10000,
+            "duration_min": 120,
+            "preoxygenation": false,
+            "denitrogenation": false,
+            "absolute_pressure": null,
+            "decompression_rate": null,
+            "fio2": null,
+            "exercise": null,
+            "repeated_exposure": null
+          },
+          "outcome": {
+            "vge_positive_animals_reported": 8,
+            "animals_exposed_reported": 8,
+            "vge_maximum_grade_range": [
+              2,
+              4
+            ],
+            "vge_method": "continuous transthoracic echocardiography, right ventricular outflow tract",
+            "vge_scales": [
+              "Eftedal-Brubakk",
+              "Kisman integrated severity score"
+            ],
+            "kiss_largest_increment_window_min": [
+              0,
+              30
+            ],
+            "blood_collection": [
+              "baseline",
+              "immediately postexposure"
+            ],
+            "relative_percent_changes_reported": {
+              "neutrophils": 30,
+              "lymphocytes": -32,
+              "neutrophil_to_lymphocyte_ratio": 98,
+              "eosinophils": 700,
+              "fibrinogen_degradation_products": -30
+            },
+            "increased_markers": [
+              "TNF-alpha",
+              "VCAM-1",
+              "malondialdehyde",
+              "nitric oxide synthase"
+            ],
+            "association": "NOS percentage change positively correlated with 30-min KISS",
+            "correlation_coefficient": null,
+            "p_values": null,
+            "confidence_intervals": null,
+            "absolute_marker_values": null,
+            "symptomatic_dcs_count": null
+          }
+        },
+        "analysis_role": "Direct preclinical hypobaric stress candidate, indirect human application. Early VGE measurement window and paired biomarkers can inform preclinical fixture and prospective sampling design. Anesthesia, small male-only sample, unreported pressure/gas history and lack of human outcomes preclude transfer to human clinical coefficients. Retain full-text and whole-library hold.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
