@@ -15,6 +15,52 @@ def release(tmp_path_factory):
     return folder
 
 
+def test_aviation_and_biomarker_retrievals_reuse_reports_without_new_outcomes(release):
+    runs = (
+        "2026-12-14-evening-aviation-model-source-recovery",
+        "2026-12-14-fulltext-aviation-connolly",
+    )
+    with connect_pair(release) as db:
+        formal_reports = db.execute("""
+            SELECT report_id FROM review.review_record
+            WHERE record_key IN ('2026-11-20-formal-chamber-openalex#W4415697094',
+                                 '2026-11-20-formal-chamber-pubmed#37726900')
+            ORDER BY record_key
+        """).fetchall()
+        assert formal_reports == [("doi:10.3384/ecp215.1155",), ("pmid:37726900",)]
+        for run_id in runs:
+            rows = db.execute("""
+                SELECT r.report_id, r.metadata_json, json_extract(q.parameters_json,
+                       '$.counts_toward_formal_identification')
+                FROM review.review_record r JOIN review.review_retrieval q USING(run_id)
+                WHERE r.run_id=? ORDER BY r.result_position
+            """, (run_id,)).fetchall()
+            assert [(row[0],) for row in rows] == formal_reports
+            for _, metadata, formal in rows:
+                assert formal == 0
+                record = json.loads(metadata)
+                for field in ("clinical_dcs_events", "evaluable_exposures", "vge_events"):
+                    assert record[field] is None
+            assert not db.execute(
+                "SELECT 1 FROM review.review_search_observation WHERE run_id=?", (run_id,)
+            ).fetchall()
+
+        assert db.execute("""
+            SELECT r.left_report, r.right_report, d.stratum
+            FROM review.review_report_relation r
+            JOIN review.review_record c ON c.report_id=r.left_report
+            JOIN discovery_observation d
+              ON d.source_id=json_extract(c.metadata_json,'$.related_source_id')
+            JOIN json_each(c.metadata_json,'$.related_strata') s ON s.value=d.stratum
+            WHERE c.run_id=? AND r.relationship='same_underlying_cohort'
+              AND r.right_report=json_extract(c.metadata_json,'$.primary_report_id')
+              AND d.endpoint='dcs' ORDER BY d.stratum
+        """, (runs[1],)).fetchall() == [
+            ("pmid:37726900", "pmid:37587625", "P1A1"),
+            ("pmid:37726900", "pmid:37587625", "P1A2"),
+        ]
+
+
 def test_aircraft_incidents_keep_distinct_reported_risk_sets(release):
     with connect_pair(release) as db:
         assert db.execute("""

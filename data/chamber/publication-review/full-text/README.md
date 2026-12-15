@@ -2,6 +2,7 @@
 
 The [PDF index](index.csv) records each retained original with its citation, DOI or report number, source URL, redistribution basis, page count and SHA-256 checksum. Use the DOI or report number to match a PDF to the publication register.
 
+- [Conference papers](conference-papers/) includes the unchanged [aviation Bayesian network paper](conference-papers/2025-cardoso-de-paula-silva-aviation-bayesian-networks.pdf). The index follows the PDF byline. The [publisher record](https://www.ecp.ep.liu.se/index.php/ft/article/view/1155) reverses the first two authors and grants [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Journal articles](journal-articles/) contains publisher PDFs filed by issue year and first author.
 - [Technical reports](technical-reports/) contains agency PDFs filed by year, first author or editor, and accession number.
 
@@ -13,6 +14,7 @@ These articles were available for extraction. Their publisher PDFs remain availa
 
 | Report | Source and access status |
 | --- | --- |
+| Connolly et al., 2023, exertional hypobaric stress biomarkers | [King’s publisher version](https://kclpure.kcl.ac.uk/ws/files/233430571/DCS-2_2023.pdf#page=4). The cover permits private research and restricts redistribution. Printed pp. 740–741 and reference 6 on p. 748 link the samples to Phase 1 of the [dispatcher study](https://pubmed.ncbi.nlm.nih.gov/37587625/). |
 | Halbouty and Heisler chamber case and Berry and King follow-up | [1955 HathiTrust issue](https://babel.hathitrust.org/cgi/ssd?id=uiug.30112104083990;seq=451) and [1959 Internet Archive issue](https://archive.org/details/in.ernet.dli.2015.71422/page/n6/mode/1up). The original case and its follow-up have verified page locators. |
 | Berry, 1957 Stockholm paper and 1958 chamber surveillance article | [University manuscript](https://utmb-ir.tdl.org/items/64e001c1-e5f6-4ffd-b6f4-1d8ebdf2d467) and [HathiTrust journal view](https://babel.hathitrust.org/cgi/ssd?id=uiug.30112104084048;seq=7). The manuscript and journal page images were reviewed locally. |
 | Kannan, Raychaudhuri and Pilmanis, loglogistic model | [Publisher PDF](https://asma.kglmeridian.com/downloadpdf/view/journals/asem/69/10/article-p965.pdf). A watermarked copy was retained locally. |

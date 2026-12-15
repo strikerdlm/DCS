@@ -1,5 +1,14 @@
 [
   {
+    "doi": "10.3384/ecp215.1155",
+    "checked_on": "2026-12-14",
+    "provider": "Linköping University Electronic Press and Crossref",
+    "query": "GET https://api.crossref.org/works/10.3384/ecp215.1155 and compare the publisher record with the linked PDF, p. 1",
+    "status": "byline_order_discrepancy",
+    "detail": "The publisher and Crossref list Bruno de Paula first, followed by Moacyr Machado Cardoso Jr. and Thyago Leal Silva. The PDF lists Cardoso first and gives the second author as Bruno Cândido de Paula. Keep both orders for one report. The CC BY 4.0 notice appears on the publisher page.",
+    "evidence_url": "https://www.ecp.ep.liu.se/index.php/ft/article/view/1155"
+  },
+  {
     "doi": "10.3357/amhp.5135.2018",
     "checked_on": "2026-11-19",
     "provider": "Scite",
