@@ -1,0 +1,76 @@
+[
+  {
+    "id": "2026-12-17-huang-outcome-verification",
+    "date": "2026-12-17",
+    "provider": "Consensus; PubMed; BMJ Military Health publisher PDF index; OpenAlex public record",
+    "operation": "supplementary verification of an existing report; endpoint and counting-unit clarification",
+    "params": {
+      "query": "altitude chamber decompression sickness inside observers trainees person exposures; symptomatic clinical decompression sickness exclude oxidative stress surrogate Taiwan Huang",
+      "counts_toward_formal_identification": false,
+      "consensus_returned": 15,
+      "consensus_ordered_paper_ids": [
+        "w:1e918de7-e8bc-49f7-85ef-2e3e54d3bf02",
+        "w:7dc49c65-6c3f-406d-a12f-386f917202d8",
+        "w:79f1d1ce-2264-45d0-91f4-ce05e6ae4a73",
+        "w:2176be29-d6ea-4ecd-b1dc-5f2ce4204a2d",
+        "w:f4db0a9f-73c3-4fa4-b811-bbd2321993d3",
+        "w:b1314c07-764a-4be4-9fae-fa1e9e7667b9",
+        "w:78f02042-4494-4204-b83f-a6b5e4aa19c9",
+        "w:2e66e9e2-3094-4391-b17b-9d6c02caf362",
+        "w:89f93762-08d4-4010-bfda-276a55b20adf",
+        "w:38ac8803-8e26-4b8a-be84-227313524a69",
+        "w:b93ea8eb-afd4-43d1-9a31-f6bc50f45b35",
+        "w:08650a74-b81e-49c8-8d52-aeb53875f6c3",
+        "w:f98a5427-701c-4c40-b40b-712645ed8917",
+        "w:9f42f6d8-8764-459d-92dc-d2f0ec0197fc",
+        "w:bdf8a944-3db5-4c4f-8e4d-7a3563572829"
+      ],
+      "indexed_pubmed_lookup": "41881514",
+      "focus": "Taiwan role-specific chamber training sample; check if urinary outcomes include symptomatic DCS or directly observed VGE"
+    },
+    "reported_total": 1,
+    "status": "repeat_primary_text_endpoint_verified",
+    "note": "One known report followed from discovery to indexed original. No new independent study, clinical event or evaluable clinical denominator; no human screening decisions or model inclusion. Original binary and visual pages were not verified: publisher PDF screenshots returned inaccessible. Exact Wen and Ríos searches separately yielded citations, not original text. Cloud Zotero API unavailable; no import, parsing, external contact or spend.",
+    "records": [
+      {
+        "id": "MED:41881514",
+        "title": "Oxidative stress response to simulated altitude training: a longitudinal study of the biomarker variation and the contributing factors",
+        "year": 2026,
+        "doi": "10.1136/military-2025-003189",
+        "pmid": "41881514",
+        "openalex_id": "https://openalex.org/W7140306506",
+        "publication_date": "2026-03-25",
+        "url": "https://doi.org/10.1136/military-2025-003189",
+        "source_urls": [
+          "https://pubmed.ncbi.nlm.nih.gov/41881514/",
+          "https://militaryhealth.bmj.com/content/jramc/early/2026/03/25/military-2025-003189.full.pdf"
+        ],
+        "source_kind": "original longitudinal biomarker study in operational hypobaric chamber training",
+        "access_status": "publisher_pdf_indexed_primary_text_verified_visual_and_binary_not_verified",
+        "source_locator": "Printed p. 2, Methods and Results; pp. 3–4, Table 1 and Fig. 2; p. 5 Fig. 3; p. 6 limitations.",
+        "prior_source": "data/chamber/v1.18/search_hits.csv, intl_v18_taiwan_recent rank 1; data/chamber/publication-review/abstract-triage.csv, 2026-11-20-formal-chamber-openalex#W7140306506 (automated clarify).",
+        "reported_biomarker_cohort": {
+          "participants": 47,
+          "female": 13,
+          "trainees": 37,
+          "inside_observers": 10,
+          "sessions": 5,
+          "type_i_sessions": 3,
+          "type_v_sessions": 2,
+          "participants_in_35000_ft_profile": 31,
+          "participants_in_25000_ft_profile": 16,
+          "sampling_minutes_relative_to_training_completion": [
+            30,
+            120
+          ],
+          "baseline_sample": true
+        },
+        "verification_note": "Table 1 counts enrolled participants, not surveillance-eligible person-exposures. Roles differ in prior chamber exposure and hypoxia in Methods; the role totals do not establish a within-protocol clinical comparison. Urinary 8-OHdG, MDA and TEAC are the outcomes. Results/Fig. 2: mean TEAC 6.22 ± 2.75 at 30 min and 5.12 ± 2.29 at 120 min (mmol/g creatinine; p = 0.012 as reported for time-course findings). This is not a DCS treatment or incidence effect. No clinical DCS incidence or corresponding person-exposure denominator reported; direct VGE not measured (p. 2). Do not extract figure-only approximations or infer a clinical zero. Do not override the automated triage or any human adjudication.",
+        "analysis_role": "Endpoint and risk-set clarification for review; no clinical model predictors, cases, event-free exposures, VGE observations or scorable cohort. Do not merge historical Taipei reports based on country or institution alone.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
