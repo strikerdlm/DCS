@@ -1,0 +1,84 @@
+[
+  {
+    "id": "2026-12-18-li-lu-washout-original",
+    "date": "2026-12-18",
+    "provider": "AsMA official proceedings scan; PubMed proceedings index; Consensus discovery; DCS source and identity catalog",
+    "operation": "supplementary primary abstract retrieval and historical source disposition",
+    "params": {
+      "query": "symptomatic decompression sickness hypobaric altitude chamber training inside observers trainees incidence person-exposures Ercan",
+      "counts_toward_formal_identification": false,
+      "consensus_returned": 20,
+      "consensus_reported_total": 20,
+      "consensus_ordered_paper_ids": [
+        "w:1e918de7-e8bc-49f7-85ef-2e3e54d3bf02",
+        "w:7dc49c65-6c3f-406d-a12f-386f917202d8",
+        "w:b1314c07-764a-4be4-9fae-fa1e9e7667b9"
+      ],
+      "known_index_control": "32574436",
+      "stage": "primary published abstract, previously cited second-hand; not a full-length paper",
+      "primary_visual_verification_date": "2026-12-17",
+      "checked_utc": "2026-12-18T14:52:00.521Z"
+    },
+    "reported_total": 1,
+    "status": "official_primary_abstract_verified",
+    "note": "The December 11 Spanish review was the citation lead. The proceedings accession is not report-specific. No repeat local PDF retrieval or redistributable scan stored; no full-length paper, human inclusion decision, new clinical event or incidence denominator. Wen and the two distinct Ríos records remain on hold. Zotero cloud endpoint unavailable; no import. Consensus headline count does not equal the number of accessible ranked entries.",
+    "records": [
+      {
+        "id": "ASMA:1990:61:5:203",
+        "title": "Nitrogen washout at 5500m for physiological training of aviators",
+        "authors": [
+          "Q. Z. Li",
+          "Z. H. Lu"
+        ],
+        "year": 1990,
+        "journal": "Aviation, Space, and Environmental Medicine",
+        "volume": "61",
+        "issue": "5",
+        "pages": "482",
+        "doi": null,
+        "pmid": null,
+        "proceedings_pmid": "2350318",
+        "url": "https://asma.kglmeridian.com/view/journals/asem/61/5/article-p449.xml",
+        "source_urls": [
+          "https://asma.kglmeridian.com/downloadpdf/view/journals/asem/61/5/article-p449.pdf",
+          "https://pubmed.ncbi.nlm.nih.gov/2350318/"
+        ],
+        "source_kind": "primary meeting abstract, human expired-gas physiology",
+        "access_status": "official_proceedings_image_verified",
+        "source_locator": "Abstract 203, printed p. 482; physical PDF p. 34 of 65; steer viewer to page 34 if the fragment is lost on redirect.",
+        "prior_source": "retrievals-2026-12-11-spanish-citation-chain.json, defensa:343603, Li–Lu citation link",
+        "reported_washout": {
+          "volunteers": 16,
+          "participants_by_condition": null,
+          "per_condition_allocation": null,
+          "sample": "seated volunteers, demographic and recruitment details not stated",
+          "measurement": "Expired gas collected by Tissot spirometer; oxygen quantified by cuprammonium method; expelled nitrogen volume calculated",
+          "ground": {
+            "reported_interval_minutes": [
+              4,
+              30
+            ],
+            "reported_volume_ml": 541.6,
+            "reported_plus_minus_ml": 6,
+            "reported_slope_ml_min": 20.7,
+            "reported_correlation": 0.9945
+          },
+          "altitude": {
+            "altitude_m": 5500,
+            "comparison_minute": 5,
+            "reported_volume_ml": 351.8,
+            "reported_plus_minus_ml": 87,
+            "reported_slope_ml_min": 70.4
+          },
+          "plus_minus_type": null,
+          "clinical_ascertainment": null
+        },
+        "verification_note": "Authors contrast the altitude 5-minute amount with 20 minutes at ground; the abstract does not demonstrate statistical equivalence, comparative clinical safety, or individual response. Adjacent abstract 204 is a mechanical model experiment and is not part of this population.",
+        "analysis_role": "Historical physiological context for review only; no role-specific incidence denominator, symptomatic DCS, direct VGE, follow-up, effect or modeling exposure row. No independent screening decision or clinical zero.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
