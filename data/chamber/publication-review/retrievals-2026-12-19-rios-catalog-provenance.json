@@ -1,0 +1,61 @@
+[
+  {
+    "id": "2026-12-19-rios-catalog-provenance",
+    "date": "2026-12-19",
+    "provider": "Universidad Complutense de Madrid; Universidad de Alcalá CRIS; Dialnet; PubMed; Consensus discovery",
+    "operation": "supplementary verification of a known dissertation and alternate edition",
+    "params": {
+      "query": "Exact title: Modificaciones fisiopatológicas y psicológicas en la altitud y su significado en medicina aeronáutica; Ríos Tejada; 8479650087; Wen PMID 3167655 and Ríos letter PMID 9810543 as separate follow-ups.",
+      "complementary_query": "hypobaric chamber altitude decompression sickness incidence military chamber instructors inside observers trainees Ercan Conkin Wen 1988 cohort",
+      "consensus_returned": 20,
+      "counts_toward_formal_identification": false
+    },
+    "reported_total": 1,
+    "status": "repeat_catalog_abstract_verified_full_text_pending",
+    "note": "One previously known dissertation checked; one same-title print-edition retrieval lead. No change to independently eligible cohorts, confirmed clinical evaluable exposures or cases, formal decisions, risk-factor estimates, or scorable model strata. The Taiwan survey and 1998 Spanish letter remain distinct full-text gaps. Whole-library Zotero/byte custody not verified; no document imported, no publisher or library contact, and no paid retrieval.",
+    "records": [
+      {
+        "id": "dialnet:tesis:196944",
+        "title": "Modificaciones fisiopatológicas y psicológicas en la altitud y su significado en medicina aeronáutica",
+        "year": 1989,
+        "authors": [
+          "Francisco Ríos Tejada"
+        ],
+        "doi": null,
+        "pmid": null,
+        "url": "https://produccioncientifica.ucm.es/documentos/5d1df65029995204f7668381",
+        "source_urls": [
+          "https://produccioncientifica.ucm.es/documentos/5d1df65029995204f7668381",
+          "https://portalcientifico.uah.es/documentos/5d1df65029995204f7668381?lang=en_US",
+          "https://dialnet.unirioja.es/servlet/autor?codigo=1658634"
+        ],
+        "source_kind": "doctoral dissertation; institutional catalog abstract only",
+        "access_status": "institutional_abstract_verified_full_text_pending",
+        "source_locator": "UCM Resumen; Universidad de Alcalá Abstract lines 54–58; Dialnet author bibliography under Libros and Tesis",
+        "prior_source": "docs/chamber-full-text-holdings.md; retrievals-2026-12-11-spanish-citation-chain.json",
+        "reported_population": [
+          {
+            "role_as_reported": "tripulantes",
+            "people": 1028,
+            "altitude_exposures": 1041
+          },
+          {
+            "role_as_reported": "instructores",
+            "people": 14,
+            "altitude_exposures": 212
+          }
+        ],
+        "reported_catalog_alternate_edition": {
+          "year": 1991,
+          "isbn": "84-7965-008-7",
+          "status": "same title and author, content of edition unverified; retrieval locator only"
+        },
+        "verification_note": "Both university catalog views reproduce the same truncated abstract, not two independent sources or two cohorts. It identifies four profile labels and supplies counts separately for people and exposures. It does not establish exposure surveillance completeness, an adjudicated symptomatic DCS numerator, incidence-eligible person-exposures, allocation across profiles, or same-cohort linkage to the 1998 clinical letter. Do not equate tripulantes with trainee-only or instructors with confirmed inside observers without the original tables. Preserve 1988 as a cited-year alias and 1989 as the catalog defense year. Verify whether the 1991 edition contains equivalent Methods and Results and full tables before reusing any extraction.",
+        "analysis_role": "Directs retrieval of source tables and fixes people vs exposures distinction in assessment. No model or incidence use before checking events, follow-up, setting, repeated attendance and eligible risk sets in lawful full text.",
+        "clinical_dcs_events": null,
+        "evaluable_exposures": null,
+        "vge_events": null
+      }
+    ]
+  }
+]
